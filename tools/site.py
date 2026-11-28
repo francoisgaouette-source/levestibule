@@ -6,7 +6,6 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 SORTIE = os.path.join(ICI, '..', 'web', 'site')
 APP = 'https://app.levestibule.ai'
 COURRIEL = 'bonjour@levestibule.ai'
-MAJ = '25 novembre 2026'
 PRIX = '19,99 $'
 STRIPE = ''  # lien de paiement Stripe (buy.stripe.com/…) : vide = « Les ventes ouvrent bientôt »
 
@@ -254,43 +253,8 @@ ACHAT_JS = f'''<script>
 }})();
 </script>'''
 
-CONFID = f'''<section class="bande"><div class="wrap narrow prose">
-  <h1>Confidentialité</h1>
-  <p class="maj">Dernière mise à jour : {MAJ}</p>
-  <p>Le Vestibule touche à la vie de famille. Nous gardons le moins possible, et seulement ce qui sert à l'app.</p>
-  <h2>Ce que nous gardons</h2>
-  <ul>
-    <li><strong>Votre compte L’Établi</strong> : prénom et cellulaire, pour vous reconnaître et vous relier à votre foyer.</li>
-    <li><strong>Le foyer</strong> : le prénom des enfants (aucune date de naissance, aucune école nommée), les membres invités par leur cellulaire, l'heure de fin de journée et vos choix de rappels.</li>
-    <li><strong>Ce qui vient de l'école</strong> : pour chaque élément, la date, un titre court, le prénom de l'enfant s'il est indiqué, et sa provenance (« Courriel : Sortie au musée », « Photo »).</li>
-    <li><strong>Vos notes</strong> : la liste d'achats, les gens à qui penser, et ce que vous déposez du travail (visible par vous seul).</li>
-    <li><strong>L'adresse secrète de votre agenda</strong>, si vous la fournissez : visible par vous seul, utilisée pour lire les événements du lendemain.</li>
-  </ul>
-  <h2>Ce que nous ne gardons pas</h2>
-  <ul><li>Le texte des courriels, des messages collés et des photos : ils sont lus une fois, puis oubliés.</li><li>Le contenu de votre agenda : seuls les événements du lendemain sont lus, au moment d'ouvrir l'app.</li><li>Aucun accès à votre boîte courriel : l'app reçoit seulement ce que votre filtre lui transfère.</li><li>Aucun témoin publicitaire.</li></ul>
-  <h2>Nos fournisseurs</h2>
-  <ul><li><strong>Anthropic</strong> (Claude) lit les messages de l'école pour en retirer les dates et les choses à faire. Les données envoyées ne servent pas à entraîner ses modèles.</li><li><strong>Supabase</strong> héberge la base de données au Canada.</li><li><strong>Cloudflare</strong> sert le site et l'app, et reçoit les courriels transférés.</li><li><strong>Stripe</strong> traite les paiements : nous ne voyons jamais votre numéro de carte.</li></ul>
-  <p>Certains fournisseurs peuvent traiter des données hors du Québec. Nous leur transmettons seulement ce qui est décrit ici.</p>
-  <h2>Vos droits</h2>
-  <p>Vous pouvez consulter, corriger ou supprimer vos renseignements, et demander la suppression de votre foyer. Responsable de la protection des renseignements personnels (Loi 25) : écrivez à <a href="mailto:{COURRIEL}">{COURRIEL}</a>.</p>
-</div></section>'''
-
-COND = f'''<section class="bande"><div class="wrap narrow prose">
-  <h1>Conditions d'utilisation</h1>
-  <p class="maj">Dernière mise à jour : {MAJ}</p>
-  <h2>Le service</h2>
-  <p>Le Vestibule, une app de L’Établi (Les Stratégies Vortex Inc.), aide les familles à organiser la fin de la journée : messages de l'école, achats, rappels et notes personnelles. Il faut un compte L’Établi.</p>
-  <h2>Essai et forfait</h2>
-  <p>L'essai gratuit dure 30 jours. Le forfait coûte {PRIX} par année pour un foyer (jusqu'à 4 personnes), plus les taxes applicables. C'est un paiement unique pour 12 mois, sans renouvellement automatique. Après l'essai ou à la fin du forfait, les données restent consultables mais ne peuvent plus être modifiées.</p>
-  <h2>Une aide, pas une garantie</h2>
-  <p>Les éléments tirés des messages de l'école sont produits par une lecture automatique et peuvent contenir des erreurs ou des oublis. Le message original de l'école fait foi. Vérifiez ce qui est important (dates, paiements, autorisations).</p>
-  <h2>Utilisation</h2>
-  <p>Transférez seulement les messages de l'école de vos enfants. N'utilisez pas l'adresse de la famille pour d'autres courriels, et ne tentez pas de contourner la sécurité du service.</p>
-  <h2>Responsabilité</h2>
-  <p>Dans la mesure permise par la loi, L’Établi n'est pas responsable des dommages découlant d'un élément manqué ou mal lu. Ces conditions sont régies par les lois du Québec.</p>
-  <h2>Nous joindre</h2>
-  <p><a href="mailto:{COURRIEL}">{COURRIEL}</a></p>
-</div></section>'''
+# Confidentialité et Conditions : fabriquées par l'outil commun de L'Établi, pas par ce script.
+# Refaire : node C:\Users\franc\code\epicerie\holdingai\outils\pages-legales.js pages-legales.json web/site
 
 INTROUVABLE = f'''<section class="bande"><div class="wrap narrow" style="text-align:center">
   <div style="width:110px;margin:0 auto 12px">{LUCIE}</div>
@@ -305,8 +269,6 @@ FICHIERS = {
   'charlotte.html': page('/charlotte', "Charlotte · Le Vestibule", "Charlotte, celle qui vous attend chaque soir à la porte.", LUCIE_PAGE),
   'questions.html': page('/questions', "Questions · Le Vestibule", "Prix, compte, courriels de l'école, Mozaïk, coparent, rappels : les réponses aux questions fréquentes.", QUESTIONS),
   'achat.html': page('/achat', "Acheter · Le Vestibule", f"{PRIX} par année pour toute la famille, après 30 jours gratuits.", ACHAT, ACHAT_JS),
-  'confidentialite.html': page('/confidentialite', "Confidentialité · Le Vestibule", "Le texte des courriels n'est pas conservé : ce que Le Vestibule garde, et ce qu'il ne garde pas.", CONFID),
-  'conditions.html': page('/conditions', "Conditions · Le Vestibule", "Conditions d'utilisation du Vestibule.", COND),
   '404.html': page('/404', "Page introuvable · Le Vestibule", "Cette page n'existe pas.", INTROUVABLE),
 }
 os.makedirs(SORTIE, exist_ok=True)

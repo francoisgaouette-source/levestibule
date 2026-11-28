@@ -1,0 +1,53 @@
+{
+  "nom": "Le Vestibule",
+  "deNom": "du Vestibule",
+  "leNom": "Le Vestibule",
+  "courriel": "bonjour@levestibule.ai",
+  "app": "https://app.levestibule.ai/",
+  "accueil": "./",
+  "symbole": "symbole.svg",
+  "favicon": "favicon.png",
+  "marque": "#234E6B",
+  "douce": "#F6F1EA",
+  "police": "Manrope, system-ui, sans-serif",
+  "policeGoogle": "Manrope:wght@700;800",
+  "unite": "foyer",
+  "organisateurs": false,
+  "textos": false,
+  "prixPayant": false,
+  "recueil": [
+    "Membres : prénom, numéro de cellulaire (pour inviter le coparent), heure de fin de la journée de travail et choix de rappels.",
+    "Foyer : le prénom des enfants (aucune date de naissance, aucune école nommée), l’adresse de transfert de la famille et les adresses d’expéditeurs de l’école que vous indiquez.",
+    "Ce qui vient de l’école : pour chaque élément, la date, un titre court, le prénom de l’enfant s’il est indiqué, une question à lui poser le soir et sa provenance (par exemple « Courriel : Sortie au musée », « Photo »). Le texte des courriels, des messages collés et des photos n’est pas conservé : il est lu une fois, puis oublié. L’app n’a aucun accès à votre boîte courriel : elle reçoit seulement ce que votre filtre lui transfère.",
+    "Vos notes : la liste d’achats, les gens à qui penser, et ce que vous déposez du travail (visible par vous seul).",
+    "Votre agenda, si vous le fournissez : l’adresse secrète iCal, visible par vous seul. Seuls les événements du lendemain sont lus, au moment d’ouvrir l’app ; leur contenu n’est pas conservé.",
+    "Lecture automatique : pour retirer les dates et les choses à faire d’un courriel, d’une photo ou d’un message collé, le contenu est transmis à Anthropic (Claude) le temps du traitement.",
+    "Notifications : si vous activez les rappels, votre navigateur nous fournit une adresse de notification, que vous pouvez retirer en tout temps dans les réglages du téléphone."
+  ],
+  "pourquoi": [
+    "Faire fonctionner l’app pour votre foyer : connexion, école, achats, gens à qui penser et dépôt du travail.",
+    "Lire les courriels transférés, les photos et les messages collés de l’école, pour en retirer les dates et les choses à faire.",
+    "Repérer les conflits entre l’école et votre agenda, si vous le fournissez.",
+    "Envoyer les rappels du soir et du matin, si vous les activez.",
+    "Répondre à vos demandes."
+  ],
+  "fournisseurs": "Supabase (hébergement des données, au Canada), le compte L’Établi (connexion), Cloudflare (site, app et réception des courriels transférés) et Anthropic (lecture des messages de l’école)",
+  "conservation": "[Durée de conservation après la fin de l’essai ou du forfait.] Vous pouvez demander la suppression complète de votre foyer en écrivant à bonjour@levestibule.ai.",
+  "service": "Le Vestibule est une application web qui aide un foyer de jusqu’à 4 personnes à organiser la fin de la journée : messages de l’école, achats, rappels, gens à qui penser et notes personnelles.",
+  "formules": [
+    "Essai : 30 jours gratuits, avec toutes les fonctions.",
+    "Forfait Famille : prévu à 19,99 $ par année, taxes en sus, pour 12 mois. Les ventes ne sont pas encore ouvertes."
+  ],
+  "prix": [
+    "Pendant l’essai, Le Vestibule est gratuit. Aucun paiement n’est demandé tant que les ventes ne sont pas ouvertes.",
+    "Le forfait Famille sera payé en une fois pour 12 mois, sur la page sécurisée de Stripe. Le Vestibule ne recevra ni ne conservera votre numéro de carte.",
+    "L’achat ne sera pas un abonnement : il ne se renouvellera pas automatiquement et aucun montant ne sera prélevé sans votre accord.",
+    "À la fin de l’essai ou du forfait, les données restent consultables mais ne peuvent plus être modifiées."
+  ],
+  "remboursement": "[Politique de remboursement, à fixer avant l’ouverture des ventes.] Ce droit s’ajoute à ceux que vous accorde la Loi sur la protection du consommateur.",
+  "particularite": {
+    "titre": "L’adresse de la famille",
+    "texte": "Transférez à l’adresse de votre famille seulement les messages de l’école de vos enfants. N’y transférez pas d’autres courriels."
+  },
+  "exactitude": "Les éléments tirés des messages de l’école sont produits par une lecture automatique (intelligence artificielle) et peuvent contenir des erreurs ou des oublis. Le message original de l’école fait foi : vérifiez ce qui est important (dates, paiements, autorisations)."
+}

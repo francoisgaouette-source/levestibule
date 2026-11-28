@@ -3,60 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Confidentialité · Le Vestibule</title>
-<meta name="description" content="Le texte des courriels n'est pas conservé : ce que Le Vestibule garde, et ce qu'il ne garde pas.">
-<meta property="og:title" content="Confidentialité · Le Vestibule">
-<meta property="og:description" content="Le texte des courriels n'est pas conservé : ce que Le Vestibule garde, et ce qu'il ne garde pas.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://levestibule.ai/confidentialite">
-<meta name="theme-color" content="#234e6b">
-<link rel="icon" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css">
+<title>Politique de confidentialité · Le Vestibule</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* Pages légales communes de L’Établi (outil pages-legales.js) : ne pas modifier à la main, refaire avec l’outil. */
+body { margin: 0; background: #FAF6EF; color: #1D1B18; font: 17px/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+a { color: #234E6B; }
+.entete { background: #fff; border-bottom: 1px solid #E6DED2; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+.entete .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1D1B18; font: 700 22px Manrope, system-ui, sans-serif; }
+.marque img { width: 30px; height: 30px; }
+main { padding-top: 48px; padding-bottom: 64px; }
+h1 { font: 700 clamp(32px, 5vw, 42px)/1.1 Manrope, system-ui, sans-serif; margin: 0 0 16px; }
+h2 { font: 700 22px Manrope, system-ui, sans-serif; margin: 32px 0 8px; }
+.avertissement { background: #F6F1EA; border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+.vigueur { color: #6B665E; }
+ul { padding-left: 22px; }
+li { margin: 4px 0; }
+.pied { background: #fff; border-top: 1px solid #E6DED2; padding: 28px 0; font-size: 15px; color: #6B665E; }
+.pied .liens { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 8px; }
+.pied a { color: #1D1B18; }
+</style>
 </head>
 <body>
-<header id="entete" class="nav"><div class="wrap">
-  <a class="logo" href="/"><svg class="symbole" viewBox="0 0 512 512" width="32" height="32" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#234E6B"/><rect x="176" y="112" width="200" height="300" rx="10" fill="#ffffff" fill-opacity=".14"/><rect x="200" y="136" width="152" height="276" fill="#FBD9A8"/><path d="M200 136 L140 162 L140 412 L200 412 Z" fill="#ffffff" fill-opacity=".3"/><circle cx="158" cy="290" r="9" fill="#fff"/><rect x="96" y="404" width="320" height="16" rx="8" fill="#F0725C"/></svg>Le Vestibule</a>
-  <nav id="menu" class="liens" aria-label="Sections"><a href="/#comment">Comment ça marche</a><a href="/#personnage">Charlotte</a><a href="/#prix">Prix</a><a href="/#questions">Questions</a></nav>
-  <div class="droite"><a class="connexion" href="https://app.levestibule.ai">Se connecter</a><a class="ouvrir" href="https://app.levestibule.ai">Essayer</a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button></div>
-</div></header>
-<main>
-<section class="bande"><div class="wrap narrow prose">
-  <h1>Confidentialité</h1>
-  <p class="maj">Dernière mise à jour : 25 novembre 2026</p>
-  <p>Le Vestibule touche à la vie de famille. Nous gardons le moins possible, et seulement ce qui sert à l'app.</p>
-  <h2>Ce que nous gardons</h2>
-  <ul>
-    <li><strong>Votre compte L’Établi</strong> : prénom et cellulaire, pour vous reconnaître et vous relier à votre foyer.</li>
-    <li><strong>Le foyer</strong> : le prénom des enfants (aucune date de naissance, aucune école nommée), les membres invités par leur cellulaire, l'heure de fin de journée et vos choix de rappels.</li>
-    <li><strong>Ce qui vient de l'école</strong> : pour chaque élément, la date, un titre court, le prénom de l'enfant s'il est indiqué, et sa provenance (« Courriel : Sortie au musée », « Photo »).</li>
-    <li><strong>Vos notes</strong> : la liste d'achats, les gens à qui penser, et ce que vous déposez du travail (visible par vous seul).</li>
-    <li><strong>L'adresse secrète de votre agenda</strong>, si vous la fournissez : visible par vous seul, utilisée pour lire les événements du lendemain.</li>
-  </ul>
-  <h2>Ce que nous ne gardons pas</h2>
-  <ul><li>Le texte des courriels, des messages collés et des photos : ils sont lus une fois, puis oubliés.</li><li>Le contenu de votre agenda : seuls les événements du lendemain sont lus, au moment d'ouvrir l'app.</li><li>Aucun accès à votre boîte courriel : l'app reçoit seulement ce que votre filtre lui transfère.</li><li>Aucun témoin publicitaire.</li></ul>
-  <h2>Nos fournisseurs</h2>
-  <ul><li><strong>Anthropic</strong> (Claude) lit les messages de l'école pour en retirer les dates et les choses à faire. Les données envoyées ne servent pas à entraîner ses modèles.</li><li><strong>Supabase</strong> héberge la base de données au Canada.</li><li><strong>Cloudflare</strong> sert le site et l'app, et reçoit les courriels transférés.</li><li><strong>Stripe</strong> traite les paiements : nous ne voyons jamais votre numéro de carte.</li></ul>
-  <p>Certains fournisseurs peuvent traiter des données hors du Québec. Nous leur transmettons seulement ce qui est décrit ici.</p>
-  <h2>Vos droits</h2>
-  <p>Vous pouvez consulter, corriger ou supprimer vos renseignements, et demander la suppression de votre foyer. Responsable de la protection des renseignements personnels (Loi 25) : écrivez à <a href="mailto:bonjour@levestibule.ai">bonjour@levestibule.ai</a>.</p>
-</div></section>
-</main>
-<footer id="pied"><div class="wrap">
-  <div class="signature"><svg class="symbole" viewBox="0 0 512 512" width="32" height="32" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#234E6B"/><rect x="176" y="112" width="200" height="300" rx="10" fill="#ffffff" fill-opacity=".14"/><rect x="200" y="136" width="152" height="276" fill="#FBD9A8"/><path d="M200 136 L140 162 L140 412 L200 412 Z" fill="#ffffff" fill-opacity=".3"/><circle cx="158" cy="290" r="9" fill="#fff"/><rect x="96" y="404" width="320" height="16" rx="8" fill="#F0725C"/></svg><div><div class="sig-nom">Le Vestibule</div><div class="sig-etabli"><svg width="12" height="12" viewBox="0 0 64 64" aria-hidden="true"><rect x="40" y="10" width="14" height="10" rx="2" fill="#B8954A"/><rect x="45" y="20" width="4" height="4" fill="#B8954A"/><rect x="4" y="24" width="56" height="9" rx="2.5" fill="currentColor"/><rect x="10" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="48" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="16" y="45" width="32" height="4" fill="currentColor"/><rect x="2" y="27" width="5" height="12" rx="1.5" fill="#B8954A"/></svg>Fait à L'Établi</div></div></div>
-  <nav aria-label="Pied de page"><a href="/confidentialite">Confidentialité</a><a href="/conditions">Conditions</a><a href="mailto:bonjour@levestibule.ai">Nous écrire</a><a href="https://letabli.ai/#apps">Les autres apps de L'Établi</a></nav>
-  <p class="copy">© 2026 L'Établi. Fait au Québec.</p>
-</div></footer>
-<script>
-(function () {
-  // Sur téléphone, les quatre liens du menu se cachent derrière le bouton « Menu »
-  var b = document.querySelector('.menu-btn'), m = document.getElementById('menu');
-  function ouvrir(o) { b.setAttribute('aria-expanded', String(o)); m.classList.toggle('ouvert', o); }
-  b.addEventListener('click', function () { ouvrir(b.getAttribute('aria-expanded') !== 'true'); });
-  m.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
-})();
-</script>
+<header class="entete"><div class="wrap"><a class="marque" href="./"><img src="symbole.svg" alt="">Le Vestibule</a><a href="https://app.levestibule.ai/">Se connecter</a></div></header>
+<main class="wrap">
+<h1>Politique de confidentialité</h1>
+<p class="avertissement">Version de travail. À faire valider avant l’ouverture des ventes, en conformité avec la Loi sur la protection des renseignements personnels dans le secteur privé (Loi 25). Les éléments entre crochets sont à compléter.</p>
+<p class="vigueur">En vigueur le [date]. Cette politique explique quels renseignements Le Vestibule recueille, pourquoi, qui y a accès et comment exercer vos droits.</p>
 
+<h2>1. Responsable de la protection des renseignements personnels</h2>
+<p>[Prénom Nom], [titre], Les Stratégies Vortex Inc. (L’Établi). Courriel : <a href="mailto:bonjour@levestibule.ai">bonjour@levestibule.ai</a>.</p>
+
+<h2>2. Ce que nous recueillons</h2>
+<ul>
+  <li>Membres : prénom, numéro de cellulaire (pour inviter le coparent), heure de fin de la journée de travail et choix de rappels.</li>
+  <li>Foyer : le prénom des enfants (aucune date de naissance, aucune école nommée), l’adresse de transfert de la famille et les adresses d’expéditeurs de l’école que vous indiquez.</li>
+  <li>Ce qui vient de l’école : pour chaque élément, la date, un titre court, le prénom de l’enfant s’il est indiqué, une question à lui poser le soir et sa provenance (par exemple « Courriel : Sortie au musée », « Photo »). Le texte des courriels, des messages collés et des photos n’est pas conservé : il est lu une fois, puis oublié. L’app n’a aucun accès à votre boîte courriel : elle reçoit seulement ce que votre filtre lui transfère.</li>
+  <li>Vos notes : la liste d’achats, les gens à qui penser, et ce que vous déposez du travail (visible par vous seul).</li>
+  <li>Votre agenda, si vous le fournissez : l’adresse secrète iCal, visible par vous seul. Seuls les événements du lendemain sont lus, au moment d’ouvrir l’app ; leur contenu n’est pas conservé.</li>
+  <li>Lecture automatique : pour retirer les dates et les choses à faire d’un courriel, d’une photo ou d’un message collé, le contenu est transmis à Anthropic (Claude) le temps du traitement.</li>
+  <li>Notifications : si vous activez les rappels, votre navigateur nous fournit une adresse de notification, que vous pouvez retirer en tout temps dans les réglages du téléphone.</li>
+  <li>Compte : la connexion se fait avec le compte commun des apps de L’Établi (compte.letabli.ai), lié à votre numéro de cellulaire.</li>
+  <li>Technique : données de connexion nécessaires au fonctionnement de l’app. Nous n’utilisons ni témoins publicitaires ni outils de pistage.</li>
+</ul>
+
+<h2>3. Pourquoi</h2>
+<ul>
+  <li>Faire fonctionner l’app pour votre foyer : connexion, école, achats, gens à qui penser et dépôt du travail.</li>
+  <li>Lire les courriels transférés, les photos et les messages collés de l’école, pour en retirer les dates et les choses à faire.</li>
+  <li>Repérer les conflits entre l’école et votre agenda, si vous le fournissez.</li>
+  <li>Envoyer les rappels du soir et du matin, si vous les activez.</li>
+  <li>Répondre à vos demandes.</li>
+</ul>
+<p>Nous n’utilisons pas vos renseignements à d’autres fins sans votre consentement, et nous ne les vendons jamais.</p>
+
+<h2>4. Consentement</h2>
+<p>La personne qui ajoute quelqu’un du foyer doit avoir son accord. Chaque personne peut retirer son consentement en tout temps en demandant son retrait du foyer.</p>
+
+<h2>5. Qui y a accès</h2>
+<ul>
+  <li>Les membres connectés de votre foyer voient les renseignements de ce foyer seulement.</li>
+  <li>Nos fournisseurs, uniquement pour fournir le service : Supabase (hébergement des données, au Canada), le compte L’Établi (connexion), Cloudflare (site, app et réception des courriels transférés) et Anthropic (lecture des messages de l’école). Ces fournisseurs peuvent conserver des données à l’extérieur du Québec, notamment aux États-Unis. Nous avons évalué que leurs protections sont adéquates avant de leur confier vos renseignements.</li>
+</ul>
+
+<h2>6. Conservation</h2>
+<p>[Durée de conservation après la fin de l’essai ou du forfait.] Vous pouvez demander la suppression complète de votre foyer en écrivant à bonjour@levestibule.ai.</p>
+
+<h2>7. Vos droits</h2>
+<p>Vous pouvez demander l’accès à vos renseignements, leur correction, leur effacement, la fin de leur diffusion ou leur transfert dans un format courant. Écrivez à <a href="mailto:bonjour@levestibule.ai">bonjour@levestibule.ai</a> ; nous répondons dans les 30 jours. Vous pouvez aussi porter plainte auprès de la Commission d’accès à l’information du Québec.</p>
+
+<h2>8. Sécurité et incidents</h2>
+<p>L’accès aux données est protégé par une connexion et des règles qui limitent chaque foyer à ses propres données. En cas d’incident de confidentialité qui présente un risque de préjudice sérieux, nous avisons les personnes touchées et la Commission d’accès à l’information.</p>
+
+<h2>9. Ce site</h2>
+<p>Ce site n’utilise aucun témoin. Les polices de caractères sont servies par Google Fonts, qui reçoit l’adresse IP de votre appareil pour les afficher.</p>
+
+<h2>10. Modifications</h2>
+<p>Nous publierons ici toute modification et vous en aviserons par courriel si elle est importante.</p>
+</main>
+<footer class="pied"><div class="wrap">
+<div class="liens"><a href="./">Le Vestibule</a><a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions</a><a href="mailto:bonjour@levestibule.ai">Nous écrire</a><a href="https://letabli.ai/#apps">Les autres apps de L’Établi</a></div>
+© 2026 L’Établi (Les Stratégies Vortex Inc.). Fait au Québec.
+</div></footer>
 </body>
 </html>
