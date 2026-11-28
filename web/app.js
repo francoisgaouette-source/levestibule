@@ -171,7 +171,8 @@
   const momentFait = (cle) => S.moments.some((m) => m.cle === cle && m.jour === AUJ);
   function moment() {
     const auj = S.elements.find((e) => e.jour === AUJ && e.question && !momentFait(e.id));
-    if (auj) return { cle: auj.id, texte: auj.question.replace(/^./, (c) => c.toUpperCase()), pourquoi: "Aujourd'hui : " + auj.titre + (auj.enfant ? " (" + auj.enfant + ")" : "") + "." };
+    // La question s'adresse à l'enfant (« tu »); Charlotte, elle, vouvoie le parent.
+    if (auj) return { cle: auj.id, texte: "Demandez " + (auj.enfant ? "à " + auj.enfant : "aux enfants") + " : « " + auj.question.replace(/^./, (c) => c.toUpperCase()) + " »", pourquoi: "Aujourd'hui : " + auj.titre + (auj.enfant ? " (" + auj.enfant + ")" : "") + "." };
     const p = S.gens.filter((g) => g.note && !momentFait(g.id)).sort((a, b) => (a.dernier || "").localeCompare(b.dernier || ""))[0];
     if (p) return { cle: p.id, texte: p.nom + " : " + p.note, pourquoi: p.dernier ? "Dernier moment noté le " + fmt(p.dernier) + "." : "Vous l'avez noté, et ce n'est pas encore fait." };
     return null;

@@ -27,6 +27,7 @@ with sync_playwright() as p:
     pg.goto(U + '/#ce-soir'); pg.wait_for_selector('.hero h1')
     check('Laissez le travail ici.' in pg.inner_text('.hero h1'), 'écran Ce soir')
     check('Charlotte vous suggère' in pg.inner_text('.moment'), 'Charlotte propose un moment')
+    check('Demandez à Léa : « Qu' in pg.inner_text('.moment').replace(' ', ' '), "Charlotte vouvoie : la question est pour l'enfant")
     pg.screenshot(path=f'{OUT}/mobile-ce-soir.png', full_page=True)
     pg.fill('#depot', 'Rappeler le fournisseur'); pg.click('[data-a=deposer]')
     check('Rappeler le fournisseur' in pg.inner_text('main'), 'dépôt du travail')
