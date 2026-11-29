@@ -103,6 +103,7 @@ LUCIE_PAGE = f'''<section class="bande"><div class="wrap">
 </div></section>'''
 
 QR = [
+ ("Combien de temps dure l'essai?", "30 jours, à partir de la création de votre foyer, avec toutes les fonctions et pour tous les membres du foyer. Aucune carte de crédit n'est demandée pour l'essai."),
  ("Combien ça coûte?", f"L'essai est gratuit pendant 30 jours, avec tout ouvert. Ensuite, {PRIX} par année pour tout le foyer (jusqu'à 4 personnes), plus les taxes. Un seul paiement, fait par le propriétaire du foyer, sans renouvellement automatique. Après l'essai, sans paiement, vos données restent consultables, mais plus modifiables."),
  ("Faut-il un compte?", "Oui : votre compte, le même pour toutes les apps de L’Établi (Le Commis, Le Pourquoi…). Votre coparent utilise le sien."),
  ("L'app lit-elle toute ma boîte courriel?", "Non. Elle n'a aucun accès à votre boîte. Elle reçoit seulement les messages que votre filtre transfère à l'adresse de la famille : ceux de l'école."),
