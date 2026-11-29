@@ -11,10 +11,10 @@ STRIPE = ''  # lien de paiement Stripe (buy.stripe.com/…) : vide = « Les vent
 
 LUCIE = '''<img class="charlotte" src="/charlotte-tete.webp" alt="" width="320" height="320">'''
 
-PORTE = '''<svg class="porte" viewBox="0 0 150 130" aria-hidden="true"><rect x="62" y="18" width="62" height="112" rx="4" fill="rgba(255,255,255,.12)"/><rect x="70" y="26" width="46" height="104" fill="#fbd9a8"/><path d="M70 26 L52 34 L52 130 L70 130 Z" fill="rgba(255,255,255,.22)"/><circle cx="57" cy="84" r="2.5" fill="#fff"/><circle cx="135" cy="22" r="6" fill="#f0725c"/></svg>'''
+PORTE = '''<svg class="porte" viewBox="0 0 150 130" aria-hidden="true"><rect x="62" y="18" width="62" height="112" rx="4" fill="rgba(255,255,255,.12)"/><rect x="70" y="26" width="46" height="104" fill="#FAF3E6"/><path d="M70 26 L52 34 L52 130 L70 130 Z" fill="rgba(255,255,255,.22)"/><circle cx="57" cy="84" r="2.5" fill="#fff"/><circle cx="135" cy="22" r="6" fill="#D9662F"/></svg>'''
 
-# Le symbole de l'app : la patère, le manteau et la porte d'entrée (le même que web/site/symbole.svg)
-SYMBOLE = '''<svg class="symbole" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect x="5" y="14" width="24" height="4" rx="2" fill="#1E6A72"/><circle cx="10" cy="20.5" r="2.4" fill="#1E6A72"/><circle cx="17" cy="20.5" r="2.4" fill="#1E6A72"/><circle cx="24" cy="20.5" r="2.4" fill="#1E6A72"/><path d="M17 22c-5 3-8 11-7.5 28h15c.5-17-2.5-25-7.5-28z" fill="#E3A857"/><path d="M17 22v14" stroke="#C98D3F" stroke-width="1.6" stroke-linecap="round"/><rect x="34" y="7" width="24" height="47" rx="2" fill="#1E6A72"/><rect x="38.5" y="12" width="15" height="17" rx="1.5" fill="none" stroke="#E0EAEB" stroke-width="1.8"/><rect x="38.5" y="33" width="15" height="16" rx="1.5" fill="none" stroke="#E0EAEB" stroke-width="1.8"/><circle cx="37.8" cy="31" r="1.9" fill="#E3A857"/><rect x="4" y="54" width="56" height="4" rx="2" fill="#E3A857"/></svg>'''
+# Le symbole de l'app (maquettes de L'Établi) : la patère, le manteau et la porte d'entrée (le même que web/site/symbole.svg)
+SYMBOLE = '''<svg class="symbole" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect x="4" y="12" width="24" height="4" rx="2" fill="#0E4C4B"/><circle cx="9" cy="10" r="2.4" fill="#0E4C4B"/><circle cx="16" cy="10" r="2.4" fill="#0E4C4B"/><circle cx="23" cy="10" r="2.4" fill="#0E4C4B"/><path d="M16 16c-4 2-6 9-5 26 3 2 7 2 10 0 1-17-1-24-5-26z" fill="#0E4C4B"/><path d="M33 5h25v53H33z" fill="#0E4C4B"/><path d="M37 9h17v45H37z" fill="none" stroke="#FAF3E6" stroke-width="1.8"/><path d="M37 29h17" stroke="#FAF3E6" stroke-width="1.8"/><circle cx="50" cy="34" r="1.9" fill="#D9662F"/></svg>'''
 # Le petit établi de la signature « Fait à L'Établi »
 ETABLI = '''<svg width="12" height="12" viewBox="0 0 64 64" aria-hidden="true"><rect x="40" y="10" width="14" height="10" rx="2" fill="#B8954A"/><rect x="45" y="20" width="4" height="4" fill="#B8954A"/><rect x="4" y="24" width="56" height="9" rx="2.5" fill="currentColor"/><rect x="10" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="48" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="16" y="45" width="32" height="4" fill="currentColor"/><rect x="2" y="27" width="5" height="12" rx="1.5" fill="#B8954A"/></svg>'''
 PORTRAIT = 'https://compte.letabli.ai/personnages/charlotte.webp'  # portrait officiel de Charlotte (compte commun)
@@ -23,7 +23,7 @@ ESSAYER = 'Essayer 30 jours gratuitement'  # le bouton d'action, le même partou
 # Menu commun des sites de L'Établi : quatre liens vers les sections de l'accueil
 MENU = [('#comment', 'Comment ça marche'), ('#personnage', 'Charlotte'), ('#prix', 'Prix'), ('#questions', 'Questions')]
 
-def page(chemin, titre, description, corps, script=''):
+def page(chemin, titre, description, corps, script='', haut=''):
     base = '' if chemin == '/' else '/'
     menu = ''.join(f'<a href="{base}{c}">{t}</a>' for c, t in MENU)
     return f'''<!DOCTYPE html>
@@ -37,18 +37,20 @@ def page(chemin, titre, description, corps, script=''):
 <meta property="og:description" content="{description}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://levestibule.ai{chemin}">
-<meta name="theme-color" content="#234e6b">
+<meta name="theme-color" content="#0E4C4B">
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
+<div class="nuit">
 <header id="entete" class="nav"><div class="wrap">
-  <a class="logo" href="/">{SYMBOLE}Le Vestibule</a>
+  <a class="logo" href="/"><b><span class="symb">{SYMBOLE}</span>Le Vestibule</b><i>Fait à L’Établi</i></a>
   <nav id="menu" class="liens" aria-label="Sections">{menu}</nav>
   <div class="droite"><a class="connexion" href="{APP}">Se connecter</a><a class="ouvrir" href="{APP}">Essayer</a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button></div>
 </div></header>
+{haut}</div>
 <main>
 {corps}
 </main>
@@ -84,7 +86,7 @@ COMMENT = f'''<section class="bande"><div class="wrap narrow prose">
   <p>Bien des écoles du Québec passent par Mozaïk Portail ou Clic école. Faites une capture d'écran du message, ou prenez en photo la feuille du sac à dos, et ajoutez-la dans l'onglet École : Charlotte la lit de la même façon.</p>
   <h2>Votre agenda</h2>
   <p>Collez l'adresse secrète iCal de votre agenda (Google, Outlook ou Apple) pour que Charlotte repère les conflits avec l'école. Et abonnez-vous au calendrier de l'école de votre famille pour le voir dans votre propre agenda.</p>
-  <h2>Installer l'app</h2>
+  <h2 id="installer">Installer l'app</h2>
   <p><strong>iPhone</strong> : ouvrez <a href="{APP}">app.levestibule.ai</a> dans Safari, touchez le bouton Partager, puis « Sur l'écran d'accueil ». Ouvrez l'app depuis son icône pour recevoir les rappels.</p>
   <p><strong>Android</strong> : ouvrez l'adresse dans Chrome, puis le menu ⋮ et « Installer l'application ».</p>
   <h2>Qui lit les messages de l'école?</h2>
@@ -118,25 +120,31 @@ QUESTIONS = '<section class="bande"><div class="wrap narrow"><h1>Questions</h1>'
 
 # L'accueil suit le gabarit commun des sites de L'Établi :
 # entete, accueil, probleme, comment, app, soir (propre au Vestibule), personnage, confiance, prix, questions, appel, pied.
-ACCUEIL = f'''<section id="accueil" class="hero"><div class="wrap">
+# Le haut de l'accueil, comme la maquette de L'Établi : fond de nuit, grand titre crème, bouton orange,
+# un écran de l'app (l'onglet Ce soir, avec ses vrais éléments) et la carte penchée de Charlotte.
+HAUT = f'''<section id="accueil" class="hero"><div class="wrap">
   <div>
     <h1>Laissez le travail à la porte.</h1>
     <p class="lead">Chaque soir, Charlotte vous accueille au vestibule : une minute pour déposer le travail, voir ce qu'il faut pour demain à l'école, et penser à quelqu'un qui compte.</p>
-    <div class="actions"><a class="btn plein" href="{APP}">{ESSAYER}</a><a class="btn clair" href="#comment">Comment ça marche</a></div>
+    <div class="actions"><a class="cta" href="{APP}">{ESSAYER}</a><a class="btn clair" href="#comment">Comment ça marche</a></div>
+    <p class="reass">Sur ordinateur, Le Vestibule s'ouvre dans votre navigateur. Sur téléphone, il s'installe sur votre écran d'accueil en dix secondes, sans magasin d'apps. <a href="/comment-ca-marche#installer">Comment l'installer</a></p>
+    <p class="reass">30 jours gratuits · Avec votre compte · iPhone, Android, ordinateur</p>
   </div>
-  <div class="carte" role="img" aria-label="L'onglet Ce soir du Vestibule : déposer le travail, demain à la maison, un moment proposé par Charlotte.">
-    <div class="carte-tete">{PORTE}<span>Ce soir · 17 h 30</span></div>
-    <p class="etape"><b>1</b> Déposer le travail</p>
-    <p class="note">« Rappeler le fournisseur demain matin. »</p>
-    <p class="etape"><b>2</b> Demain à la maison</p>
-    <ul><li>Jour de bibliothèque : rapporter le livre (Léa)</li><li>Vêtements d'éducation physique (Hugo)</li><li class="alerte">Sortie hâtive jeudi à 14 h 30 : vous avez un appel à 14 h</li></ul>
-    <p class="etape"><b>3</b> Un moment ce soir</p>
-    <div class="dit">{LUCIE}<div class="bulle"><small>Charlotte vous suggère</small>Aujourd'hui, c'était la sortie au musée. Demandez à Léa ce qu'elle a préféré.</div></div>
-    <p class="exemple">Exemple</p>
+  <div class="ecran" role="img" aria-label="Aperçu de l'app Le Vestibule : l'onglet Ce soir, avec ce qu'il faut pour demain, et Charlotte, votre guide.">
+    <div class="app" aria-hidden="true">
+      <div class="app-tete"><span class="symb">{SYMBOLE}</span><b>Le Vestibule</b><span class="app-heure">Ce soir · 17 h 30</span></div>
+      <div class="app-onglets"><span class="on">Ce soir</span><span>École</span><span>À acheter</span><span>Gens</span></div>
+      <h4>Demain à la maison</h4>
+      <div class="el-l"><i class="cc"></i><div><b>Jour de bibliothèque : rapporter le livre</b><small>Léa · Courriel : Horaire de la semaine</small></div></div>
+      <div class="el-l"><i class="cc on"></i><div><b>Éducation physique : vêtements de sport</b><small>Hugo · Photo · fait</small></div></div>
+      <div class="el-l"><i class="cc"></i><div><b>Formulaire de la journée pizza à remettre</b><small>Hugo · Message collé</small></div></div>
+      <p class="app-alerte">Sortie hâtive jeudi à 14 h 30 : vous avez un appel à 14 h</p>
+    </div>
+    <div class="carte-perso" aria-hidden="true"><img src="{PORTRAIT}" alt="" width="126" height="126"><b>Charlotte · Votre guide</b><i></i></div>
   </div>
-</div></section>
+</div></section>'''
 
-<section id="probleme" class="bande"><div class="wrap narrow">
+ACCUEIL = f'''<section id="probleme" class="bande"><div class="wrap narrow">
   <h2>17 h 30. L'ordinateur est fermé, mais la tête est encore au bureau.</h2>
   <p class="lead-court">À la maison, il y a un courriel de l'école quelque part dans la boîte, une feuille au fond du sac à dos et un formulaire à remettre demain. Et l'appel promis à votre père attend encore.</p>
 </div></section>
@@ -265,7 +273,7 @@ INTROUVABLE = f'''<section class="bande"><div class="wrap narrow" style="text-al
 </div></section>'''
 
 FICHIERS = {
-  'index.html': page('/', "Le Vestibule : une minute entre le travail et la maison", "Chaque soir, Charlotte vous aide à déposer le travail, voir ce qu'il faut pour l'école demain et penser à quelqu'un qui compte. 30 jours gratuits.", ACCUEIL),
+  'index.html': page('/', "Le Vestibule : une minute entre le travail et la maison", "Chaque soir, Charlotte vous aide à déposer le travail, voir ce qu'il faut pour l'école demain et penser à quelqu'un qui compte. 30 jours gratuits.", ACCUEIL, haut=HAUT),
   'comment-ca-marche.html': page('/comment-ca-marche', "Comment ça marche · Le Vestibule", "Les courriels de l'école transférés, les photos du sac à dos, votre agenda et le coparent : la mise en place en quatre étapes.", COMMENT),
   'charlotte.html': page('/charlotte', "Charlotte · Le Vestibule", "Charlotte, celle qui vous attend chaque soir à la porte.", LUCIE_PAGE),
   'questions.html': page('/questions', "Questions · Le Vestibule", "Prix, compte, courriels de l'école, Mozaïk, coparent, rappels : les réponses aux questions fréquentes.", QUESTIONS),

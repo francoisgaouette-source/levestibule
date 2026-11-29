@@ -1,6 +1,6 @@
 /* Le Vestibule — la porte d'entrée au crépuscule : le travail reste dehors, la maison est allumée.
-   Bleu de porte, lampe corail, cartes couleur sable. Manrope. Une colonne de téléphone, onglets en bas. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#1b2430,#eef2f5);--soft:light-dark(#5b6675,#a4b0bd);--card:light-dark(#f6f1ea,#19222b);--line:light-dark(#e6ded3,#2a3641);--door:light-dark(#234e6b,#163a52);--lamp:#f0725c;--lampsoft:light-dark(#fde3dd,#43251f);--ok:light-dark(#2f7a55,#6cc79a)}
+   Maquettes de L'Établi : marque #0E4C4B, douce #DBDDD2, orange #D9662F, crème #FAF3E6. Titres Fraunces, texte Manrope. Une colonne de téléphone, onglets en bas. */
+:root{color-scheme:light dark;--bg:light-dark(#FAF3E6,#0e1615);--ink:light-dark(#1d1b18,#eef2ef);--soft:light-dark(#5c625d,#a9b5b0);--card:light-dark(#ffffff,#172422);--line:light-dark(#e3dccd,#2a3b38);--door:light-dark(#0E4C4B,#0B3434);--lamp:#D9662F;--lampsoft:light-dark(#DBDDD2,#22302d);--ok:light-dark(#2f7a55,#6cc79a)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,sans-serif;overflow-x:clip}
@@ -9,7 +9,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system
 .hero{background:var(--door);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 20px 18px;position:relative;overflow:hidden}
 .hero h1{font-size:32px;line-height:1.05;margin:6px 0 4px;font-weight:800;text-wrap:balance;max-width:15ch}
 .hero p{margin:0;opacity:.85;font-size:15px}
-.hero svg{position:absolute;right:-6px;bottom:0;width:150px;height:130px;pointer-events:none}
+.hero .symb-app{position:absolute;right:20px;bottom:18px;width:64px;height:64px;border-radius:16px;background:#DBDDD2;display:grid;place-items:center;pointer-events:none}.hero .symb-app svg{width:50px;height:50px}
 .hero>p,.hero>h1{position:relative;z-index:1;max-width:min(15ch,calc(100% - 100px))}.hero>p{max-width:calc(100% - 100px)}
 .bandeau{background:var(--lampsoft);font-size:14px;padding:10px 20px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 main{padding:16px}
@@ -65,7 +65,7 @@ nav.onglets a.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--lamp)}
 @keyframes glow{from{opacity:.55}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.lamp{animation:none}}
 @media(prefers-color-scheme:dark){button.lien{color:#9cc3d5}}
-@media(max-width:380px){.hero h1{font-size:28px}.hero svg{width:110px;height:100px}nav.onglets a{font-size:12px}}
+@media(max-width:380px){.hero h1{font-size:28px}.hero .symb-app{width:52px;height:52px}.hero .symb-app svg{width:40px;height:40px}nav.onglets a{font-size:12px}}
 
 /* Charlotte */
 .charlotte{width:44px;height:44px;flex:none;border-radius:50%;background:var(--bg);object-fit:cover}
@@ -84,4 +84,4 @@ nav.onglets a.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--lamp)}
 
 /* Lettrage commun de L'Établi : grands titres en Fraunces 800 (le texte courant reste en Manrope) */
 h1,.card h2,.chargement{font-family:Fraunces,Georgia,serif;font-weight:800;letter-spacing:-.01em}
-.card h2{color:light-dark(#234e6b,#eef2f5)}
+.card h2{color:light-dark(#0E4C4B,#eef2ef)}

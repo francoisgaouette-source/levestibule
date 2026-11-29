@@ -9,7 +9,7 @@ window.VESTIBULE_DEMARRAGE = (async () => {
   // Exceptions : le retour de connexion du compte, et le lien d'achat (?acheter) qui mène au paiement.
   const exception = HoldingAI.estRetour() || new URLSearchParams(location.search).has("acheter");
   if (!Installer.verifier({ nom: "Le Vestibule", personnage: "Charlotte", portrait: "https://compte.letabli.ai/personnages/charlotte.webp",
-    marque: "#234E6B", douce: "#F6F1EA", tu: false, exception })) return { installer: true };
+    marque: "#0E4C4B", douce: "#DBDDD2", tu: false, exception })) return { installer: true };
   const dep = await HoldingAI.demarrer({ obligatoire: true });
   if (dep.redirection) return dep;
   window.HOLDINGAI_PORTE = {
