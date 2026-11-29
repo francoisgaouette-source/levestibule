@@ -1,11 +1,13 @@
 // Le Vestibule (HoldingAI) : une minute entre le travail et la maison, avec Charlotte.
 // Sans Supabase configuré (config.js), l'app tourne en mode démo, avec des données d'exemple gardées sur l'appareil.
-// Compte HoldingAI obligatoire (compte.js). Essai de 30 jours, puis 19,99 $ par année pour le foyer.
+// Compte HoldingAI (compte.js). « Résultat d'abord » : sans compte, un essai montre une soirée d'exemple, gardée sur l'appareil;
+// le compte se demande au moment de créer son foyer. Essai de 30 jours, puis 19,99 $ par année pour le foyer.
 (function () {
   "use strict";
   const cfg = window.VESTIBULE_CONFIG || {};
-  const DEMO = !cfg.supabaseUrl;
-  const sb = DEMO ? null : window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { accessToken: async () => (await HoldingAI.jeton()) || null });
+  let DEMO = !cfg.supabaseUrl;  // mode démonstration (sans Supabase), ou essai sans compte (ESSAI)
+  let ESSAI = false;             // essai sans compte : comme la démo, données d'exemple sur l'appareil, aucun appel payant
+  const sb = !cfg.supabaseUrl ? null : window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { accessToken: async () => (await HoldingAI.jeton()) || null });
   const $app = document.getElementById("app");
 
   // ---------- outils
@@ -46,7 +48,7 @@
         { id: uid(), genre: "apporter", titre: "Jour de bibliothèque : rapporter le livre", jour: d(1), heure: null, enfant: "Léa", question: "", source: "Courriel : Horaire de la semaine", responsable: null, fait: false, planifie: false },
         { id: uid(), genre: "apporter", titre: "Éducation physique : vêtements de sport", jour: d(1), heure: null, enfant: "Hugo", question: "", source: "Photo", responsable: alex, fait: false, planifie: false },
         { id: uid(), genre: "formulaire", titre: "Formulaire de la journée pizza à remettre", jour: d(2), heure: null, enfant: "Hugo", question: "", source: "Message collé", responsable: null, fait: false, planifie: false },
-        { id: uid(), genre: "activite", titre: "Sortie hâtive : fin des cours à 14 h 30", jour: d(3), heure: "14:30", enfant: "Hugo", question: "", source: "Courriel : Horaire de la semaine", responsable: null, fait: false, planifie: false },
+        { id: uid(), genre: "activite", titre: "Sortie hâtive : fin des cours à 14 h 30", jour: d(1), heure: "14:30", enfant: "Hugo", question: "", source: "Courriel : Horaire de la semaine", responsable: null, fait: false, planifie: false },
         { id: uid(), genre: "activite", titre: "Photo scolaire", jour: d(6), heure: null, enfant: "Léa", question: "Comment ça s'est passé, la photo?", source: "Courriel : Photo scolaire", responsable: null, fait: false, planifie: false },
         { id: uid(), genre: "conge", titre: "Journée pédagogique", jour: d(12), heure: null, enfant: "", question: "", source: "Calendrier scolaire", responsable: null, fait: false, planifie: false },
       ],
@@ -55,11 +57,12 @@
       depots: [], moments: [], prives: { ical_url: "" },
     };
   }
-  const demoSauver = () => { try { localStorage.setItem("vestibule.demo", JSON.stringify(Object.assign({}, S, { moi: null }))); } catch (e) {} };
+  const CLE_DEMO = () => (ESSAI ? "vestibule.essai" : "vestibule.demo");
+  const demoSauver = () => { try { localStorage.setItem(CLE_DEMO(), JSON.stringify(Object.assign({}, S, { moi: null }))); } catch (e) {} };
 
   async function charger() {
     if (DEMO) {
-      try { S = JSON.parse(localStorage.getItem("vestibule.demo") || "null"); } catch (e) { S = null; }
+      try { S = JSON.parse(localStorage.getItem(CLE_DEMO()) || "null"); } catch (e) { S = null; }
       if (!S) { S = exemple(); demoSauver(); }
       S.moi = S.membres.find((m) => m.user_id === "moi") || S.membres[0];
       return true;
@@ -145,7 +148,7 @@
   const sampleDemo = () => sampleP || (sampleP = (window.claude && window.claude.use ? window.claude.use("sample").catch(() => null) : Promise.resolve(null)));
   async function extraireDemo(c) {
     const sample = await sampleDemo();
-    if (!sample) throw new Error("En mode démo, la lecture par Claude fonctionne seulement dans l'aperçu Claude. Une fois l'app branchée sur Supabase, elle fonctionne partout.");
+    if (!sample) throw new Error(ESSAI ? "Dans l'essai, Charlotte ne lit pas encore vos vrais messages. Créez votre foyer pour qu'elle lise ceux de l'école." : "En mode démo, la lecture par Claude fonctionne seulement dans l'aperçu Claude. Une fois l'app branchée sur Supabase, elle fonctionne partout.");
     const p = "Tu aides des parents occupés au Québec à ne rien manquer de l'école. Aujourd'hui : " + AUJ + ". Enfants : " + S.enfants.map((e) => e.prenom).join(", ") +
       ".\nRetiens SEULEMENT ce qui a une date ou demande une action des parents. Réponds uniquement en JSON : {\"elements\":[{\"genre\":\"activite|apporter|formulaire|payer|conge\",\"achat\":false,\"titre\":\"court, en français\",\"jour\":\"AAAA-MM-JJ\",\"heure\":\"HH:MM ou vide\",\"enfant\":\"prénom ou vide\",\"question\":\"pour une sortie ou un spectacle : question à poser à l'enfant le soir même, sinon vide\"}]}\n\nCONTENU :\n" + (c.texte || "(voir l'image)");
     const opts = {};
@@ -190,7 +193,9 @@
     return out;
   }
   async function chargerCal() {
-    if (DEMO || !(S.prives && S.prives.ical_url)) { cal = null; return; }
+    // Démo et essai : un agenda d'exemple (un appel demain à 14 h), pour voir Charlotte repérer un conflit
+    if (DEMO) { cal = [{ titre: "Appel avec un client (exemple)", debut: "14:00", fin: "14:30", journee: false }]; return; }
+    if (!(S.prives && S.prives.ical_url)) { cal = null; return; }
     try { const r = await fonction("calendrier", { action: "demain" }); cal = r.evenements; calErr = ""; }
     catch (e) { cal = null; calErr = e.message; }
     if (onglet === "ce-soir") rendre();
@@ -331,7 +336,8 @@
         <div class="adresse">${esc(lienCal)}</div><div class="row"><button class="ghost small" data-a="copier" data-t="${esc(lienCal)}">Copier le lien</button></div>` : ""}</div>
 
     ${blocForfait()}
-    <div class="card"><h2>${DEMO ? "Mode démo" : "Compte"}</h2>
+    ${ESSAI ? `<div class="card"><h2>Essai</h2><p class="muted">Une soirée d'exemple, gardée sur cet appareil. Rien n'est envoyé.</p><div class="row"><button data-a="commencer">Créer mon foyer</button><button class="ghost" data-a="demo-exemple">Remettre l'exemple</button></div></div>` : ""}
+    <div class="card"${ESSAI ? " hidden" : ""}><h2>${DEMO ? "Mode démo" : "Compte"}</h2>
       ${DEMO ? `<p class="muted">Les données d'exemple restent sur cet appareil.</p><div class="row"><button class="ghost" data-a="demo-vider">Tout effacer</button><button class="ghost" data-a="demo-exemple">Remettre l'exemple</button></div>`
         : `<p class="muted">Fuseau horaire : ${esc(f.fuseau)}</p><div class="row"><button class="ghost" type="button" data-hai-inviter>Inviter quelqu'un</button><button class="ghost" data-a="deconnexion">Se déconnecter</button><a class="btn ghost" href="${esc(HoldingAI.compteUrl)}" target="_blank" rel="noopener">Mon compte L’Établi</a></div>`}</div>`;
   }
@@ -356,7 +362,8 @@
     const prenom = S.moi && S.moi.prenom;
     $app.innerHTML = `<header class="hero">${DEMO ? "" : `<button type="button" class="hai-porte-btn" data-hai-porte aria-label="Mon compte (Philippe, L’Établi)" title="Mon compte"></button>`}<p>${esc(salut + (prenom && prenom !== "Moi" ? ", " + prenom : ""))} · ${esc(fmt(AUJ))}</p><h1>${esc(titre)}</h1><p>${onglet === "ce-soir" ? "Une minute, puis la maison." : "Le Vestibule, avec Charlotte"}</p>
       <span class="symb-app" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="4" y="12" width="24" height="4" rx="2" fill="#0E4C4B"/><circle cx="9" cy="10" r="2.4" fill="#0E4C4B"/><circle cx="16" cy="10" r="2.4" fill="#0E4C4B"/><circle cx="23" cy="10" r="2.4" fill="#0E4C4B"/><path d="M16 16c-4 2-6 9-5 26 3 2 7 2 10 0 1-17-1-24-5-26z" fill="#0E4C4B"/><path d="M33 5h25v53H33z" fill="#0E4C4B"/><path d="M37 9h17v45H37z" fill="none" stroke="#FAF3E6" stroke-width="1.8"/><path d="M37 29h17" stroke="#FAF3E6" stroke-width="1.8"/><circle cx="50" cy="34" r="1.9" fill="#D9662F"/></svg></span></header>
-      ${DEMO ? `<div class="bandeau"><span>Mode démo : données d'exemple sur cet appareil.</span></div>` : bandeauForfait()}
+      ${ESSAI ? `<div class="bandeau"><span>Essai : une soirée d'exemple, sans compte.</span><button class="small" data-a="commencer">Créer mon foyer</button></div>`
+        : DEMO ? `<div class="bandeau"><span>Mode démo : données d'exemple sur cet appareil.</span></div>` : bandeauForfait()}
       <main>${vues[onglet]()}</main>
       <nav class="onglets" aria-label="Onglets"><div class="in">${ONGLETS.map((o) => `<a href="#${o[0]}" class="${o[0] === onglet ? "on" : ""}"${o[0] === onglet ? ' aria-current="page"' : ""}>${o[1]}</a>`).join("")}</div></nav>`;
     brancher();
@@ -451,6 +458,10 @@
     const a = b.dataset.a, id = b.dataset.id;
     const el = () => S.elements.find((x) => x.id === id);
     switch (a) {
+      case "commencer": // fin de l'essai : sur téléphone, d'abord l'écran d'accueil, puis le compte depuis l'icône (l'iPhone ne partage pas la connexion de Safari)
+        if (!Installer.demander({ nom: "Le Vestibule", personnage: "Charlotte", portrait: "https://compte.letabli.ai/personnages/charlotte.webp", marque: "#0E4C4B", douce: "#DBDDD2", tu: false,
+          raison: "Pour créer votre foyer, mettez d'abord Le Vestibule sur votre écran d'accueil; vous créerez votre compte en l'ouvrant." })) break;
+        b.disabled = true; try { await HoldingAI.connecter(); } catch (e) { statut = "La connexion n'a pas pu démarrer. Réessayez."; b.disabled = false; rendre(); } break;
       case "connexion": b.disabled = true; try { await HoldingAI.connecter(); } catch (e) { statut = "La connexion n'a pas pu démarrer. Réessayez."; b.disabled = false; rendre(); } break;
       case "deconnexion": if (!DEMO) { HoldingAI.deconnexion(); location.reload(); } break;
       case "aller": location.hash = "#" + b.dataset.o; break;
@@ -515,12 +526,13 @@
     rendre(); ecouter(); chargerCal();
   }
   (async () => {
-    if (DEMO) { await charger(); rendre(); return; }
+    if (DEMO) { await charger(); chargerCal(); rendre(); return; }
     const dep = await (window.VESTIBULE_DEMARRAGE || Promise.resolve({}));
     if (dep && dep.redirection) return; // on part chez Philippe (compte HoldingAI) et on revient
     if (dep && dep.installer) { $app.innerHTML = ""; return; } // téléphone dans le navigateur : écran « Mettez Le Vestibule sur votre écran d'accueil »
     const s = await HoldingAI.session();
-    if (!s) { S = null; statut = dep && dep.erreur ? "La connexion n'a pas fonctionné. Réessayez." : ""; rendre(); return; }
+    // Résultat d'abord : sans compte, l'essai (une soirée d'exemple sur l'appareil, aucun appel payant)
+    if (!s) { ESSAI = true; DEMO = true; await charger(); chargerCal(); rendre(); if (dep && dep.erreur) toast("La connexion n'a pas fonctionné. Réessayez."); return; }
     prenomCompte = s.nom || "";
     await demarrerSession();
     if (new URLSearchParams(location.search).has("acheter") && S && S.foyer && estProprio()) { history.replaceState(null, "", location.pathname + location.hash); location.href = lienAchat(); }

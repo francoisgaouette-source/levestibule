@@ -38,6 +38,8 @@ Le texte des courriels, messages et photos n'est jamais conservé : seuls les é
 
 Sans `supabaseUrl` dans `web/config.js`, l'app roule en mode démonstration (données d'exemple sur l'appareil, sans compte).
 
+« Résultat d'abord » : sans compte, l'app en ligne montre un essai, une soirée d'exemple gardée sur l'appareil (avec un agenda d'exemple, pour que Charlotte repère un conflit demain). Aucun appel à Claude ni à Supabase pendant l'essai. Le bouton « Créer mon foyer » demande le compte; sur téléphone, il demande d'abord de mettre l'app sur l'écran d'accueil (`Installer.demander`, avec « Revenir à l'essai »). Une fois connecté, sur téléphone, l'app s'utilise depuis l'écran d'accueil (`Installer.verifier`).
+
 ## En place
 
 - Projet Supabase **Le Vestibule** (`jjvwwstovcrqodridfuu`, Canada) : tables, sécurité, temps réel et rappel aux 15 minutes installés; fonctions `extraire`, `courriel-ecole`, `rappel`, `calendrier` et `stripe-webhook` déployées (sans vérification JWT). Adresse et clé publique dans `web/config.js`. Secrets `ANTHROPIC_API_KEY` et `COURRIEL_SECRET` enregistrés.
