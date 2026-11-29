@@ -518,6 +518,7 @@
     if (DEMO) { await charger(); rendre(); return; }
     const dep = await (window.VESTIBULE_DEMARRAGE || Promise.resolve({}));
     if (dep && dep.redirection) return; // on part chez Philippe (compte HoldingAI) et on revient
+    if (dep && dep.installer) { $app.innerHTML = ""; return; } // téléphone dans le navigateur : écran « Mettez Le Vestibule sur votre écran d'accueil »
     const s = await HoldingAI.session();
     if (!s) { S = null; statut = dep && dep.erreur ? "La connexion n'a pas fonctionné. Réessayez." : ""; rendre(); return; }
     prenomCompte = s.nom || "";

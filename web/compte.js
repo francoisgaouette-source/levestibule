@@ -5,6 +5,11 @@ window.VESTIBULE_DEMARRAGE = (async () => {
   "use strict";
   const cfg = window.VESTIBULE_CONFIG || {};
   if (!cfg.supabaseUrl) return { session: null, demo: true }; // mode démonstration : pas de compte
+  // Sur téléphone et tablette, l'app s'utilise depuis son icône sur l'écran d'accueil (installer.js commun).
+  // Exceptions : le retour de connexion du compte, et le lien d'achat (?acheter) qui mène au paiement.
+  const exception = HoldingAI.estRetour() || new URLSearchParams(location.search).has("acheter");
+  if (!Installer.verifier({ nom: "Le Vestibule", personnage: "Charlotte", portrait: "https://compte.letabli.ai/personnages/charlotte.webp",
+    marque: "#234E6B", douce: "#F6F1EA", tu: false, exception })) return { installer: true };
   const dep = await HoldingAI.demarrer({ obligatoire: true });
   if (dep.redirection) return dep;
   window.HOLDINGAI_PORTE = {
