@@ -13,8 +13,8 @@ LUCIE = '''<img class="charlotte" src="/charlotte-tete.webp" alt="" width="320" 
 
 PORTE = '''<svg class="porte" viewBox="0 0 150 130" aria-hidden="true"><rect x="62" y="18" width="62" height="112" rx="4" fill="rgba(255,255,255,.12)"/><rect x="70" y="26" width="46" height="104" fill="#fbd9a8"/><path d="M70 26 L52 34 L52 130 L70 130 Z" fill="rgba(255,255,255,.22)"/><circle cx="57" cy="84" r="2.5" fill="#fff"/><circle cx="135" cy="22" r="6" fill="#f0725c"/></svg>'''
 
-# Le symbole de l'app : la porte entrouverte, comme l'icône de l'app (web/icons/icon.svg)
-SYMBOLE = '''<svg class="symbole" viewBox="0 0 512 512" width="32" height="32" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#234E6B"/><rect x="176" y="112" width="200" height="300" rx="10" fill="#ffffff" fill-opacity=".14"/><rect x="200" y="136" width="152" height="276" fill="#FBD9A8"/><path d="M200 136 L140 162 L140 412 L200 412 Z" fill="#ffffff" fill-opacity=".3"/><circle cx="158" cy="290" r="9" fill="#fff"/><rect x="96" y="404" width="320" height="16" rx="8" fill="#F0725C"/></svg>'''
+# Le symbole de l'app : la patère, le manteau et la porte d'entrée (le même que web/site/symbole.svg)
+SYMBOLE = '''<svg class="symbole" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect x="5" y="14" width="24" height="4" rx="2" fill="#1E6A72"/><circle cx="10" cy="20.5" r="2.4" fill="#1E6A72"/><circle cx="17" cy="20.5" r="2.4" fill="#1E6A72"/><circle cx="24" cy="20.5" r="2.4" fill="#1E6A72"/><path d="M17 22c-5 3-8 11-7.5 28h15c.5-17-2.5-25-7.5-28z" fill="#E3A857"/><path d="M17 22v14" stroke="#C98D3F" stroke-width="1.6" stroke-linecap="round"/><rect x="34" y="7" width="24" height="47" rx="2" fill="#1E6A72"/><rect x="38.5" y="12" width="15" height="17" rx="1.5" fill="none" stroke="#E0EAEB" stroke-width="1.8"/><rect x="38.5" y="33" width="15" height="16" rx="1.5" fill="none" stroke="#E0EAEB" stroke-width="1.8"/><circle cx="37.8" cy="31" r="1.9" fill="#E3A857"/><rect x="4" y="54" width="56" height="4" rx="2" fill="#E3A857"/></svg>'''
 # Le petit établi de la signature « Fait à L'Établi »
 ETABLI = '''<svg width="12" height="12" viewBox="0 0 64 64" aria-hidden="true"><rect x="40" y="10" width="14" height="10" rx="2" fill="#B8954A"/><rect x="45" y="20" width="4" height="4" fill="#B8954A"/><rect x="4" y="24" width="56" height="9" rx="2.5" fill="currentColor"/><rect x="10" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="48" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="16" y="45" width="32" height="4" fill="currentColor"/><rect x="2" y="27" width="5" height="12" rx="1.5" fill="#B8954A"/></svg>'''
 PORTRAIT = 'https://compte.letabli.ai/personnages/charlotte.webp'  # portrait officiel de Charlotte (compte commun)
@@ -40,7 +40,7 @@ def page(chemin, titre, description, corps, script=''):
 <meta name="theme-color" content="#234e6b">
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>

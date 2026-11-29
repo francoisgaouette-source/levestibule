@@ -116,3 +116,10 @@ footer .copy{flex-basis:100%;margin:0;font-size:13px}
   .grille.deux{grid-template-columns:minmax(0,1fr);gap:8px}
 }
 @media(max-width:480px){.legendes{grid-template-columns:minmax(0,1fr)}.logo{font-size:17px}.droite{gap:10px}.droite a{font-size:14px}.droite .ouvrir{padding:6px 12px}}
+
+/* ---- Lettrage commun de L'Établi : nom de l'app et grands titres en Fraunces 800, dans la couleur de l'app ---- */
+:root{--titreCouleur:light-dark(#234e6b,#eef2f5)}
+h1,h2,.logo,.sig-nom{font-family:Fraunces,Georgia,serif;font-weight:800;letter-spacing:-.01em}
+.bande:not(.fin) h1,.bande:not(.fin) h2,.sig-nom{color:var(--titreCouleur)}
+.logo .symbole{background:#F6F1EA;border-radius:8px;padding:2px;box-shadow:none}
+.signature .symbole{background:#F6F1EA;border-radius:9px;padding:2px}
