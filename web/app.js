@@ -30,7 +30,7 @@
   // ---------- état
   // S : foyer, moi (fiche membre), membres, enfants, elements, achats, gens, depots, moments, prives
   let S = null, onglet = (location.hash || "#ce-soir").slice(1), occupe = "", statut = "", brouillon = "", cal = null, calErr = "";
-  const ONGLETS = [["ce-soir", "Ce soir"], ["ecole", "École"], ["acheter", "À acheter"], ["gens", "Gens"], ["reglages", "Réglages"]];
+  const ONGLETS = [["ce-soir", "Ce soir"], ["ecole", "École"], ["acheter", "À acheter"], ["gens", "Gens"], ["reglages", "Compte"]]; // « Compte » toujours en dernier (gabarit « L'app selon l'appareil »)
 
   // =====================================================================
   // Données : Supabase, ou mode démo (localStorage)
@@ -271,7 +271,7 @@
     if (jour) liste += "</ul>";
     const conges = S.elements.filter((e) => e.genre === "conge" && dans(e.jour) >= 0).sort((a, b) => a.jour.localeCompare(b.jour));
     const adr = `famille-${S.foyer.code_courriel}@${cfg.domaineCourriel || "levestibule.ai"}`;
-    return `<div class="card"><h2>Ajouter des messages de l'école</h2><p class="muted">Claude en retire les dates et les choses à faire. Le texte des messages n'est pas conservé.</p>
+    return `<div class="card" id="ajouter"><h2>Ajouter une activité de l'école</h2><p class="muted">Claude en retire les dates et les choses à faire. Le texte des messages n'est pas conservé.</p>
       <div class="row"><label class="btn" style="margin:0">Photo ou capture<input type="file" accept="image/*" id="photo" hidden></label></div>
       <textarea id="coller" placeholder="Ou collez un message de Mozaïk, de Clic école ou du groupe de la classe" style="margin-top:10px"></textarea>
       <div class="row"><button class="ghost" data-a="extraire"${occupe ? " disabled" : ""}>Lire le message</button></div>
@@ -342,6 +342,37 @@
         : `<p class="muted">Fuseau horaire : ${esc(f.fuseau)}</p><div class="row"><button class="ghost" type="button" data-hai-inviter>Inviter quelqu'un</button><button class="ghost" data-a="deconnexion">Se déconnecter</button><a class="btn ghost" href="${esc(HoldingAI.compteUrl)}" target="_blank" rel="noopener">Mon compte L’Établi</a></div>`}</div>`;
   }
 
+  // ---------- Gabarit « L'app selon l'appareil » (29 novembre 2026)
+  const PORTRAIT = "https://compte.letabli.ai/personnages/charlotte.webp";
+  const ETABLI = `<svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><rect x="40" y="10" width="14" height="10" rx="2" fill="#D9662F"/><rect x="45" y="20" width="4" height="4" fill="#D9662F"/><rect x="4" y="24" width="56" height="9" rx="2.5" fill="currentColor"/><rect x="10" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="48" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="16" y="45" width="32" height="4" fill="currentColor"/><rect x="2" y="27" width="5" height="12" rx="1.5" fill="#D9662F"/></svg>`;
+  // Première visite (essai, sans compte) : la promesse et le bouton d'abord, puis Charlotte et « Demain en un coup d'œil »
+  function vueEssaiHaut() {
+    const dem = S.elements.filter((e) => e.jour === DEMAIN && e.genre !== "conge").sort((a, b) => (a.heure || "99").localeCompare(b.heure || "99"));
+    const cf = conflits();
+    return `<section class="essai-haut">
+      <div class="essai-texte"><h2 class="promesse">Laissez le travail à la porte.</h2>
+        <p>Chaque soir, une minute : déposer le travail, voir ce qu'il faut pour l'école demain, et penser à quelqu'un qui compte.</p>
+        <button class="bouton-essai" data-a="commencer">Créer mon foyer</button>
+        <p class="muted petit">30 jours gratuits. Un seul compte pour toutes les apps de L’Établi.</p></div>
+      <figure class="essai-portrait"><img src="${PORTRAIT}" alt="Charlotte" width="320" height="320"><figcaption><b>Charlotte</b> · Votre guide</figcaption></figure>
+      <div class="carte-resultat"><h3>Demain en un coup d'œil <span class="tag">Exemple</span></h3>
+        ${cf.map((c) => `<p class="alerte">Charlotte a repéré un conflit : ${esc(c)}</p>`).join("")}
+        <ul class="coup-oeil">${dem.map((e) => `<li><span class="h">${esc(e.heure ? hm(e.heure) : "Toute la journée")}</span><span>${esc(e.titre)}</span><b>${esc(e.enfant || "")}</b></li>`).join("")}</ul></div>
+    </section>`;
+  }
+  // Panneau de détail (iPad paysage et ordinateur) : la semaine en un coup d'œil, à partir des vrais éléments
+  function vueSemaine() {
+    const sem = S.elements.filter((e) => !e.fait && dans(e.jour) >= 0 && dans(e.jour) <= 7);
+    const sansQui = sem.filter((e) => e.genre !== "conge" && !e.responsable).length;
+    const papiers = sem.filter((e) => e.genre === "formulaire" || e.genre === "payer");
+    const conge = S.elements.filter((e) => e.genre === "conge" && dans(e.jour) >= 0).sort((a, b) => a.jour.localeCompare(b.jour))[0];
+    return `<h2>Cette semaine</h2>
+      <div class="chiffre-carte"><b>${sansQui}</b><span>élément${sansQui > 1 ? "s" : ""} de l'école sans « qui s'en occupe »</span></div>
+      ${papiers.length ? `<h3>Formulaires et paiements</h3><ul class="list">${papiers.map((e) => `<li><div class="grow"><div class="t">${esc(e.titre)}</div><span class="tag">${esc(fmt(e.jour))}</span>${e.enfant ? `<span class="tag">${esc(e.enfant)}</span>` : ""}</div></li>`).join("")}</ul>` : ""}
+      ${conge ? `<h3>Prochain congé</h3><p>${esc(conge.titre)} : ${esc(fmt(conge.jour))}${conge.planifie ? " (prévu)" : ""}</p>` : ""}
+      <p><a class="lien-fort" href="#ecole">Voir tout ce qui vient de l'école</a></p>`;
+  }
+
   function vueAccueil(etat) {
     if (etat === "creer") return `<section class="accueil">${LUCIE}<h1>Bienvenue au vestibule.</h1><p class="grand">Je suis Charlotte. Chaque soir, une minute entre le travail et la maison. Commençons par la famille : l'essai est gratuit pendant 30 jours.</p>
       <form id="f-foyer"><label for="c-prenom">Votre prénom</label><input id="c-prenom" required maxlength="40" autocomplete="given-name" value="${esc(prenomCompte)}">
@@ -360,12 +391,26 @@
     if (!vues[onglet]) onglet = "ce-soir";
     const titre = onglet === "ce-soir" ? "Laissez le travail ici." : ONGLETS.find((o) => o[0] === onglet)[1];
     const prenom = S.moi && S.moi.prenom;
-    $app.innerHTML = `<header class="hero">${DEMO ? "" : `<button type="button" class="hai-porte-btn" data-hai-porte aria-label="Mon compte (Philippe, L’Établi)" title="Mon compte"></button>`}<p>${esc(salut + (prenom && prenom !== "Moi" ? ", " + prenom : ""))} · ${esc(fmt(AUJ))}</p><h1>${esc(titre)}</h1><p>${onglet === "ce-soir" ? "Une minute, puis la maison." : "Le Vestibule, avec Charlotte"}</p>
-      <span class="symb-app" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="4" y="12" width="24" height="4" rx="2" fill="#0E4C4B"/><circle cx="9" cy="10" r="2.4" fill="#0E4C4B"/><circle cx="16" cy="10" r="2.4" fill="#0E4C4B"/><circle cx="23" cy="10" r="2.4" fill="#0E4C4B"/><path d="M16 16c-4 2-6 9-5 26 3 2 7 2 10 0 1-17-1-24-5-26z" fill="#0E4C4B"/><path d="M33 5h25v53H33z" fill="#0E4C4B"/><path d="M37 9h17v45H37z" fill="none" stroke="#FAF3E6" stroke-width="1.8"/><path d="M37 29h17" stroke="#FAF3E6" stroke-width="1.8"/><circle cx="50" cy="34" r="1.9" fill="#D9662F"/></svg></span></header>
-      ${ESSAI ? `<div class="bandeau"><span>Essai : une soirée d'exemple, sans compte.</span><button class="small" data-a="commencer">Créer mon foyer</button></div>`
-        : DEMO ? `<div class="bandeau"><span>Mode démo : données d'exemple sur cet appareil.</span></div>` : bandeauForfait()}
-      <main>${vues[onglet]()}</main>
-      <nav class="onglets" aria-label="Onglets"><div class="in">${ONGLETS.map((o) => `<a href="#${o[0]}" class="${o[0] === onglet ? "on" : ""}"${o[0] === onglet ? ' aria-current="page"' : ""}>${o[1]}</a>`).join("")}</div></nav>`;
+    const essaiAccueil = ESSAI && onglet === "ce-soir";
+    const liens = (cls) => ONGLETS.map((o) => `<a href="#${o[0]}" class="${o[0] === onglet ? cls : ""}"${o[0] === onglet ? ' aria-current="page"' : ""}>${o[1]}</a>`).join("");
+    const compte = DEMO && !ESSAI ? "" : ESSAI ? `<button type="button" class="mon-compte" data-a="commencer">Se connecter</button>`
+      : `<button type="button" class="mon-compte" data-hai-porte aria-label="Mon compte">${ETABLI}<span>Mon compte</span></button>`;
+    const action = !ESSAI && onglet === "ce-soir" ? `<div class="action-principale"><button data-a="ajouter-activite">Ajouter une activité</button></div>` : "";
+    document.body.classList.toggle("avec-action", !!action);
+    document.body.classList.toggle("essai-accueil", essaiAccueil);
+    $app.innerHTML = `<div class="cadre">
+      <aside class="menu-lateral" aria-label="Menu"><div class="ml-marque"><img src="${PORTRAIT}" alt="" width="40" height="40"><div><b>Le Vestibule</b><i>Fait à L’Établi</i></div></div>
+        <nav>${liens("actif")}</nav></aside>
+      <div class="espace">
+        <header class="hero"><div class="entete"><span class="nom"><img src="${PORTRAIT}" alt="" width="32" height="32"><b>Le Vestibule</b></span>${compte}</div>
+          ${essaiAccueil ? "" : `<p>${esc(salut + (prenom && prenom !== "Moi" ? ", " + prenom : ""))} · ${esc(fmt(AUJ))}</p><h1>${esc(titre)}</h1><p>${onglet === "ce-soir" ? "Une minute, puis la maison." : "Le Vestibule, avec Charlotte"}</p>`}</header>
+        ${essaiAccueil ? "" : ESSAI ? `<div class="bandeau"><span>Essai : une soirée d'exemple, sans compte.</span><button class="small" data-a="commencer">Créer mon foyer</button></div>`
+          : DEMO ? `<div class="bandeau"><span>Mode démo : données d'exemple sur cet appareil.</span></div>` : bandeauForfait()}
+        <main>${essaiAccueil ? vueEssaiHaut() + `<h2 class="sous-titre">La soirée d'exemple</h2>` : ""}${vues[onglet]()}${action}</main>
+      </div>
+      <aside class="detail" aria-label="Cette semaine">${vueSemaine()}</aside>
+    </div>
+    <nav class="onglets" aria-label="Onglets"><div class="in">${liens("on")}</div></nav>`;
     brancher();
   }
 
@@ -458,6 +503,8 @@
     const a = b.dataset.a, id = b.dataset.id;
     const el = () => S.elements.find((x) => x.id === id);
     switch (a) {
+      case "ajouter-activite": // les activités arrivent par photo, capture ou message collé (Claude en retire les dates)
+        location.hash = "#ecole"; setTimeout(() => { const c = document.getElementById("coller"); if (c) { c.scrollIntoView({ block: "center" }); c.focus({ preventScroll: true }); } }, 60); break;
       case "commencer": // fin de l'essai : sur téléphone, d'abord l'écran d'accueil, puis le compte depuis l'icône (l'iPhone ne partage pas la connexion de Safari)
         if (!Installer.demander({ nom: "Le Vestibule", personnage: "Charlotte", portrait: "https://compte.letabli.ai/personnages/charlotte.webp", marque: "#0E4C4B", douce: "#DBDDD2", tu: false,
           raison: "Pour créer votre foyer, mettez d'abord Le Vestibule sur votre écran d'accueil; vous créerez votre compte en l'ouvrant." })) break;
