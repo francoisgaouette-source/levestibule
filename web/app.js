@@ -345,6 +345,10 @@
   // ---------- Gabarit « L'app selon l'appareil » (29 novembre 2026)
   const PORTRAIT = "https://compte.letabli.ai/personnages/charlotte.webp";
   const ETABLI = `<svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><rect x="40" y="10" width="14" height="10" rx="2" fill="#D9662F"/><rect x="45" y="20" width="4" height="4" fill="#D9662F"/><rect x="4" y="24" width="56" height="9" rx="2.5" fill="currentColor"/><rect x="10" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="48" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="16" y="45" width="32" height="4" fill="currentColor"/><rect x="2" y="27" width="5" height="12" rx="1.5" fill="#D9662F"/></svg>`;
+  // Les deux icônes communes de L'Établi (30 novembre 2026), sans texte : « Une idée? » et « Questions et pépins »
+  const AMPOULE = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const QUESTION = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.2" fill="currentColor"/></svg>`;
+  const ICONES = `<span class="icones-aide"><a class="icone-aide" href="https://letabli.ai/#idee" target="_blank" rel="noopener" aria-label="Une idée?" title="Une idée?">${AMPOULE}</a><a class="icone-aide" href="https://letabli.ai/#contact" target="_blank" rel="noopener" aria-label="Questions et pépins" title="Questions et pépins">${QUESTION}</a></span>`;
   // Première visite (essai, sans compte) : la promesse et le bouton d'abord, puis Charlotte et « Demain en un coup d'œil »
   function vueEssaiHaut() {
     const dem = S.elements.filter((e) => e.jour === DEMAIN && e.genre !== "conge").sort((a, b) => (a.heure || "99").localeCompare(b.heure || "99"));
@@ -400,9 +404,9 @@
     document.body.classList.toggle("essai-accueil", essaiAccueil);
     $app.innerHTML = `<div class="cadre">
       <aside class="menu-lateral" aria-label="Menu"><div class="ml-marque"><img src="${PORTRAIT}" alt="" width="40" height="40"><div><b>Le Vestibule</b><i>Fait à L’Établi</i></div></div>
-        <nav>${liens("actif")}</nav></aside>
+        <nav>${liens("actif").replace(/<a href="#reglages"/, ICONES + '<a href="#reglages"')}</nav></aside>
       <div class="espace">
-        <header class="hero"><div class="entete"><span class="nom"><img src="${PORTRAIT}" alt="" width="32" height="32"><b>Le Vestibule</b></span>${compte}</div>
+        <header class="hero"><div class="entete"><span class="nom"><img src="${PORTRAIT}" alt="" width="32" height="32"><b>Le Vestibule</b></span><span class="entete-droite">${ICONES}${compte}</span></div>
           ${essaiAccueil ? "" : `<p>${esc(salut + (prenom && prenom !== "Moi" ? ", " + prenom : ""))} · ${esc(fmt(AUJ))}</p><h1>${esc(titre)}</h1><p>${onglet === "ce-soir" ? "Une minute, puis la maison." : "Le Vestibule, avec Charlotte"}</p>`}</header>
         ${essaiAccueil ? "" : ESSAI ? `<div class="bandeau"><span>Essai : une soirée d'exemple, sans compte.</span><button class="small" data-a="commencer">Créer mon foyer</button></div>`
           : DEMO ? `<div class="bandeau"><span>Mode démo : données d'exemple sur cet appareil.</span></div>` : bandeauForfait()}

@@ -170,3 +170,16 @@ button.small,.bandeau .btn{min-height:44px}
 button.icon{min-height:44px}
 nav.onglets a{min-height:50px;display:flex;align-items:center;justify-content:center}
 @media (min-width:1100px){body:not(.essai-accueil) .hero .entete:not(:has(.mon-compte)){display:none}}
+/* Icônes communes « Une idée? » et « Questions et pépins » : icône seule, cible de 44 px, couleur du texte */
+.entete-droite{display:flex;align-items:center;gap:4px}
+.icones-aide{display:flex;gap:2px}
+.icone-aide{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:inherit;background:none}
+.icone-aide:hover{background:rgb(250 243 230/.12)}
+.menu-lateral .icones-aide{margin-top:auto;padding:0 6px 6px}
+.menu-lateral .icones-aide .icone-aide{width:44px;min-height:44px;padding:0;justify-content:center}
+/* Ordinateur : les icônes sont en bas du menu latéral, au-dessus de « Compte » (pas en double dans l'en-tête) */
+@media (min-width:1100px){.menu-lateral a:last-child{margin-top:0}body:not(.essai-accueil) .hero .entete .icones-aide{display:none}}
+.icone-aide,.icones-aide{flex:none}
+@media (max-width:420px){.hero .entete .nom b{font-size:17px}.mon-compte{padding:0 10px;font-size:14px}}
+.mon-compte,.hero .entete .nom b{white-space:nowrap}
+@media (max-width:380px){.hero .entete .nom{gap:8px}.hero .entete img{width:28px;height:28px}.icones-aide{gap:0}}
