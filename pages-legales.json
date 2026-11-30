@@ -2,7 +2,7 @@
   "nom": "Le Vestibule",
   "deNom": "du Vestibule",
   "leNom": "Le Vestibule",
-  "courriel": "bonjour@levestibule.ai",
+  "courriel": "bonjour@letabli.ai",
   "app": "https://app.levestibule.ai/",
   "accueil": "./",
   "symbole": "symbole.svg",
@@ -32,7 +32,7 @@
     "Répondre à vos demandes."
   ],
   "fournisseurs": "Supabase (hébergement des données, au Canada), le compte L’Établi (connexion), Cloudflare (site, app et réception des courriels transférés) et Anthropic (lecture des messages de l’école)",
-  "conservation": "[Durée de conservation après la fin de l’essai ou du forfait.] Vous pouvez demander la suppression complète de votre foyer en écrivant à bonjour@levestibule.ai.",
+  "conservation": "[Durée de conservation après la fin de l’essai ou du forfait.] Vous pouvez demander la suppression complète de votre foyer en écrivant à bonjour@letabli.ai.",
   "service": "Le Vestibule est une application web qui aide un foyer de jusqu’à 4 personnes à organiser la fin de la journée : messages de l’école, achats, rappels, gens à qui penser et notes personnelles.",
   "formules": [
     "Essai : 30 jours gratuits, avec toutes les fonctions.",

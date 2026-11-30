@@ -5,7 +5,7 @@ import os, datetime
 ICI = os.path.dirname(os.path.abspath(__file__))
 SORTIE = os.path.join(ICI, '..', 'web', 'site')
 APP = 'https://app.levestibule.ai'
-COURRIEL = 'bonjour@levestibule.ai'
+COURRIEL = 'bonjour@letabli.ai'
 PRIX = '19,99 $'
 STRIPE = ''  # lien de paiement Stripe (buy.stripe.com/…) : vide = « Les ventes ouvrent bientôt »
 
