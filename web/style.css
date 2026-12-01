@@ -183,3 +183,6 @@ nav.onglets a{min-height:50px;display:flex;align-items:center;justify-content:ce
 @media (max-width:420px){.hero .entete .nom b{font-size:17px}.mon-compte{padding:0 10px;font-size:14px}}
 .mon-compte,.hero .entete .nom b{white-space:nowrap}
 @media (max-width:380px){.hero .entete .nom{gap:8px}.hero .entete img{width:28px;height:28px}.icones-aide{gap:0}}
+
+/* Le logo de l’app à côté du nom (décision de Francois, 1er décembre 2026) */
+.ml-marque img.logo-app,.hero .entete .nom img.logo-app{border-radius:9px;object-fit:contain;background:none}

@@ -403,10 +403,10 @@
     document.body.classList.toggle("avec-action", !!action);
     document.body.classList.toggle("essai-accueil", essaiAccueil);
     $app.innerHTML = `<div class="cadre">
-      <aside class="menu-lateral" aria-label="Menu"><div class="ml-marque"><img src="${PORTRAIT}" alt="" width="40" height="40"><div><b>Le Vestibule</b><i>Fait à L’Établi</i></div></div>
+      <aside class="menu-lateral" aria-label="Menu"><div class="ml-marque"><img class="logo-app" src="/icons/icon.svg" alt="" width="40" height="40"><div><b>Le Vestibule</b><i>Fait à L’Établi</i></div></div>
         <nav>${liens("actif").replace(/<a href="#reglages"/, ICONES + '<a href="#reglages"')}</nav></aside>
       <div class="espace">
-        <header class="hero"><div class="entete"><span class="nom"><img src="${PORTRAIT}" alt="" width="32" height="32"><b>Le Vestibule</b></span><span class="entete-droite">${ICONES}${compte}</span></div>
+        <header class="hero"><div class="entete"><span class="nom"><img class="logo-app" src="/icons/icon.svg" alt="" width="32" height="32"><b>Le Vestibule</b></span><span class="entete-droite">${ICONES}${compte}</span></div>
           ${essaiAccueil ? "" : `<p>${esc(salut + (prenom && prenom !== "Moi" ? ", " + prenom : ""))} · ${esc(fmt(AUJ))}</p><h1>${esc(titre)}</h1><p>${onglet === "ce-soir" ? "Une minute, puis la maison." : "Le Vestibule, avec Charlotte"}</p>`}</header>
         ${essaiAccueil ? "" : ESSAI ? `<div class="bandeau"><span>Essai : une soirée d'exemple, sans compte.</span><button class="small" data-a="commencer">Créer mon foyer</button></div>`
           : DEMO ? `<div class="bandeau"><span>Mode démo : données d'exemple sur cet appareil.</span></div>` : bandeauForfait()}
