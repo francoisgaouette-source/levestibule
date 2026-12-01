@@ -9,7 +9,7 @@ COURRIEL = 'bonjour@letabli.ai'
 PRIX = '19,99 $'
 STRIPE = ''  # lien de paiement Stripe (buy.stripe.com/…) : vide = « Les ventes ouvrent bientôt »
 
-LUCIE = '''<img class="charlotte" src="/charlotte-tete.webp" alt="" width="320" height="320">'''
+LUCIE = '''<img class="charlotte" src="/charlotte.webp" alt="" width="320" height="320">'''
 
 PORTE = '''<svg class="porte" viewBox="0 0 150 130" aria-hidden="true"><rect x="62" y="18" width="62" height="112" rx="4" fill="rgba(255,255,255,.12)"/><rect x="70" y="26" width="46" height="104" fill="#FAF3E6"/><path d="M70 26 L52 34 L52 130 L70 130 Z" fill="rgba(255,255,255,.22)"/><circle cx="57" cy="84" r="2.5" fill="#fff"/><circle cx="135" cy="22" r="6" fill="#D9662F"/></svg>'''
 
@@ -95,7 +95,7 @@ COMMENT = f'''<section class="bande"><div class="wrap narrow prose">
 </div></section>'''
 
 LUCIE_PAGE = f'''<section class="bande"><div class="wrap">
-  <div class="charlotte-grand"><img class="portrait" src="/charlotte.webp" alt="Charlotte, dessinée dans une cuisine, sourit et salue de la main." width="600" height="800"><div class="prose">
+  <div class="charlotte-grand"><img class="portrait" src="/charlotte.webp" alt="Portrait de Charlotte, dessinée dans une cuisine, qui sourit." width="320" height="320"><div class="prose">
     <h1>Voici Charlotte</h1>
     <p>Charlotte est le personnage du Vestibule. Elle vous attend chaque soir à la porte, pendant que vous enlevez vos bottes : douce, attentive, et très bien organisée.</p>
     <p>Elle a lu les courriels de l'école pour vous, sait ce qui doit partir dans les sacs demain et se souvient que vous vouliez appeler votre père. Elle ne fait jamais la morale : si ce n'est pas ce soir, ce sera un autre soir.</p>

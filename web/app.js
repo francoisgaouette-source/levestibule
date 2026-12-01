@@ -19,7 +19,7 @@
   const dans = (s) => Math.round((new Date(s + "T12:00:00") - new Date(AUJ + "T12:00:00")) / 864e5);
   const hm = (t) => (t || "").slice(0, 5);
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2));
-  const LUCIE = `<img class="charlotte" src="charlotte-tete.webp" alt="" width="320" height="320">`;
+  const LUCIE = `<img class="charlotte" src="charlotte.webp" alt="" width="320" height="320">`;
   let prenomCompte = "";
   const GENRE = { activite: "Activité", apporter: "À apporter", formulaire: "Formulaire", payer: "À payer", conge: "Congé" };
   const fuseauAppareil = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Toronto"; } catch (e) { return "America/Toronto"; } };
