@@ -21,5 +21,17 @@ window.VESTIBULE_DEMARRAGE = (async () => {
     connecte: !!dep.session, prenom: dep.session ? dep.session.nom : "",
     surDeconnexion: () => { HoldingAI.deconnexion(); location.reload(); },
   };
+  // « Se connecter » sur le site (app.levestibule.ai/?connexion=1) : sans compte, droit à la connexion, sans l'essai
+  // (sur téléphone, d'abord l'écran d'accueil).
+  const q = new URLSearchParams(location.search);
+  if (q.has("connexion")) {
+    q.delete("connexion");
+    history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
+    if (!dep.session && Installer.demander({ nom: "Le Vestibule", personnage: "Charlotte", portrait: "https://compte.letabli.ai/personnages/charlotte.webp",
+      marque: "#0E4C4B", douce: "#DBDDD2", tu: false,
+      raison: "Pour vous connecter, mettez d'abord Le Vestibule sur votre écran d'accueil; vous retrouverez votre compte en l'ouvrant." })) {
+      try { await HoldingAI.connecter(); return { session: null, redirection: true }; } catch (e) { /* l'essai reste affiché */ }
+    }
+  }
   return dep;
 })();

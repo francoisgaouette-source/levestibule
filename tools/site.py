@@ -18,7 +18,7 @@ SYMBOLE = '''<svg class="symbole" viewBox="0 0 64 64" width="32" height="32" ari
 # Le petit établi de la signature « Fait à L'Établi »
 ETABLI = '''<svg width="12" height="12" viewBox="0 0 64 64" aria-hidden="true"><rect x="40" y="10" width="14" height="10" rx="2" fill="#B8954A"/><rect x="45" y="20" width="4" height="4" fill="#B8954A"/><rect x="4" y="24" width="56" height="9" rx="2.5" fill="currentColor"/><rect x="10" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="48" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="16" y="45" width="32" height="4" fill="currentColor"/><rect x="2" y="27" width="5" height="12" rx="1.5" fill="#B8954A"/></svg>'''
 PORTRAIT = 'https://compte.letabli.ai/personnages/charlotte.webp'  # portrait officiel de Charlotte (compte commun)
-ESSAYER = 'Essayer 30 jours gratuitement'  # le bouton d'action, le même partout (« Essayer » dans le menu)
+ESSAYER = 'Essai gratuit'  # le bouton d'action, le même partout, menu compris (règle des deux boutons, 1er décembre 2026)
 
 # Menu commun des sites de L'Établi : quatre liens vers les sections de l'accueil
 MENU = [('#comment', 'Comment ça marche'), ('#personnage', 'Charlotte'), ('#prix', 'Prix'), ('#questions', 'Questions')]
@@ -48,7 +48,7 @@ def page(chemin, titre, description, corps, script='', haut=''):
 <header id="entete" class="nav"><div class="wrap">
   <a class="logo" href="/"><b><span class="symb">{SYMBOLE}</span>Le Vestibule</b><i>Fait à L’Établi</i></a>
   <nav id="menu" class="liens" aria-label="Sections">{menu}</nav>
-  <div class="droite"><a class="connexion" href="{APP}">Se connecter</a><a class="ouvrir" href="{APP}">Essayer</a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button></div>
+  <div class="droite"><a class="connexion" href="{APP}/?connexion=1">Se connecter</a><a class="ouvrir" href="{APP}">{ESSAYER}</a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button></div>
 </div></header>
 {haut}</div>
 <main>
@@ -92,7 +92,7 @@ COMMENT = f'''<section class="bande"><div class="wrap narrow prose">
   <p><strong>Android</strong> : ouvrez l'adresse dans Chrome, puis le menu ⋮ et « Installer l'application ».</p>
   <h2>Qui lit les messages de l'école?</h2>
   <p>Une intelligence artificielle (Claude, d'Anthropic) lit chaque message pour en retirer les dates et les choses à faire, puis le texte est oublié. Une lecture automatique peut se tromper : un coup d'œil au message original reste une bonne idée pour ce qui est important.</p>
-  <p><a class="btn plein" href="{APP}">Ouvrir l'app</a></p>
+  <p><a class="btn plein" href="{APP}">{ESSAYER}</a></p>
 </div></section>'''
 
 LUCIE_PAGE = f'''<section class="bande"><div class="wrap">
@@ -101,7 +101,7 @@ LUCIE_PAGE = f'''<section class="bande"><div class="wrap">
     <p>Charlotte est le personnage du Vestibule. Elle vous attend chaque soir à la porte, pendant que vous enlevez vos bottes : douce, attentive, et très bien organisée.</p>
     <p>Elle a lu les courriels de l'école pour vous, sait ce qui doit partir dans les sacs demain et se souvient que vous vouliez appeler votre père. Elle ne fait jamais la morale : si ce n'est pas ce soir, ce sera un autre soir.</p>
     <p>Charlotte fait partie de la famille des personnages de L’Établi, avec Simon du Pourquoi, LP du Tiroir, Colette du Plumeau et les autres.</p>
-    <p><a class="btn plein" href="{APP}">Rencontrer Charlotte</a></p>
+    <p><a class="btn plein" href="{APP}">{ESSAYER}</a></p>
   </div></div>
 </div></section>'''
 
@@ -117,7 +117,7 @@ QR = [
  ("Et si Charlotte se trompe?", "Une lecture automatique peut mal comprendre une date. Chaque élément montre d'où il vient; vous pouvez le corriger, le cocher ou le supprimer en un geste."),
  ("Comment vous joindre?", f"Écrivez-nous à {COURRIEL}."),
 ]
-QUESTIONS = '<section class="bande"><div class="wrap narrow"><h1>Questions</h1>' + ''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in QR) + f'<p style="margin-top:24px"><a class="btn plein" href="{APP}">Ouvrir l\'app</a></p></div></section>'
+QUESTIONS = '<section class="bande"><div class="wrap narrow"><h1>Questions</h1>' + ''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in QR) + f'<p style="margin-top:24px"><a class="btn plein" href="{APP}">{ESSAYER}</a></p></div></section>'
 
 # L'accueil suit le gabarit commun des sites de L'Établi :
 # entete, accueil, probleme, comment, app, soir (propre au Vestibule), personnage, confiance, prix, questions, appel, pied.
@@ -270,7 +270,7 @@ INTROUVABLE = f'''<section class="bande"><div class="wrap narrow" style="text-al
   <div style="width:110px;margin:0 auto 12px">{LUCIE}</div>
   <h1>Cette porte ne mène nulle part</h1>
   <p>La page a peut-être changé d'adresse. Charlotte vous attend quand même à l'entrée.</p>
-  <p><a class="btn plein" href="{APP}">Ouvrir l'app</a> <a class="btn clair" href="/">Retour à l'accueil</a></p>
+  <p><a class="btn plein" href="{APP}">{ESSAYER}</a> <a class="btn clair" href="/">Retour à l'accueil</a></p>
 </div></section>'''
 
 FICHIERS = {

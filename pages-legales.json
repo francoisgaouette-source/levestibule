@@ -3,7 +3,7 @@
   "deNom": "du Vestibule",
   "leNom": "Le Vestibule",
   "courriel": "bonjour@letabli.ai",
-  "app": "https://app.levestibule.ai/",
+  "app": "https://app.levestibule.ai/?connexion=1",
   "accueil": "./",
   "symbole": "symbole.svg",
   "favicon": "favicon.png",
