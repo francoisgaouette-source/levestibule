@@ -192,3 +192,31 @@ nav.onglets a{min-height:50px;display:flex;align-items:center;justify-content:ce
 .card.garde{border:2px solid var(--door)}
 .card.garde .btn.ghost{min-height:44px;padding:0 14px}
 .card.garde li{align-items:center}
+
+/* ---- Barre du haut commune (3 décembre 2026) : toujours visible, même sur ordinateur ----
+   Logo de l'app, nom et promesse à gauche; 💡, ? et le rond des initiales à droite. Plus de « Mon compte ». */
+.barre{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;height:64px;padding:env(safe-area-inset-top) 16px 0;box-sizing:content-box;background:#0E4C4B;color:#FAF3E6}
+.barre .id{min-width:0;flex:1;display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.barre .symb{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#FAF3E6}
+.barre .symb img{width:30px;height:30px}
+.barre .id-texte{display:flex;flex-direction:column;min-width:0}
+.barre .nom{display:block;font:800 20px/22px Fraunces,Georgia,serif;color:#FAF3E6}
+.barre .promesse{display:block;font-size:13px;line-height:17px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barre .aide{display:flex;gap:2px;flex:none}
+.ico-btn{display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;border-radius:50%;color:#FAF3E6;opacity:.9;border:0;background:none;padding:0;cursor:pointer}
+.ico-btn:hover{opacity:1;background:rgb(250 243 230/.12)}
+.rond{flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:44px;border-radius:50%;border:1.5px solid rgb(250 243 230/.55);background:rgb(250 243 230/.12);color:#FAF3E6;font:700 15px Manrope,system-ui,sans-serif;cursor:pointer;padding:0}
+.rond:hover{background:rgb(250 243 230/.22)}
+.hero{padding-top:18px}
+.ml-etabli{margin:auto 0 0;padding:8px 14px;font:italic 600 13px Fraunces,Georgia,serif;opacity:.8}
+@media (max-width:420px){.barre{gap:8px;padding-left:12px;padding-right:12px}.barre .aide{gap:0}.barre .nom{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media (max-width:380px){.barre .promesse{display:none}}
+@media (min-width:700px){.app>.barre{border-radius:0}}
+@media (min-width:900px){body:not(.essai-accueil) .detail{top:64px;max-height:calc(100vh - 64px)}}
+@media (min-width:1100px){
+  body:not(.essai-accueil) .cadre{min-height:calc(100vh - 64px)}
+  body:not(.essai-accueil) .menu-lateral{top:64px;height:calc(100vh - 64px);padding-top:16px}
+  .menu-lateral a:last-child{margin-top:0}
+}
+/* La promesse de la barre ne prend pas le style du grand titre de l'essai (même nom de classe) */
+.barre .promesse{font:400 13px/17px Manrope,system-ui,sans-serif;color:#FAF3E6;margin:0;letter-spacing:0;text-wrap:nowrap}

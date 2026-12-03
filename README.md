@@ -28,7 +28,7 @@ Le texte des courriels, messages et photos n'est jamais conservé : seuls les é
 
 | Dossier | Rôle |
 |---|---|
-| `web/` | L'app : `index.html`, `app.js`, `style.css`, `config.js`, `compte.js` (compte HoldingAI obligatoire), `holdingai.js` (identique dans toutes les apps), `installer.js` (identique dans toutes les apps : sur téléphone, l'app s'utilise seulement depuis l'écran d'accueil), `sw.js` (cache, mises à jour, notifications), `manifest.webmanifest`, `icons/`, `_headers` |
+| `web/` | L'app : `index.html`, `app.js`, `style.css`, `config.js`, `compte.js` (compte HoldingAI obligatoire), `holdingai.js` (identique dans toutes les apps), `installer.js` (identique dans toutes les apps : sur téléphone, l'app s'utilise seulement depuis l'écran d'accueil), `aide.js` (identique dans toutes les apps : la petite fenêtre « Une idée? » et « Questions et pépins » de la barre du haut), `sw.js` (cache, mises à jour, notifications), `manifest.webmanifest`, `icons/`, `_headers` |
 | `web/site/` | Le site, généré par `tools/site.py` |
 | `functions/_middleware.js` | Cloudflare Pages : levestibule.ai → le site |
 | `worker/`, `wrangler.jsonc` | Worker « levestibule-courriel » : reçoit les courriels de l'école |

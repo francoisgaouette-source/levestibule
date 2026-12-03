@@ -9,6 +9,7 @@
   let ESSAI = false;             // essai sans compte : comme la démo, données d'exemple sur l'appareil, aucun appel payant
   const sb = !cfg.supabaseUrl ? null : window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { accessToken: async () => (await HoldingAI.jeton()) || null });
   const $app = document.getElementById("app");
+  if (window.Aide) Aide.regler({ app: "Le Vestibule", source: "app.levestibule.ai", marque: "#0E4C4B", tu: false });
 
   // ---------- outils
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -30,7 +31,7 @@
   // ---------- état
   // S : foyer, moi (fiche membre), membres, enfants, elements, achats, gens, depots, moments, prives
   let S = null, onglet = (location.hash || "#ce-soir").slice(1), occupe = "", statut = "", brouillon = "", cal = null, calErr = "", garde = null; // garde : élément pour lequel on cherche un gardien
-  const ONGLETS = [["ce-soir", "Ce soir"], ["ecole", "École"], ["acheter", "À acheter"], ["gens", "Gens"], ["reglages", "Compte"]]; // « Compte » toujours en dernier (gabarit « L'app selon l'appareil »)
+  const ONGLETS = [["ce-soir", "Ce soir"], ["ecole", "École"], ["acheter", "À acheter"], ["gens", "Gens"], ["reglages", "Réglages"]]; // le compte est dans le rond du haut (barre commune, 3 décembre 2026)
 
   // =====================================================================
   // Données : Supabase, ou mode démo (localStorage)
@@ -374,11 +375,21 @@
 
   // ---------- Gabarit « L'app selon l'appareil » (29 novembre 2026)
   const PORTRAIT = "https://compte.letabli.ai/personnages/charlotte.webp";
-  const ETABLI = `<svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><rect x="40" y="10" width="14" height="10" rx="2" fill="#D9662F"/><rect x="45" y="20" width="4" height="4" fill="#D9662F"/><rect x="4" y="24" width="56" height="9" rx="2.5" fill="currentColor"/><rect x="10" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="48" y="33" width="6" height="25" rx="1.5" fill="currentColor"/><rect x="16" y="45" width="32" height="4" fill="currentColor"/><rect x="2" y="27" width="5" height="12" rx="1.5" fill="#D9662F"/></svg>`;
   // Les deux icônes communes de L'Établi (30 novembre 2026), sans texte : « Une idée? » et « Questions et pépins »
   const AMPOULE = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const QUESTION = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.2" fill="currentColor"/></svg>`;
-  const ICONES = `<span class="icones-aide"><a class="icone-aide" href="https://letabli.ai/#idee" target="_blank" rel="noopener" aria-label="Une idée?" title="Une idée?">${AMPOULE}</a><a class="icone-aide" href="https://letabli.ai/#contact" target="_blank" rel="noopener" aria-label="Questions et pépins" title="Questions et pépins">${QUESTION}</a></span>`;
+  // Barre du haut commune (3 décembre 2026) : logo de l'app, puis 💡 et ? qui ouvrent la petite fenêtre aide.js (on reste dans l'app),
+  // et le rond des initiales à la place de « Mon compte ».
+  const SILHOUETTE = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4.4 4.2-6.5 8-6.5s7 2.1 8 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+  const initiales = (n) => String(n || "").trim().split(/[\s-]+/).filter(Boolean).slice(0, 2).map((m) => m[0].toUpperCase()).join("");
+  function barre() {
+    const ini = initiales(prenomCompte || (S && S.moi && S.moi.prenom !== "Moi" ? S.moi.prenom : ""));
+    const rond = DEMO && !ESSAI ? "" : ESSAI || !S
+      ? `<button type="button" class="rond" data-a="commencer" aria-label="Se connecter" title="Se connecter">${SILHOUETTE}</button>`
+      : `<button type="button" class="rond" data-hai-porte aria-label="Votre compte" title="Votre compte">${ini ? `<span class="initiales">${esc(ini)}</span>` : SILHOUETTE}</button>`;
+    return `<header class="barre" id="entete"><a class="id" href="#ce-soir"><span class="symb"><img src="/icons/icon.svg" alt="" width="30" height="30"></span><span class="id-texte"><b class="nom">Le Vestibule</b><span class="promesse">Laissez le travail à la porte.</span></span></a>
+      <span class="aide"><button type="button" class="ico-btn" data-aide="idee" aria-label="Une idée?" title="Une idée?">${AMPOULE}</button><button type="button" class="ico-btn" data-aide="question" aria-label="Questions et pépins" title="Questions et pépins">${QUESTION}</button></span>${rond}</header>`;
+  }
   // Première visite (essai, sans compte) : la promesse et le bouton d'abord, puis Charlotte et « Demain en un coup d'œil »
   function vueEssaiHaut() {
     const dem = S.elements.filter((e) => e.jour === DEMAIN && e.genre !== "conge").sort((a, b) => (a.heure || "99").localeCompare(b.heure || "99"));
@@ -420,24 +431,20 @@
 
   function rendre() {
     const h = new Date().getHours(), salut = h < 12 ? "Bon matin" : h < 17 ? "Bonjour" : "Bonsoir";
-    if (!S || S.accueil) { $app.innerHTML = vueAccueil(S && S.accueil); brancher(); return; }
+    if (!S || S.accueil) { $app.innerHTML = barre() + vueAccueil(S && S.accueil); brancher(); return; }
     const vues = { "ce-soir": vueSoir, ecole: vueEcole, acheter: vueAchats, gens: vueGens, reglages: vueReglages };
     if (!vues[onglet]) onglet = "ce-soir";
     const titre = onglet === "ce-soir" ? "Laissez le travail ici." : ONGLETS.find((o) => o[0] === onglet)[1];
     const prenom = S.moi && S.moi.prenom;
     const essaiAccueil = ESSAI && onglet === "ce-soir";
     const liens = (cls) => ONGLETS.map((o) => `<a href="#${o[0]}" class="${o[0] === onglet ? cls : ""}"${o[0] === onglet ? ' aria-current="page"' : ""}>${o[1]}</a>`).join("");
-    const compte = DEMO && !ESSAI ? "" : ESSAI ? `<button type="button" class="mon-compte" data-a="commencer">Se connecter</button>`
-      : `<button type="button" class="mon-compte" data-hai-porte aria-label="Mon compte">${ETABLI}<span>Mon compte</span></button>`;
     const action = !ESSAI && onglet === "ce-soir" ? `<div class="action-principale"><button data-a="ajouter-activite">Ajouter une activité</button></div>` : "";
     document.body.classList.toggle("avec-action", !!action);
     document.body.classList.toggle("essai-accueil", essaiAccueil);
-    $app.innerHTML = `<div class="cadre">
-      <aside class="menu-lateral" aria-label="Menu"><div class="ml-marque"><img class="logo-app" src="/icons/icon.svg" alt="" width="40" height="40"><div><b>Le Vestibule</b><i>Fait à L’Établi</i></div></div>
-        <nav>${liens("actif").replace(/<a href="#reglages"/, ICONES + '<a href="#reglages"')}</nav></aside>
+    $app.innerHTML = `${barre()}<div class="cadre">
+      <aside class="menu-lateral" aria-label="Menu"><nav>${liens("actif")}</nav><p class="ml-etabli">Fait à L’Établi</p></aside>
       <div class="espace">
-        <header class="hero"><div class="entete"><span class="nom"><img class="logo-app" src="/icons/icon.svg" alt="" width="32" height="32"><b>Le Vestibule</b></span><span class="entete-droite">${ICONES}${compte}</span></div>
-          ${essaiAccueil ? "" : `<p>${esc(salut + (prenom && prenom !== "Moi" ? ", " + prenom : ""))} · ${esc(fmt(AUJ))}</p><h1>${esc(titre)}</h1><p>${onglet === "ce-soir" ? "Une minute, puis la maison." : "Le Vestibule, avec Charlotte"}</p>`}</header>
+        ${essaiAccueil ? "" : `<header class="hero"><p>${esc(salut + (prenom && prenom !== "Moi" ? ", " + prenom : ""))} · ${esc(fmt(AUJ))}</p><h1>${esc(titre)}</h1><p>${onglet === "ce-soir" ? "Une minute, puis la maison." : "Le Vestibule, avec Charlotte"}</p></header>`}
         ${essaiAccueil ? "" : ESSAI ? `<div class="bandeau"><span>Essai : une soirée d'exemple, sans compte.</span><button class="small" data-a="commencer">Créer mon foyer</button></div>`
           : DEMO ? `<div class="bandeau"><span>Mode démo : données d'exemple sur cet appareil.</span></div>` : bandeauForfait()}
         <main>${essaiAccueil ? vueEssaiHaut() + `<h2 class="sous-titre">La soirée d'exemple</h2>` : ""}${garde && onglet === "ce-soir" ? vueGarde() : ""}${vues[onglet]()}${action}</main>
