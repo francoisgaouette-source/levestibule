@@ -42,7 +42,7 @@
       ? { titre: "Une idée pour " + (R.app || "l’app") + "?", sous: "On lit toutes les idées", lab: tu ? "Qu’est-ce qui te complique la vie?" : "Qu’est-ce qui vous complique la vie?",
           ph: (tu ? "Raconte" : "Racontez") + " la situation, pas le logiciel. Ex. : « Chaque printemps, on cherche qui a prêté la remorque. »", bouton: "Envoyer mon idée", contexte: "" }
       : { titre: "Une question? Un pépin?", sous: "On répond à tous les messages", lab: tu ? "Qu’est-ce qui se passe?" : "Que se passe-t-il?",
-          ph: tu ? "Ex. : « Le bouton Je m’en occupe ne répond pas sur mon iPhone. »" : "Ex. : « Le bouton ne répond pas sur mon iPhone. »", bouton: "Envoyer", contexte: "Question ou pépin" };
+          ph: tu ? "Ex. : « Un bouton ne répond pas sur mon iPhone. »" : "Ex. : « Un bouton ne répond pas sur mon iPhone. »", bouton: "Envoyer", contexte: "Question ou pépin" };
   }
   function fermer() { if (!fen) return; fen.remove(); fen = null; document.removeEventListener("keydown", touche); if (retour && retour.focus) retour.focus(); }
   function touche(e) { if (e.key === "Escape") fermer(); }
