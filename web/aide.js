@@ -38,7 +38,7 @@
     var tu = R.tu;
     return genre === "idee"
       ? { titre: "Une idée pour L’Établi?", sous: "Philippe lit toutes les idées", lab: tu ? "Qu’est-ce qui te complique la vie?" : "Qu’est-ce qui vous complique la vie?",
-          ph: "Raconte la situation, pas le logiciel. Ex. : « Chaque printemps, on cherche qui a prêté la remorque. »", bouton: "Envoyer mon idée", contexte: "" }
+          ph: (tu ? "Raconte" : "Racontez") + " la situation, pas le logiciel. Ex. : « Chaque printemps, on cherche qui a prêté la remorque. »", bouton: "Envoyer mon idée", contexte: "" }
       : { titre: "Une question? Un pépin?", sous: (R.app ? R.app + " · " : "") + "on répond à tous les messages", lab: tu ? "Qu’est-ce qui se passe?" : "Que se passe-t-il?",
           ph: tu ? "Ex. : « Le bouton Je m’en occupe ne répond pas sur mon iPhone. »" : "Ex. : « Le bouton ne répond pas sur mon iPhone. »", bouton: "Envoyer", contexte: "Question ou pépin" };
   }
@@ -53,10 +53,10 @@
       '<form class="aide-form" novalidate>' +
         '<label for="aide-msg">' + esc(T.lab) + '</label><textarea id="aide-msg" maxlength="2000" required placeholder="' + esc(T.ph) + '"></textarea>' +
         '<div class="aide-rang"><div><label for="aide-prenom">Prénom (facultatif)</label><input id="aide-prenom" type="text" maxlength="60" autocomplete="given-name"></div>' +
-        '<div><label for="aide-courriel">Courriel (pour te répondre)</label><input id="aide-courriel" type="email" maxlength="200" autocomplete="email"></div></div>' +
+        '<div><label for="aide-courriel">' + (R.tu ? "Courriel (pour te répondre)" : "Courriel (pour vous répondre)") + '</label><input id="aide-courriel" type="email" maxlength="200" autocomplete="email"></div></div>' +
         '<div class="aide-pot" aria-hidden="true"><input id="aide-site" type="text" tabindex="-1" autocomplete="off"></div>' +
         '<button class="aide-envoyer" type="submit">' + esc(T.bouton) + '</button>' +
-        '<p class="aide-note">' + (genre === "idee" ? "On ne promet pas d’en faire une app, mais on lit tout." : "Ton message va à l’équipe de L’Établi, pas aux autres personnes de l’app.") + '</p></form>';
+        '<p class="aide-note">' + (genre === "idee" ? "On ne promet pas d’en faire une app, mais on lit tout." : (R.tu ? "Ton" : "Votre") + " message va à l’équipe de L’Établi, pas aux autres personnes de l’app.") + '</p></form>';
     fen.querySelector(".aide-haut b").textContent = T.titre;
     fen.querySelector(".aide-haut small").textContent = T.sous;
     fen.querySelectorAll("[data-genre]").forEach(function (b) { b.onclick = function () { rendre(b.dataset.genre); }; });
@@ -65,15 +65,15 @@
       e.preventDefault();
       var v = function (id) { return fen.querySelector(id).value.trim(); };
       if (v("#aide-site")) return; // pot de miel : un robot a rempli le champ caché
-      if (v("#aide-msg").length < 10) { msg.focus(); msg.setCustomValidity("Écris-en un peu plus, s’il te plaît."); msg.reportValidity(); msg.setCustomValidity(""); return; }
+      if (v("#aide-msg").length < 10) { msg.focus(); msg.setCustomValidity((R.tu ? "Écris-en un peu plus, s’il te plaît." : "Écrivez-en un peu plus, s’il vous plaît.")); msg.reportValidity(); msg.setCustomValidity(""); return; }
       var c = v("#aide-courriel"); if (c && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)) { fen.querySelector("#aide-courriel").focus(); return; }
       var b = f.querySelector("button[type=submit]"); b.disabled = true; b.textContent = "Envoi…";
       fetch(API, { method: "POST", headers: { "Content-Type": "application/json", apikey: CLE, Authorization: "Bearer " + CLE, Prefer: "return=minimal" },
         body: JSON.stringify({ probleme: v("#aide-msg"), contexte: T.contexte, prenom: v("#aide-prenom"), courriel: c, visibilite: "privee", source: R.source }) })
         .then(function (r) { if (!r.ok) throw new Error(r.status);
-          fen.querySelector(".aide-contenu").innerHTML = '<div class="aide-merci" role="status"><b>Merci!</b>' + (genre === "idee" ? "Philippe a bien reçu ton idée." : "C’est bien reçu.") + (c ? " On t’écrit à " + esc(c) + "." : "") + '</div><button type="button" class="aide-envoyer">Revenir à ' + esc(R.app || "l’app") + '</button>';
+          fen.querySelector(".aide-contenu").innerHTML = '<div class="aide-merci" role="status"><b>Merci!</b>' + (genre === "idee" ? (R.tu ? "Philippe a bien reçu ton idée." : "Philippe a bien reçu votre idée.") : "C’est bien reçu.") + (c ? (R.tu ? " On t’écrit à " : " On vous écrit à ") + esc(c) + "." : "") + '</div><button type="button" class="aide-envoyer">Revenir à ' + esc(R.app || "l’app") + '</button>';
           fen.querySelector(".aide-merci + .aide-envoyer").onclick = fermer; })
-        .catch(function () { b.disabled = false; b.textContent = T.bouton; alert("L’envoi n’a pas fonctionné. Réessaie dans un instant, ou écris à bonjour@letabli.ai."); });
+        .catch(function () { b.disabled = false; b.textContent = T.bouton; alert((R.tu ? "L’envoi n’a pas fonctionné. Réessaie dans un instant, ou écris à bonjour@letabli.ai." : "L’envoi n’a pas fonctionné. Réessayez dans un instant, ou écrivez à bonjour@letabli.ai.")); });
     };
     setTimeout(function () { msg.focus(); }, 30);
   }
