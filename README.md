@@ -17,7 +17,7 @@ Un petit Worker (`worker/`, `wrangler.jsonc`) reçoit les courriels, parce que P
 |---|---|
 | Ce soir | 1. Déposer le travail (écrit ou dicté, privé). 2. Demain à la maison : école, formulaires et paiements qui approchent, achats, congés à prévoir, conflits avec l'agenda. 3. Un moment proposé par Charlotte. |
 | École | Ce qui vient des courriels transférés, d'une photo (feuille du sac à dos, capture de Mozaïk ou Clic école) ou d'un message collé. Chaque élément montre d'où il vient et qui s'en occupe. |
-| À acheter, Gens | Achats avec date limite; les gens à qui penser. |
+| À acheter, Gens | Achats avec date limite; les gens à qui penser; les **gardiens de confiance** de l'entourage (nom et cellulaire). Devant un congé ou un conflit d'horaire, « Trouver un gardien » prépare un texto que le parent envoie de son téléphone (l'app n'écrit jamais aux gardiens), puis « A dit oui » note qui garde les enfants. |
 | Réglages | Prénom, heure de fin de journée, rappels, enfants, coparent (invité par cellulaire), transfert Gmail pas à pas (avec le lien de confirmation de Gmail), agenda personnel (adresse iCal), abonnement au calendrier de l'école, forfait. |
 
 Rappels : notification à la fin de la journée de travail de chacun (lundi au vendredi, et le dimanche s'il y a quelque chose pour lundi), et vers 7 h seulement si quelque chose doit partir avec un enfant.
@@ -53,6 +53,7 @@ Sans `supabaseUrl` dans `web/config.js`, l'app roule en mode démonstration (don
 1. **Secret du Worker** `levestibule-courriel` : `COURRIEL_SECRET` (la même valeur que dans Supabase), dans Settings > Variables and Secrets, type Secret. Facultatif : `COPIE_COURRIEL`.
 2. **Stripe** : lien de paiement à 19,99 $ (+ taxes), à mettre dans `STRIPE` de `tools/site.py` (puis `python3 tools/site.py` et push). Webhook : `https://jjvwwstovcrqodridfuu.supabase.co/functions/v1/stripe-webhook`, événement `checkout.session.completed`, secret `STRIPE_WEBHOOK_SECRET` dans Supabase.
 3. Faire relire conditions et confidentialité.
+4. **Gardiens** : appliquer la migration `supabase/migrations/20261202000000_gardiens.sql` (colonnes `gens.gardien`, `gens.telephone`, `elements.garde_par`) **avant** de publier l'app qui s'en sert. Étape 2 possible plus tard : un cercle d'échange de gardiennage entre familles.
 
 ## Mise en ligne (automatique, une fois branché)
 

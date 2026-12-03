@@ -29,7 +29,7 @@
 
   // ---------- état
   // S : foyer, moi (fiche membre), membres, enfants, elements, achats, gens, depots, moments, prives
-  let S = null, onglet = (location.hash || "#ce-soir").slice(1), occupe = "", statut = "", brouillon = "", cal = null, calErr = "";
+  let S = null, onglet = (location.hash || "#ce-soir").slice(1), occupe = "", statut = "", brouillon = "", cal = null, calErr = "", garde = null; // garde : élément pour lequel on cherche un gardien
   const ONGLETS = [["ce-soir", "Ce soir"], ["ecole", "École"], ["acheter", "À acheter"], ["gens", "Gens"], ["reglages", "Compte"]]; // « Compte » toujours en dernier (gabarit « L'app selon l'appareil »)
 
   // =====================================================================
@@ -53,7 +53,8 @@
         { id: uid(), genre: "conge", titre: "Journée pédagogique", jour: d(12), heure: null, enfant: "", question: "", source: "Calendrier scolaire", responsable: null, fait: false, planifie: false },
       ],
       achats: [{ id: uid(), texte: "Carton à affiche", pour: d(2), fait: false }, { id: uid(), texte: "Costume pour le spectacle", pour: d(9), fait: false }],
-      gens: [{ id: uid(), nom: "Papa", note: "Lui raconter le voyage", dernier: null }, { id: uid(), nom: "Marie", note: "Déménage le mois prochain : offrir un coup de main", dernier: null }],
+      gens: [{ id: uid(), nom: "Papa", note: "Lui raconter le voyage", dernier: null }, { id: uid(), nom: "Marie", note: "Déménage le mois prochain : offrir un coup de main", dernier: null },
+        { id: uid(), nom: "Grand-maman Lise", note: "", dernier: null, gardien: true, telephone: "+15145550101" }, { id: uid(), nom: "Sophie (voisine)", note: "", dernier: null, gardien: true, telephone: "+15145550102" }],
       depots: [], moments: [], prives: { ical_url: "" },
     };
   }
@@ -187,7 +188,7 @@
       const [h, m] = hm(e.heure).split(":").map(Number), t = h * 60 + m;
       cal.filter((v) => !v.journee).forEach((v) => {
         const a = v.debut.split(":").map(Number), b = v.fin.split(":").map(Number), da = a[0] * 60 + a[1], db = b[0] * 60 + b[1];
-        if (da <= t + 60 && db >= t - 60) out.push(e.titre + " : vous avez « " + v.titre + " » de " + v.debut + " à " + v.fin + ".");
+        if (da <= t + 60 && db >= t - 60) out.push({ id: e.id, texte: e.titre + " : vous avez « " + v.titre + " » de " + v.debut + " à " + v.fin + "." });
       });
     });
     return out;
@@ -234,6 +235,7 @@
   function ligne(e, avecDate) {
     return `<li class="${e.fait ? "done" : ""}"><button class="check${e.fait ? " on" : ""}" data-a="el-fait" data-id="${esc(e.id)}" aria-label="${e.fait ? "Remettre à faire" : "Marquer comme fait"}"></button><div class="grow"><div class="t">${esc(e.titre)}</div><div>` +
       `<span class="tag">${esc(GENRE[e.genre] || "Note")}</span>${e.enfant ? `<span class="tag">${esc(e.enfant)}</span>` : ""}${avecDate ? `<span class="tag">${esc(fmt(e.jour))}${e.heure ? " · " + esc(hm(e.heure)) : ""}</span>` : e.heure ? `<span class="tag">${esc(hm(e.heure))}</span>` : ""}` +
+      (e.garde_par && nomGardien(e.garde_par) ? `<span class="tag ok">Garde : ${esc(nomGardien(e.garde_par))}</span>` : "") +
       `</div><div class="row"><button class="ghost small" data-a="el-qui" data-id="${esc(e.id)}">${esc(nomDe(e.responsable) || "Qui s'en occupe?")}</button>${e.source ? `<span class="muted">${esc(e.source)}</span>` : ""}</div></div>` +
       `<button class="icon" data-a="el-suppr" data-id="${esc(e.id)}" aria-label="Supprimer">×</button></li>`;
   }
@@ -252,11 +254,11 @@
       ${micro ? "" : `<p class="muted" style="margin-top:8px">Astuce : le micro du clavier permet de dicter.</p>`}
       ${dep.length ? `<ul class="list" style="margin-top:10px">${dep.map((d) => `<li><button class="check" data-a="dep-fait" data-id="${esc(d.id)}" aria-label="Réglé"></button><div class="grow">${esc(d.texte)}<div class="muted">Déposé ${esc(d.jour === AUJ ? "aujourd'hui" : fmt(d.jour))}</div></div></li>`).join("")}</ul>` : ""}</div>
     <div class="card"><h2><span class="n">2</span>Demain à la maison</h2>
-      ${cf.map((c) => `<p class="alerte">Conflit : ${esc(c)}</p>`).join("")}
+      ${cf.map((c) => `<div class="alerte"><p>Conflit : ${esc(c.texte)}</p>${(() => { const e = S.elements.find((x) => x.id === c.id); return e && e.garde_par && nomGardien(e.garde_par) ? `<span class="tag ok">Garde : ${esc(nomGardien(e.garde_par))}</span>` : boutonGarde(c.id); })()}</div>`).join("")}
       ${dem.length ? `<ul class="list">${dem.map((e) => ligne(e, false)).join("")}</ul>` : ""}
       ${bientot.length ? `<div class="date">BIENTÔT</div><ul class="list">${bientot.map((e) => ligne(e, true)).join("")}</ul>` : ""}
       ${ach.length ? `<div class="date">À ACHETER</div><ul class="list">${ach.map((a) => `<li><button class="check" data-a="ach-fait" data-id="${esc(a.id)}" aria-label="Acheté"></button><div class="grow"><div class="t">${esc(a.texte)}</div><span class="tag warn">Pour ${esc(fmt(a.pour))}</span></div></li>`).join("")}</ul>` : ""}
-      ${conges.map((c) => `<div class="row" style="justify-content:space-between"><span><b>${esc(c.titre)}</b> dans ${dans(c.jour)} jours (${esc(fmt(c.jour))}). Rien de prévu pour les enfants?</span><button class="ghost small" data-a="conge-prevu" data-id="${esc(c.id)}">C'est prévu</button></div>`).join("")}
+      ${conges.map((c) => `<div class="row" style="justify-content:space-between"><span><b>${esc(c.titre)}</b> dans ${dans(c.jour)} jours (${esc(fmt(c.jour))}). Rien de prévu pour les enfants?</span><span class="row" style="margin:0">${boutonGarde(c.id)}<button class="ghost small" data-a="conge-prevu" data-id="${esc(c.id)}">C'est prévu</button></span></div>`).join("")}
       ${vide ? `<p class="muted">Rien pour demain. Bonne soirée.</p>` : ""}
       ${cal ? `<p class="muted" style="margin-top:8px">Votre calendrier demain : ${cal.length ? esc(cal.filter((v) => !v.journee).slice(0, 4).map((v) => v.debut + " " + v.titre).join(", ") || "rien d'heure fixe") : "rien"}</p>` : calErr ? `<p class="muted">${esc(calErr)}</p>` : ""}</div>
     <div class="card"><h2><span class="n">3</span>Un moment ce soir</h2>
@@ -292,9 +294,37 @@
   }
 
   function vueGens() {
+    const gardiens = S.gens.filter((g) => g.gardien);
     return `<div class="card"><h2>Les gens qui comptent</h2><p class="muted">Notez ce que vous voulez leur dire ou leur demander. Charlotte vous le rappellera au bon moment.</p>
       <div class="row"><input id="g-n" placeholder="Nom" style="flex:0 1 140px" maxlength="60"><input id="g-t" placeholder="Lui demander comment s'est passée l'entrevue" maxlength="300"><button data-a="g-ajout">Ajouter</button></div>
-      <ul class="list" style="margin-top:8px">${S.gens.map((g) => `<li><div class="grow"><div class="t">${esc(g.nom)}</div><div>${esc(g.note)}</div>${g.dernier ? `<div class="muted">Dernier moment : ${esc(fmt(g.dernier))}</div>` : ""}</div><button class="icon" data-a="g-suppr" data-id="${esc(g.id)}" aria-label="Supprimer">×</button></li>`).join("")}</ul></div>`;
+      <ul class="list" style="margin-top:8px">${S.gens.filter((g) => !g.gardien || g.note).map((g) => `<li><div class="grow"><div class="t">${esc(g.nom)}</div><div>${esc(g.note)}</div>${g.dernier ? `<div class="muted">Dernier moment : ${esc(fmt(g.dernier))}</div>` : ""}</div><button class="icon" data-a="g-suppr" data-id="${esc(g.id)}" aria-label="Supprimer">×</button></li>`).join("")}</ul></div>
+    <div class="card" id="gardiens"><h2>Gardiens de confiance</h2><p class="muted">Les gens de votre entourage qui peuvent garder les enfants. Devant un congé ou une sortie hâtive, Charlotte prépare un texto que vous leur envoyez vous-même. L'app ne leur écrit jamais.</p>
+      <div class="row"><input id="gd-n" placeholder="Grand-maman, la voisine…" style="flex:1 1 160px" maxlength="60"><input id="gd-tel" type="tel" inputmode="tel" autocomplete="off" placeholder="Cellulaire" style="flex:1 1 140px" maxlength="30"><button data-a="gd-ajout">Ajouter</button></div>
+      <ul class="list" style="margin-top:8px">${gardiens.map((g) => `<li><div class="grow"><div class="t">${esc(g.nom)}</div>${g.telephone ? `<div class="muted">${esc(g.telephone)}</div>` : `<div class="muted">Sans cellulaire</div>`}</div><button class="icon" data-a="g-suppr" data-id="${esc(g.id)}" aria-label="Retirer ${esc(g.nom)}">×</button></li>`).join("")}</ul>
+      ${gardiens.length ? "" : `<p class="muted">Aucun gardien pour l'instant.</p>`}</div>`;
+  }
+
+  // ---------- Trouver un gardien (étape 1 : dans l'entourage, par texto envoyé du téléphone du parent)
+  const nomGardien = (id) => ((S.gens.find((g) => g.id === id) || {}).nom) || "";
+  const boutonGarde = (id) => `<button class="ghost small" data-a="garde" data-id="${esc(id)}">Trouver un gardien</button>`;
+  function messageGarde(e) {
+    const jour = new Date(e.jour + "T12:00:00").toLocaleDateString("fr-CA", { weekday: "long", day: "numeric", month: "long" });
+    const enfants = e.enfant || S.enfants.map((x) => x.prenom).join(" et ") || "les enfants";
+    const quand = e.genre === "conge" ? `le ${jour} (${e.titre.toLowerCase()})` : `le ${jour}${e.heure ? " à partir de " + hm(e.heure).replace(":", " h ").replace(" h 00", " h") : ""}`;
+    const moi = S.moi && S.moi.prenom && S.moi.prenom !== "Moi" ? " " + S.moi.prenom : "";
+    return `Bonjour! Serais-tu disponible ${quand} pour garder ${enfants}? Merci!${moi}`;
+  }
+  const lienTexto = (tel, msg) => `sms:${String(tel).replace(/[^\d+]/g, "")}?&body=${encodeURIComponent(msg)}`; // « ?&body= » marche sur iPhone et Android
+  function vueGarde() {
+    const e = S.elements.find((x) => x.id === garde); if (!e) return "";
+    const gardiens = S.gens.filter((g) => g.gardien), msg = messageGarde(e);
+    return `<div class="card garde" id="carte-garde"><h2>Trouver un gardien</h2>
+      <p><b>${esc(e.titre)}</b> · ${esc(fmt(e.jour))}${e.heure ? " · " + esc(hm(e.heure)) : ""}${e.enfant ? " · " + esc(e.enfant) : ""}</p>
+      ${gardiens.length ? `<label for="garde-msg">Le texto (vous pouvez le changer)</label><textarea id="garde-msg">${esc(msg)}</textarea>
+        <ul class="list">${gardiens.map((g) => `<li><div class="grow"><div class="t">${esc(g.nom)}</div></div>${g.telephone ? `<a class="btn ghost garde-sms" data-tel="${esc(g.telephone)}" href="${esc(lienTexto(g.telephone, msg))}">Texto</a>` : ""}<button class="ghost small" data-a="garde-oui" data-id="${esc(g.id)}">A dit oui</button></li>`).join("")}</ul>
+        <div class="row"><button class="ghost" data-a="garde-copier">Copier le texto</button><button class="ghost" data-a="garde-fermer">Fermer</button></div>
+        <p class="muted" style="margin-top:8px">Le texto part de votre téléphone. Quand quelqu'un accepte, touchez « A dit oui ».</p>`
+      : `<p class="muted">Ajoutez d'abord vos gardiens de confiance : grand-maman, la voisine, une gardienne connue.</p><div class="row"><button data-a="aller" data-o="gens">Ajouter des gardiens</button><button class="ghost" data-a="garde-fermer">Fermer</button></div>`}</div>`;
   }
 
   function vueReglages() {
@@ -360,7 +390,7 @@
         <p class="muted petit">30 jours gratuits. Un seul compte pour toutes les apps de L’Établi.</p></div>
       <figure class="essai-portrait"><img src="${PORTRAIT}" alt="Charlotte" width="320" height="320"><figcaption><b>Charlotte</b> · Votre guide</figcaption></figure>
       <div class="carte-resultat"><h3>Demain en un coup d'œil <span class="tag">Exemple</span></h3>
-        ${cf.map((c) => `<p class="alerte">Charlotte a repéré un conflit : ${esc(c)}</p>`).join("")}
+        ${cf.map((c) => `<p class="alerte">Charlotte a repéré un conflit : ${esc(c.texte)}</p>`).join("")}
         <ul class="coup-oeil">${dem.map((e) => `<li><span class="h">${esc(e.heure ? hm(e.heure) : "Toute la journée")}</span><span>${esc(e.titre)}</span><b>${esc(e.enfant || "")}</b></li>`).join("")}</ul></div>
     </section>`;
   }
@@ -410,7 +440,7 @@
           ${essaiAccueil ? "" : `<p>${esc(salut + (prenom && prenom !== "Moi" ? ", " + prenom : ""))} · ${esc(fmt(AUJ))}</p><h1>${esc(titre)}</h1><p>${onglet === "ce-soir" ? "Une minute, puis la maison." : "Le Vestibule, avec Charlotte"}</p>`}</header>
         ${essaiAccueil ? "" : ESSAI ? `<div class="bandeau"><span>Essai : une soirée d'exemple, sans compte.</span><button class="small" data-a="commencer">Créer mon foyer</button></div>`
           : DEMO ? `<div class="bandeau"><span>Mode démo : données d'exemple sur cet appareil.</span></div>` : bandeauForfait()}
-        <main>${essaiAccueil ? vueEssaiHaut() + `<h2 class="sous-titre">La soirée d'exemple</h2>` : ""}${vues[onglet]()}${action}</main>
+        <main>${essaiAccueil ? vueEssaiHaut() + `<h2 class="sous-titre">La soirée d'exemple</h2>` : ""}${garde && onglet === "ce-soir" ? vueGarde() : ""}${vues[onglet]()}${action}</main>
       </div>
       <aside class="detail" aria-label="Cette semaine">${vueSemaine()}</aside>
     </div>
@@ -421,6 +451,7 @@
   function brancher() {
     const ph = document.getElementById("photo"); if (ph) ph.onchange = surPhoto;
     const dp = document.getElementById("depot"); if (dp) dp.oninput = (e) => { brouillon = e.target.value; };
+    const gm = document.getElementById("garde-msg"); if (gm) gm.oninput = () => document.querySelectorAll(".garde-sms").forEach((a) => { a.href = lienTexto(a.dataset.tel, gm.value); });
     const ff = document.getElementById("f-foyer"); if (ff) ff.onsubmit = creerFoyer;
     if (onglet === "reglages") etatNotif();
   }
@@ -537,6 +568,14 @@
       case "ach-suppr": supprimer("achats", id); break;
       case "g-ajout": { const n = val("g-n"), t = val("g-t"); if (!n) return; ajouter("gens", { nom: n, note: t, dernier: null }); break; }
       case "g-suppr": supprimer("gens", id); break;
+      case "gd-ajout": { const n = val("gd-n"), tel = val("gd-tel").replace(/[^\d+]/g, ""); if (!n) return;
+        if (tel && tel.length < 7) { toast("Ce cellulaire semble incomplet."); return; }
+        ajouter("gens", { nom: n, note: "", dernier: null, gardien: true, telephone: tel || null }); break; }
+      case "garde": garde = id; location.hash = "#ce-soir"; onglet = "ce-soir"; rendre(); setTimeout(() => { const c = document.getElementById("carte-garde"); if (c) c.scrollIntoView({ block: "start" }); }, 30); break;
+      case "garde-fermer": garde = null; rendre(); break;
+      case "garde-copier": copier(val("garde-msg")); break;
+      case "garde-oui": { const e = S.elements.find((x) => x.id === garde); if (!e) break; const nom = nomGardien(id); garde = null;
+        await modifier("elements", e.id, e.genre === "conge" ? { garde_par: id, planifie: true } : { garde_par: id }); toast(`Noté : ${nom} garde les enfants.`); break; }
       case "extraire": { const t = val("coller"); if (!t) return; lire({ texte: t.slice(0, 20000) }, "texte"); break; }
       case "r-moi": await modifier("membres", S.moi.id, { prenom: val("r-prenom"), fin_travail: val("r-fin") || "17:30", rappel_soir: document.getElementById("r-soir").checked, rappel_matin: document.getElementById("r-matin").checked });
         toast("Enregistré."); break;

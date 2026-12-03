@@ -186,3 +186,9 @@ nav.onglets a{min-height:50px;display:flex;align-items:center;justify-content:ce
 
 /* Le logo de l’app à côté du nom (décision de Francois, 1er décembre 2026) */
 .ml-marque img.logo-app,.hero .entete .nom img.logo-app{border-radius:9px;object-fit:contain;background:none}
+/* Trouver un gardien (étape 1) */
+.alerte p{margin:0 0 6px}.alerte .ghost{background:var(--card)}
+.tag.ok{background:light-dark(#e3f1e8,#1d3a2a);color:var(--ok)}
+.card.garde{border:2px solid var(--door)}
+.card.garde .btn.ghost{min-height:44px;padding:0 14px}
+.card.garde li{align-items:center}

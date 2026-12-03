@@ -20,6 +20,7 @@
     "Foyer : le prénom des enfants (aucune date de naissance, aucune école nommée), l’adresse de transfert de la famille et les adresses d’expéditeurs de l’école que vous indiquez.",
     "Ce qui vient de l’école : pour chaque élément, la date, un titre court, le prénom de l’enfant s’il est indiqué, une question à lui poser le soir et sa provenance (par exemple « Courriel : Sortie au musée », « Photo »). Le texte des courriels, des messages collés et des photos n’est pas conservé : il est lu une fois, puis oublié. L’app n’a aucun accès à votre boîte courriel : elle reçoit seulement ce que votre filtre lui transfère.",
     "Vos notes : la liste d’achats, les gens à qui penser, et ce que vous déposez du travail (visible par vous seul).",
+    "Vos gardiens de confiance, si vous en ajoutez : leur nom et leur cellulaire. L’app ne leur écrit jamais : le texto pour demander une garde part de votre téléphone, et vous le validez vous-même. Ajoutez seulement des personnes qui sont d’accord.",
     "Votre agenda, si vous le fournissez : l’adresse secrète iCal, visible par vous seul. Seuls les événements du lendemain sont lus, au moment d’ouvrir l’app ; leur contenu n’est pas conservé.",
     "Lecture automatique : pour retirer les dates et les choses à faire d’un courriel, d’une photo ou d’un message collé, le contenu est transmis à Anthropic (Claude) le temps du traitement.",
     "Notifications : si vous activez les rappels, votre navigateur nous fournit une adresse de notification, que vous pouvez retirer en tout temps dans les réglages du téléphone."
