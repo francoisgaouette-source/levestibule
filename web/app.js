@@ -386,7 +386,8 @@
     const ini = initiales(prenomCompte || (S && S.moi && S.moi.prenom !== "Moi" ? S.moi.prenom : ""));
     const rond = DEMO && !ESSAI ? "" : ESSAI || !S
       ? `<button type="button" class="rond" data-a="commencer" aria-label="Se connecter" title="Se connecter">${SILHOUETTE}</button>`
-      : `<button type="button" class="rond" data-hai-porte aria-label="Votre compte" title="Votre compte">${ini ? `<span class="initiales">${esc(ini)}</span>` : SILHOUETTE}</button>`;
+      // Le rond ouvre la page du compte commun, sur l'onglet du Vestibule (4 décembre 2026 ; avant : la petite fenêtre porte.js)
+      : `<a class="rond" href="https://compte.letabli.ai/compte?app=le-vestibule" aria-label="Votre compte" title="Votre compte">${ini ? `<span class="initiales">${esc(ini)}</span>` : SILHOUETTE}</a>`;
     return `<header class="barre" id="entete"><a class="id" href="#ce-soir"><span class="symb"><img src="/icons/icon.svg" alt="" width="30" height="30"></span><span class="id-texte"><b class="nom">Le Vestibule</b><span class="promesse">Laissez le travail à la porte.</span></span></a>
       <span class="aide"><button type="button" class="ico-btn" data-aide="idee" aria-label="Une idée?" title="Une idée?">${AMPOULE}</button><button type="button" class="ico-btn" data-aide="question" aria-label="Questions et pépins" title="Questions et pépins">${QUESTION}</button></span>${rond}</header>`;
   }

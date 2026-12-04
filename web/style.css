@@ -220,3 +220,4 @@ nav.onglets a{min-height:50px;display:flex;align-items:center;justify-content:ce
 }
 /* La promesse de la barre ne prend pas le style du grand titre de l'essai (même nom de classe) */
 .barre .promesse{font:400 13px/17px Manrope,system-ui,sans-serif;color:#FAF3E6;margin:0;letter-spacing:0;text-wrap:nowrap}
+a.rond{text-decoration:none}
