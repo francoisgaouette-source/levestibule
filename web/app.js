@@ -380,14 +380,15 @@
   const QUESTION = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.2" fill="currentColor"/></svg>`;
   // Barre du haut commune (3 décembre 2026) : logo de l'app, puis 💡 et ? qui ouvrent la petite fenêtre aide.js (on reste dans l'app),
   // et le rond des initiales à la place de « Mon compte ».
+  const LOGO_ETABLI = `<img src="/etabli-symbole.svg" alt="" width="30" height="30">`; // le logo de L’Établi dans le rond (5 décembre 2026)
   const SILHOUETTE = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4.4 4.2-6.5 8-6.5s7 2.1 8 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
   const initiales = (n) => String(n || "").trim().split(/[\s-]+/).filter(Boolean).slice(0, 2).map((m) => m[0].toUpperCase()).join("");
   function barre() {
     const ini = initiales(prenomCompte || (S && S.moi && S.moi.prenom !== "Moi" ? S.moi.prenom : ""));
     const rond = DEMO && !ESSAI ? "" : ESSAI || !S
-      ? `<button type="button" class="rond" data-a="commencer" aria-label="Se connecter" title="Se connecter">${SILHOUETTE}</button>`
+      ? `<button type="button" class="rond" data-a="commencer" aria-label="Se connecter" title="Se connecter">${LOGO_ETABLI}</button>`
       // Le rond ouvre la page du compte commun, sur l'onglet du Vestibule (4 décembre 2026 ; avant : la petite fenêtre porte.js)
-      : `<a class="rond" href="https://compte.letabli.ai/compte?app=le-vestibule" aria-label="Votre compte" title="Votre compte">${ini ? `<span class="initiales">${esc(ini)}</span>` : SILHOUETTE}</a>`;
+      : `<a class="rond" href="https://compte.letabli.ai/compte?app=le-vestibule" aria-label="Votre compte" title="Votre compte">${LOGO_ETABLI}</a>`;
     return `<header class="barre" id="entete"><a class="id" href="#ce-soir"><span class="symb"><img src="/icons/icon.svg" alt="" width="30" height="30"></span><span class="id-texte"><b class="nom">Le Vestibule</b><span class="promesse">Laissez le travail à la porte.</span></span></a>
       <span class="aide"><button type="button" class="ico-btn" data-aide="idee" aria-label="Une idée?" title="Une idée?">${AMPOULE}</button><button type="button" class="ico-btn" data-aide="question" aria-label="Questions et pépins" title="Questions et pépins">${QUESTION}</button></span>${rond}</header>`;
   }

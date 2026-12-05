@@ -205,8 +205,9 @@ nav.onglets a{min-height:50px;display:flex;align-items:center;justify-content:ce
 .barre .aide{display:flex;gap:2px;flex:none}
 .ico-btn{display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;border-radius:50%;color:#FAF3E6;opacity:.9;border:0;background:none;padding:0;cursor:pointer}
 .ico-btn:hover{opacity:1;background:rgb(250 243 230/.12)}
-.rond{flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:44px;border-radius:50%;border:1.5px solid rgb(250 243 230/.55);background:rgb(250 243 230/.12);color:#FAF3E6;font:700 15px Manrope,system-ui,sans-serif;cursor:pointer;padding:0}
-.rond:hover{background:rgb(250 243 230/.22)}
+.rond{flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:44px;border-radius:50%;border:1.5px solid rgb(250 243 230/.55);background: #FAF3E6;color:#FAF3E6;font:700 15px Manrope,system-ui,sans-serif;cursor:pointer;padding:0}
+.rond:hover{background: #fff}
+.rond img{display:block;width:30px;height:30px}
 .hero{padding-top:18px}
 .ml-etabli{margin:auto 0 0;padding:8px 14px;font:italic 600 13px Fraunces,Georgia,serif;opacity:.8}
 @media (max-width:420px){.barre{gap:8px;padding-left:12px;padding-right:12px}.barre .aide{gap:0}.barre .nom{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
