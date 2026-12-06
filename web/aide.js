@@ -1,5 +1,5 @@
 // aide.js — commun à toutes les apps de L'Établi (garder ce fichier identique partout ; seul Aide.regler change d'une app à l'autre).
-// La petite fenêtre « Une idée? » (ampoule) et « Questions et pépins » (point d'interrogation) : on écrit, on envoie,
+// La petite fenêtre « Une idée? » (ampoule) et « Questions et problèmes » (point d'interrogation) : on écrit, on envoie,
 // et on reste dans l'app. Les messages vont dans la table « idees » du compte commun (dépôt seulement, aucune lecture publique).
 //   Aide.regler({ app: "Le Coup de main", source: "app.lecoupdemain.ai", marque: "#3D5A73", tu: true, portrait: "guide.webp" });
 // La fenêtre parle au nom de l'app : son nom dans le titre, le portrait de son guide (portrait), et seulement ce qu'on a
@@ -41,8 +41,8 @@
     return genre === "idee"
       ? { titre: "Une idée pour " + (R.app || "l’app") + "?", sous: "On lit toutes les idées", lab: tu ? "Qu’est-ce qui te complique la vie?" : "Qu’est-ce qui vous complique la vie?",
           ph: (tu ? "Raconte" : "Racontez") + " la situation, pas le logiciel. Ex. : « Chaque printemps, on cherche qui a prêté la remorque. »", bouton: "Envoyer mon idée", contexte: "" }
-      : { titre: "Une question? Un pépin?", sous: "On répond à tous les messages", lab: tu ? "Qu’est-ce qui se passe?" : "Que se passe-t-il?",
-          ph: tu ? "Ex. : « Un bouton ne répond pas sur mon iPhone. »" : "Ex. : « Un bouton ne répond pas sur mon iPhone. »", bouton: "Envoyer", contexte: "Question ou pépin" };
+      : { titre: "Une question? Un problème?", sous: "On répond à tous les messages", lab: tu ? "Qu’est-ce qui se passe?" : "Que se passe-t-il?",
+          ph: tu ? "Ex. : « Un bouton ne répond pas sur mon iPhone. »" : "Ex. : « Un bouton ne répond pas sur mon iPhone. »", bouton: "Envoyer", contexte: "Question ou pépin" }; // contexte : étiquette interne de la console, jamais affichée (ne pas la changer)
   }
   function fermer() { if (!fen) return; fen.remove(); fen = null; document.removeEventListener("keydown", touche); if (retour && retour.focus) retour.focus(); }
   function touche(e) { if (e.key === "Escape") fermer(); }
