@@ -227,7 +227,7 @@
     const e = etatForfait(), proprio = estProprio();
     if (e.type === "demo") return "";
     const btn = proprio ? `<div class="row"><a class="btn" href="${esc(lienAchat())}" target="_blank" rel="noopener">${e.type === "paye" ? "Renouveler" : "Acheter"} · ${esc(cfg.prix || "19,99 $ par année")}</a></div>` : "";
-    return `<div class="card"><h2>Forfait</h2><p>${e.type === "paye" ? `Forfait actif jusqu'au ${esc(fmt(String(e.jusqua).slice(0, 10)))}.` : e.type === "essai" ? `Essai gratuit : <b>${e.jours} jour${e.jours > 1 ? "s" : ""}</b> restant${e.jours > 1 ? "s" : ""}. Tout est ouvert.` : "L'essai gratuit est terminé : lecture seule."}</p>
+    return `<div class="card"><h2>Forfait du foyer</h2><p>${e.type === "paye" ? `Forfait actif jusqu'au ${esc(fmt(String(e.jusqua).slice(0, 10)))}.` : e.type === "essai" ? `Essai gratuit : <b>${e.jours} jour${e.jours > 1 ? "s" : ""}</b> restant${e.jours > 1 ? "s" : ""}. Tout est ouvert.` : "L'essai gratuit est terminé : lecture seule."}</p>
       <p class="muted">Un seul paiement pour 12 mois, fait par le propriétaire du foyer. Toute la famille en profite, jusqu'à 4 personnes. Sans renouvellement automatique.</p>${btn}</div>`;
   }
   // En lecture seule, on prévient au lieu d'écrire
@@ -333,7 +333,10 @@
     const exp = f.expediteurs.split(",").map((s) => s.trim()).filter(Boolean);
     const filtre = exp.length ? `from:(${exp.join(" OR ")})` : "";
     const lienCal = DEMO ? "" : `${cfg.supabaseUrl}/functions/v1/calendrier?jeton=${f.jeton_calendrier}`;
-    return `<div class="card"><h2>Vous</h2>
+    // Réglages (compétence etabli-reglages, 6 décembre 2026) : d'abord le bloc commun de L’Établi (reglages.js, monté dans brancher()),
+    // puis « Réglages du Vestibule ». En démo et en essai (sans compte), seulement les réglages du Vestibule.
+    const communs = !DEMO && !ESSAI ? `<div id="rg-communs"></div><h2 class="sous-titre rg-titre-propres">Réglages du Vestibule</h2>` : "";
+    return `${communs}<div class="card"><h2>Vous</h2>
       <label for="r-prenom">Votre prénom</label><input id="r-prenom" value="${esc(moi.prenom || "")}" maxlength="40">
       <label for="r-fin">Fin habituelle de votre journée de travail</label><input id="r-fin" type="time" value="${esc(hm(moi.fin_travail) || "17:30")}">
       <label class="inline"><input type="checkbox" id="r-soir"${moi.rappel_soir !== false ? " checked" : ""}> Rappel du soir à cette heure (lundi au vendredi)</label>
@@ -368,9 +371,9 @@
 
     ${blocForfait()}
     ${ESSAI ? `<div class="card"><h2>Essai</h2><p class="muted">Une soirée d'exemple, gardée sur cet appareil. Rien n'est envoyé.</p><div class="row"><button data-a="commencer">Créer mon foyer</button><button class="ghost" data-a="demo-exemple">Remettre l'exemple</button></div></div>` : ""}
-    <div class="card"${ESSAI ? " hidden" : ""}><h2>${DEMO ? "Mode démo" : "Compte"}</h2>
+    <div class="card"${ESSAI ? " hidden" : ""}><h2>${DEMO ? "Mode démo" : "Le foyer"}</h2>
       ${DEMO ? `<p class="muted">Les données d'exemple restent sur cet appareil.</p><div class="row"><button class="ghost" data-a="demo-vider">Tout effacer</button><button class="ghost" data-a="demo-exemple">Remettre l'exemple</button></div>`
-        : `<p class="muted">Fuseau horaire : ${esc(f.fuseau)}</p><div class="row"><button class="ghost" type="button" data-hai-inviter>Inviter quelqu'un</button><button class="ghost" data-a="deconnexion">Se déconnecter</button><a class="btn ghost" href="${esc(HoldingAI.compteUrl)}" target="_blank" rel="noopener">Mon compte L’Établi</a></div>`}</div>`;
+        : `<p class="muted">Fuseau horaire : ${esc(f.fuseau)}</p><div class="row"><button class="ghost" type="button" data-hai-inviter>Inviter quelqu'un</button></div>`}</div>`;
   }
 
   // ---------- Gabarit « L'app selon l'appareil » (29 novembre 2026)
@@ -463,6 +466,9 @@
     const gm = document.getElementById("garde-msg"); if (gm) gm.oninput = () => document.querySelectorAll(".garde-sms").forEach((a) => { a.href = lienTexto(a.dataset.tel, gm.value); });
     const ff = document.getElementById("f-foyer"); if (ff) ff.onsubmit = creerFoyer;
     if (onglet === "reglages") etatNotif();
+    const rg = document.getElementById("rg-communs");
+    if (rg && window.Reglages) Reglages.monter(rg, { app: "le-vestibule", nom: "Le Vestibule", tu: false,
+      base: { url: cfg.supabaseUrl, cle: cfg.supabaseAnonKey }, surDeconnexion: () => location.reload() });
   }
 
   // =====================================================================
