@@ -9,7 +9,10 @@
   let ESSAI = false;             // essai sans compte : comme la démo, données d'exemple sur l'appareil, aucun appel payant
   const sb = !cfg.supabaseUrl ? null : window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { accessToken: async () => (await HoldingAI.jeton()) || null });
   const $app = document.getElementById("app");
-  if (window.Aide) Aide.regler({ app: "Le Vestibule", slug: "le-vestibule", source: "app.levestibule.ai", marque: "#0E4C4B", tu: false, portrait: "https://compte.letabli.ai/personnages/charlotte.webp" });
+  if (window.Aide) Aide.regler({ app: "Le Vestibule", slug: "le-vestibule", source: "app.levestibule.ai", marque: "#0E4C4B", tu: false, portrait: "https://compte.letabli.ai/personnages/charlotte.webp",
+    // « Continuer » (sans compte) : sur téléphone, d'abord l'écran d'accueil, comme « Créer mon foyer »
+    installer: { nom: "Le Vestibule", personnage: "Charlotte", portrait: "https://compte.letabli.ai/personnages/charlotte.webp", marque: "#0E4C4B", douce: "#DBDDD2", tu: false,
+      raison: "Pour nous écrire, mettez d'abord Le Vestibule sur votre écran d'accueil; vous vous connecterez en l'ouvrant." } });
 
   // ---------- outils
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
