@@ -9,7 +9,7 @@
   let ESSAI = false;             // essai sans compte : comme la démo, données d'exemple sur l'appareil, aucun appel payant
   const sb = !cfg.supabaseUrl ? null : window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { accessToken: async () => (await HoldingAI.jeton()) || null });
   const $app = document.getElementById("app");
-  if (window.Aide) Aide.regler({ app: "Le Vestibule", source: "app.levestibule.ai", marque: "#0E4C4B", tu: false, portrait: "https://compte.letabli.ai/personnages/charlotte.webp" });
+  if (window.Aide) Aide.regler({ app: "Le Vestibule", slug: "le-vestibule", source: "app.levestibule.ai", marque: "#0E4C4B", tu: false, portrait: "https://compte.letabli.ai/personnages/charlotte.webp" });
 
   // ---------- outils
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

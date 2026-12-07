@@ -1,7 +1,11 @@
 // aide.js — commun à toutes les apps de L'Établi (garder ce fichier identique partout ; seul Aide.regler change d'une app à l'autre).
 // La petite fenêtre « Une idée? » (ampoule) et « Questions et problèmes » (point d'interrogation) : on écrit, on envoie,
 // et on reste dans l'app. Les messages vont dans la table « idees » du compte commun (dépôt seulement, aucune lecture publique).
-//   Aide.regler({ app: "Le Coup de main", source: "app.lecoupdemain.ai", marque: "#3D5A73", tu: true, portrait: "guide.webp" });
+// Depuis le 7 décembre 2026 (décision de Francois) : il faut être connecté. Plus de prénom ni de courriel à écrire : le message est
+// envoyé avec le jeton du compte (HoldingAI.jeton()), il se retrouve dans « Votre compte » (onglet de l'app, Mes idées et questions),
+// et la réponse de l'équipe y arrive, annoncée par un texto. Version de référence : web/aide.js du dépôt holdingai-compte.
+//   Aide.regler({ app: "Le Coup de main", slug: "le-coup-de-main", source: "app.lecoupdemain.ai", marque: "#3D5A73", tu: true, portrait: "guide.webp" });
+//   slug : celui de la table apps du compte (lien « Voir dans mon compte » vers compte.letabli.ai/compte?app=<slug>).
 // La fenêtre parle au nom de l'app : son nom dans le titre, le portrait de son guide (portrait), et seulement ce qu'on a
 // touché (idée ou question), sans onglet vers l'autre (demande de Francois, 3 décembre 2026).
 //   Aide.ouvrir("idee") ou Aide.ouvrir("question"), ou un bouton avec data-aide="idee" / data-aide="question".
@@ -11,6 +15,8 @@
   var CLE = "sb_publishable_OyU2dc38EwE-kS8qdbkqpg_w2g-rTYd";
   var PHILIPPE = "https://compte.letabli.ai/personnages/philippe.webp";
   var R = { app: "", source: location.host, marque: "#3D5A73", tu: true, portrait: "" };
+  var MIN = 20; // la table idees exige 20 caractères ou plus
+  var HAI = function () { return window.HoldingAI || null; };
   var fen = null, retour = null;
 
   function css() {
@@ -31,7 +37,7 @@
       ".aide-boite textarea{min-height:110px;resize:vertical}.aide-rang{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:420px){.aide-rang{grid-template-columns:1fr}}" +
       ".aide-envoyer{margin-top:14px;width:100%;min-height:48px;border:0;border-radius:12px;background:#C4511B;color:#fff;font:700 18px Fraunces,Georgia,serif;cursor:pointer}.aide-envoyer:disabled{opacity:.6}" +
       ".aide-note{font-size:13px;color:#6A6359;margin:10px 0 0}.aide-pot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}" +
-      ".aide-merci{text-align:center;padding:18px 4px}.aide-merci b{display:block;font:800 22px Fraunces,Georgia,serif;margin-bottom:6px}" +
+      ".aide-merci{text-align:center;padding:18px 4px}.aide-merci a{display:inline-block;margin-top:10px;font-weight:600;color:var(--aide-marque)}.aide-merci b{display:block;font:800 22px Fraunces,Georgia,serif;margin-bottom:6px}" +
       "@media(prefers-reduced-motion:no-preference){.aide-boite{animation:aide-in .2s ease-out}@keyframes aide-in{from{transform:translateY(16px);opacity:0}}}";
     document.head.appendChild(s);
   }
@@ -46,16 +52,28 @@
   }
   function fermer() { if (!fen) return; fen.remove(); fen = null; document.removeEventListener("keydown", touche); if (retour && retour.focus) retour.focus(); }
   function touche(e) { if (e.key === "Escape") fermer(); }
+  // Pas connecté : on propose « Continuer » (le compte commun), puis la personne revient et écrit.
+  function connexion(genre) {
+    var T = textes(genre), tu = R.tu;
+    fen.querySelector(".aide-haut b").textContent = T.titre;
+    fen.querySelector(".aide-haut small").textContent = T.sous;
+    fen.querySelector(".aide-contenu").innerHTML =
+      '<p>' + (tu ? "Connecte-toi d’abord : ton message ira dans ton compte, et tu y recevras notre réponse, avec un texto pour t’avertir."
+        : "Connectez-vous d’abord : votre message ira dans votre compte, et vous y recevrez notre réponse, avec un texto pour vous avertir.") + '</p>' +
+      '<button type="button" class="aide-envoyer">Continuer</button>' +
+      '<p class="aide-note">Un seul compte pour toutes les apps de L’Établi.</p>';
+    var b = fen.querySelector(".aide-envoyer");
+    b.onclick = function () { b.disabled = true; HAI().connecter().catch(function () { b.disabled = false; }); };
+    setTimeout(function () { b.focus(); }, 30);
+  }
   function rendre(genre) {
     var T = textes(genre);
     fen.querySelector(".aide-contenu").innerHTML =
       '<form class="aide-form" novalidate>' +
         '<label for="aide-msg">' + esc(T.lab) + '</label><textarea id="aide-msg" maxlength="2000" required placeholder="' + esc(T.ph) + '"></textarea>' +
-        '<div class="aide-rang"><div><label for="aide-prenom">Prénom (facultatif)</label><input id="aide-prenom" type="text" maxlength="60" autocomplete="given-name"></div>' +
-        '<div><label for="aide-courriel">' + (R.tu ? "Courriel (pour te répondre)" : "Courriel (pour vous répondre)") + '</label><input id="aide-courriel" type="email" maxlength="200" autocomplete="email"></div></div>' +
         '<div class="aide-pot" aria-hidden="true"><input id="aide-site" type="text" tabindex="-1" autocomplete="off"></div>' +
         '<button class="aide-envoyer" type="submit">' + esc(T.bouton) + '</button>' +
-        '<p class="aide-note">' + (genre === "idee" ? "On lit tout, même les petites idées." : (R.tu ? "Ton" : "Votre") + " message va à notre équipe, pas aux autres personnes de l’app.") + '</p></form>';
+        '<p class="aide-note">' + (R.tu ? "Notre réponse arrivera dans ton compte, avec un texto pour t’avertir." : "Notre réponse arrivera dans votre compte, avec un texto pour vous avertir.") + '</p></form>';
     fen.querySelector(".aide-haut b").textContent = T.titre;
     fen.querySelector(".aide-haut small").textContent = T.sous;
     var f = fen.querySelector(".aide-form"), msg = fen.querySelector("#aide-msg");
@@ -63,15 +81,25 @@
       e.preventDefault();
       var v = function (id) { return fen.querySelector(id).value.trim(); };
       if (v("#aide-site")) return; // pot de miel : un robot a rempli le champ caché
-      if (v("#aide-msg").length < 10) { msg.focus(); msg.setCustomValidity((R.tu ? "Écris-en un peu plus, s’il te plaît." : "Écrivez-en un peu plus, s’il vous plaît.")); msg.reportValidity(); msg.setCustomValidity(""); return; }
-      var c = v("#aide-courriel"); if (c && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)) { fen.querySelector("#aide-courriel").focus(); return; }
+      if (v("#aide-msg").length < MIN) { msg.focus(); msg.setCustomValidity((R.tu ? "Écris-en un peu plus, s’il te plaît." : "Écrivez-en un peu plus, s’il vous plaît.")); msg.reportValidity(); msg.setCustomValidity(""); return; }
       var b = f.querySelector("button[type=submit]"); b.disabled = true; b.textContent = "Envoi…";
-      fetch(API, { method: "POST", headers: { "Content-Type": "application/json", apikey: CLE, Authorization: "Bearer " + CLE, Prefer: "return=minimal" },
-        body: JSON.stringify({ probleme: v("#aide-msg"), contexte: T.contexte, prenom: v("#aide-prenom"), courriel: c, visibilite: "privee", source: R.source }) })
+      var texte = v("#aide-msg"), jeton = null;
+      // Le jeton du compte : l'idée est enregistrée au nom de la personne (colonne auteur). Session perdue entre-temps : on reconnecte.
+      Promise.resolve(HAI() ? HAI().jeton() : null).then(function (t) {
+        jeton = t; if (HAI() && !t) { connexion(genre); throw "connexion"; }
+        return HAI() && HAI().session ? HAI().session().catch(function () { return null; }) : null;
+      }).then(function (s) {
+        return fetch(API, { method: "POST", headers: { "Content-Type": "application/json", apikey: CLE, Authorization: "Bearer " + (jeton || CLE), Prefer: "return=minimal" },
+          body: JSON.stringify({ probleme: texte, contexte: T.contexte, prenom: (s && s.nom ? String(s.nom).slice(0, 60) : null), visibilite: "privee", source: R.source }) });
+      })
         .then(function (r) { if (!r.ok) throw new Error(r.status);
-          fen.querySelector(".aide-contenu").innerHTML = '<div class="aide-merci" role="status"><b>Merci!</b>' + (genre === "idee" ? (R.tu ? "On a bien reçu ton idée." : "On a bien reçu votre idée.") : "C’est bien reçu.") + (c ? (R.tu ? " On t’écrit à " : " On vous écrit à ") + esc(c) + "." : "") + '</div><button type="button" class="aide-envoyer">Revenir à ' + esc(R.app || "l’app") + '</button>';
+          var lien = "https://compte.letabli.ai/compte?app=" + encodeURIComponent(R.slug || "");
+          fen.querySelector(".aide-contenu").innerHTML = '<div class="aide-merci" role="status"><b>Merci!</b>' + (genre === "idee" ? (R.tu ? "On a bien reçu ton idée." : "On a bien reçu votre idée.") : "C’est bien reçu.") +
+            ' ' + (R.tu ? "Tu la retrouves dans ton compte, et notre réponse y arrivera." : "Vous la retrouvez dans votre compte, et notre réponse y arrivera.") +
+            (R.slug ? '<br><a href="' + esc(lien) + '">' + (R.tu ? "Voir dans mon compte" : "Voir dans mon compte") + '</a>' : "") +
+            '</div><button type="button" class="aide-envoyer">Revenir à ' + esc(R.app || "l’app") + '</button>';
           fen.querySelector(".aide-merci + .aide-envoyer").onclick = fermer; })
-        .catch(function () { b.disabled = false; b.textContent = T.bouton; alert((R.tu ? "L’envoi n’a pas fonctionné. Réessaie dans un instant, ou écris à bonjour@letabli.ai." : "L’envoi n’a pas fonctionné. Réessayez dans un instant, ou écrivez à bonjour@letabli.ai.")); });
+        .catch(function (err) { if (err === "connexion") return; b.disabled = false; b.textContent = T.bouton; alert((R.tu ? "L’envoi n’a pas fonctionné. Réessaie dans un instant, ou écris à bonjour@letabli.ai." : "L’envoi n’a pas fonctionné. Réessayez dans un instant, ou écrivez à bonjour@letabli.ai.")); });
     };
     setTimeout(function () { msg.focus(); }, 30);
   }
@@ -85,7 +113,11 @@
     fen.querySelector(".aide-x").onclick = fermer;
     document.addEventListener("keydown", touche);
     document.body.appendChild(fen);
-    rendre(genre === "question" ? "question" : "idee");
+    var g = genre === "question" ? "question" : "idee";
+    // Sans holdingai.js (ne devrait pas arriver) : la fenêtre fonctionne comme avant, sans compte.
+    if (!HAI()) return rendre(g);
+    rendre(g);
+    HAI().jeton().then(function (t) { if (!t && fen) connexion(g); }).catch(function () { if (fen) connexion(g); });
   }
   document.addEventListener("click", function (e) {
     var el = e.target.closest && e.target.closest("[data-aide]"); if (!el) return;
