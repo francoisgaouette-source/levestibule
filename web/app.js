@@ -12,7 +12,10 @@
   if (window.Aide) Aide.regler({ app: "Le Vestibule", slug: "le-vestibule", source: "app.levestibule.ai", marque: "#0E4C4B", tu: false, portrait: "https://compte.letabli.ai/personnages/charlotte.webp",
     // « Continuer » (sans compte) : sur téléphone, d'abord l'écran d'accueil, comme « Créer mon foyer »
     installer: { nom: "Le Vestibule", personnage: "Charlotte", portrait: "https://compte.letabli.ai/personnages/charlotte.webp", marque: "#0E4C4B", douce: "#DBDDD2", tu: false,
-      raison: "Pour nous écrire, mettez d'abord Le Vestibule sur votre écran d'accueil; vous vous connecterez en l'ouvrant." } });
+      raison: "Pour nous écrire, mettez d'abord Le Vestibule sur votre écran d'accueil; vous vous connecterez en l'ouvrant." },
+    // Exemples tirés de l'app, montrés dans la case (9 décembre 2026)
+    exemples: { idee: "Les journées pédagogiques nous prennent toujours par surprise, et on cherche quelqu'un pour garder à la dernière minute.",
+      question: "Le courriel de l'école que j'ai transféré n'apparaît pas dans l'onglet École." } });
 
   // ---------- outils
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
