@@ -17,8 +17,9 @@
   "prixPayant": false,
   "recueil": [
     "Membres : prénom, numéro de cellulaire (pour inviter le coparent), heure de fin de la journée de travail et choix de rappels.",
-    "Foyer : le prénom des enfants (aucune date de naissance, aucune école nommée), l’adresse de transfert de la famille et les adresses d’expéditeurs de l’école que vous indiquez.",
-    "Ce qui vient de l’école : pour chaque élément, la date, un titre court, le prénom de l’enfant s’il est indiqué, une question à lui poser le soir et sa provenance (par exemple « Courriel : Sortie au musée », « Photo »). Le texte des courriels, des messages collés et des photos n’est pas conservé : il est lu une fois, puis oublié. L’app n’a aucun accès à votre boîte courriel : elle reçoit seulement ce que votre filtre lui transfère.",
+    "Foyer : le prénom des enfants (aucune date de naissance, aucune école nommée), l’adresse de transfert de la famille, votre adresse de transfert personnelle (visible par vous seul) et les adresses d’expéditeurs de l’école que vous indiquez.",
+    "Ce qui vient de l’école : pour chaque élément, la date, un titre court, le prénom de l’enfant s’il est indiqué, une question à lui poser le soir et sa provenance (par exemple « Courriel : Sortie au musée », « Photo »). Le texte des courriels, des messages collés et des photos n’est pas conservé : il est lu une fois, puis oublié. L’app n’a aucun accès à votre boîte courriel : elle reçoit seulement ce que vous lui transférez. Ce qui arrive à l’adresse de la famille est visible par tous les membres du foyer.",
+    "Vos autres courriels, si vous en transférez à votre adresse personnelle : pour chaque action proposée, un titre court, la date, le domaine de l’expéditeur et, au besoin, un lien du courriel ou une réponse suggérée avec l’adresse à qui répondre. Vous seul les voyez, tant que vous ne les partagez pas. Une action proposée est effacée dès que vous la réglez, sinon après 30 jours ; un rappel que vous gardez est effacé une semaine après sa date. Le texte n’est pas conservé et les pièces jointes ne sont pas lues. Les courriels reconnus comme contenant un code de connexion ou un mot de passe sont écartés avant la lecture automatique. D’un rendez-vous de santé, nous gardons seulement la date, l’heure et le prénom de l’enfant, sous le titre « Rendez-vous de santé ».",
     "Vos notes : la liste d’achats, les gens à qui penser, et ce que vous déposez du travail (visible par vous seul).",
     "Vos gardiens de confiance, si vous en ajoutez : leur nom et leur cellulaire. L’app ne leur écrit jamais : le texto pour demander une garde part de votre téléphone, et vous le validez vous-même. Ajoutez seulement des personnes qui sont d’accord.",
     "Votre agenda, si vous le fournissez : l’adresse secrète iCal, visible par vous seul. Seuls les événements du lendemain sont lus, au moment d’ouvrir l’app ; leur contenu n’est pas conservé.",
@@ -27,12 +28,12 @@
   ],
   "pourquoi": [
     "Faire fonctionner l’app pour votre foyer : connexion, école, achats, gens à qui penser et dépôt du travail.",
-    "Lire les courriels transférés, les photos et les messages collés de l’école, pour en retirer les dates et les choses à faire.",
+    "Lire les courriels que vous transférez, les photos et les messages collés de l’école, pour en retirer les dates et les choses à faire et vous proposer une action, que vous confirmez vous-même.",
     "Repérer les conflits entre l’école et votre agenda, si vous le fournissez.",
     "Envoyer les rappels du soir et du matin, si vous les activez.",
     "Répondre à vos demandes."
   ],
-  "fournisseurs": "Supabase (hébergement des données, au Canada), le compte L’Établi (connexion), Cloudflare (site, app et réception des courriels transférés) et Anthropic (lecture des messages de l’école)",
+  "fournisseurs": "Supabase (hébergement des données, au Canada), le compte L’Établi (connexion), Cloudflare (site, app et réception des courriels transférés) et Anthropic (lecture des messages de l’école et des courriels que vous transférez)",
   "conservation": "[Durée de conservation après la fin de l’essai ou du forfait.] Vous pouvez demander la suppression complète de votre foyer en écrivant à bonjour@letabli.ai.",
   "service": "Le Vestibule est une application web qui aide un foyer de jusqu’à 4 personnes à organiser la fin de la journée : messages de l’école, achats, rappels, gens à qui penser et notes personnelles.",
   "formules": [
@@ -47,8 +48,8 @@
   ],
   "remboursement": "[Politique de remboursement, à fixer avant l’ouverture des ventes.] Ce droit s’ajoute à ceux que vous accorde la Loi sur la protection du consommateur.",
   "particularite": {
-    "titre": "L’adresse de la famille",
-    "texte": "Transférez à l’adresse de votre famille seulement les messages de l’école de vos enfants. N’y transférez pas d’autres courriels."
+    "titre": "Les adresses de transfert",
+    "texte": "Transférez à l’adresse de votre famille seulement ce qui concerne vos enfants : école, garderie, activités. Vos autres courriels vont à votre adresse personnelle. Gardez ces adresses pour vous, et n’y transférez pas de mots de passe, de codes de connexion ni de résultats médicaux. Le Vestibule propose des actions : il n’envoie, ne paie, ne signe et ne supprime jamais rien à votre place. L’avertissement d’un courriel douteux est une aide, pas une garantie."
   },
-  "exactitude": "Les éléments tirés des messages de l’école sont produits par une lecture automatique (intelligence artificielle) et peuvent contenir des erreurs ou des oublis. Le message original de l’école fait foi : vérifiez ce qui est important (dates, paiements, autorisations)."
+  "exactitude": "Les éléments et les actions tirés de vos messages sont produits par une lecture automatique (intelligence artificielle) et peuvent contenir des erreurs ou des oublis. Le message original fait foi : vérifiez ce qui est important (dates, paiements, autorisations)."
 }

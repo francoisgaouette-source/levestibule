@@ -79,7 +79,7 @@ COMMENT = f'''<section class="bande"><div class="wrap narrow prose">
   <p>Le Vestibule tient en un moment par jour : la fin de votre journée de travail. Voici comment le mettre en place, puis comment se passe un soir.</p>
   <div class="grille" style="margin:28px 0">
     <div class="bloc"><div class="num">1</div><h3>Créez votre foyer</h3><p>Connectez-vous avec votre compte, entrez le prénom des enfants et l'heure où finit votre journée.</p></div>
-    <div class="bloc"><div class="num">2</div><h3>Branchez l'école</h3><p>Dans Gmail ou Outlook, un filtre transfère les courriels de l'école à l'adresse de votre famille. L'app vous guide pas à pas.</p></div>
+    <div class="bloc"><div class="num">2</div><h3>Branchez vos courriels</h3><p>Dans Gmail ou Outlook, un filtre transfère les courriels de l'école à l'adresse de votre famille. Pour le reste (rendez-vous, factures, livraisons), vous avez une adresse à vous seul. L'app vous guide pas à pas.</p></div>
     <div class="bloc"><div class="num">3</div><h3>Invitez le coparent</h3><p>Avec son cellulaire. Vous voyez les mêmes éléments, et chacun peut en prendre un.</p></div>
     <div class="bloc"><div class="num">4</div><h3>Chaque soir, une minute</h3><p>Charlotte vous fait signe : déposer le travail, demain à la maison, un moment pour quelqu'un.</p></div>
   </div>
@@ -90,7 +90,7 @@ COMMENT = f'''<section class="bande"><div class="wrap narrow prose">
   <h2 id="installer">Installer l'app</h2>
   <p><strong>iPhone</strong> : ouvrez <a href="{APP}">app.levestibule.ai</a> dans Safari, touchez le bouton Partager, puis « Sur l'écran d'accueil ». Ouvrez l'app depuis son icône pour recevoir les rappels.</p>
   <p><strong>Android</strong> : ouvrez l'adresse dans Chrome, puis le menu ⋮ et « Installer l'application ».</p>
-  <h2>Qui lit les messages de l'école?</h2>
+  <h2>Qui lit les messages?</h2>
   <p>Une intelligence artificielle (Claude, d'Anthropic) lit chaque message pour en retirer les dates et les choses à faire, puis le texte est oublié. Une lecture automatique peut se tromper : un coup d'œil au message original reste une bonne idée pour ce qui est important.</p>
   <p><a class="btn plein" href="{APP}">{ESSAYER}</a></p>
 </div></section>'''
@@ -109,10 +109,11 @@ QR = [
  ("Combien de temps dure l'essai?", "30 jours, à partir de la création de votre foyer, avec toutes les fonctions et pour tous les membres du foyer. Aucune carte de crédit n'est demandée pour l'essai."),
  ("Combien ça coûte?", f"L'essai est gratuit pendant 30 jours, avec tout ouvert. Ensuite, {PRIX} par année pour tout le foyer (jusqu'à 4 personnes), plus les taxes. Un seul paiement, fait par le propriétaire du foyer, sans renouvellement automatique. Après l'essai, sans paiement, vos données restent consultables, mais plus modifiables."),
  ("Faut-il un compte?", "Oui : votre compte, le même pour toutes les apps de L’Établi (Le Commis, Le Pourquoi…). Votre coparent utilise le sien."),
- ("L'app lit-elle toute ma boîte courriel?", "Non. Elle n'a aucun accès à votre boîte. Elle reçoit seulement les messages que votre filtre transfère à l'adresse de la famille : ceux de l'école."),
- ("Que gardez-vous des courriels?", "Seulement ce qui en a été retiré : la date, le titre, l'enfant concerné et d'où ça vient (par exemple « Courriel : Sortie au musée »). Le texte et les pièces jointes ne sont pas conservés."),
+ ("L'app lit-elle toute ma boîte courriel?", "Non. Elle n'a aucun accès à votre boîte. Elle reçoit seulement les messages que vous transférez, un à la fois ou avec un filtre."),
+ ("Que fait Charlotte avec un courriel?", "Elle propose une action, et vous la confirmez d'un toucher : l'ajouter à votre calendrier, la mettre dans À acheter, vous la rappeler la veille, ouvrir le formulaire ou préparer une réponse. Elle n'envoie, ne paie, ne signe et ne supprime jamais rien elle-même."),
+ ("Que gardez-vous des courriels?", "Seulement ce qui en a été retiré : le titre, la date, l'enfant concerné et d'où ça vient, ou l'action proposée. Une action proposée s'efface dès que vous la réglez, sinon après 30 jours. Le texte et les pièces jointes ne sont pas conservés, et les codes de connexion reconnus ne sont même pas lus par l'intelligence artificielle."),
  ("Et Mozaïk ou Clic école?", "Si l'école vous écrit aussi par courriel, le filtre suffit. Sinon, faites une capture d'écran du message et ajoutez-la dans l'onglet École."),
- ("Mon coparent voit-il tout?", "Il voit l'école, les achats et les gens à qui penser. Ce que vous déposez du travail et l'adresse de votre agenda restent à vous seul."),
+ ("Mon coparent voit-il tout?", "Il voit l'école, les achats et les gens à qui penser. Ce que vous déposez du travail, votre agenda et les courriels transférés à votre adresse personnelle restent à vous seul, tant que vous ne les partagez pas."),
  ("Les rappels arrivent quand?", "Du lundi au vendredi, à l'heure où finit votre journée de travail (le dimanche aussi s'il y a quelque chose pour lundi). Le matin vers 7 h, seulement si quelque chose doit partir avec un enfant. Sur iPhone, ouvrez l'app depuis l'écran d'accueil pour les recevoir."),
  ("Et si Charlotte se trompe?", "Une lecture automatique peut mal comprendre une date. Chaque élément montre d'où il vient; vous pouvez le corriger, le cocher ou le supprimer en un geste."),
  ("Comment vous joindre?", f"Écrivez-nous à {COURRIEL}."),
@@ -153,7 +154,7 @@ ACCUEIL = f'''<section id="probleme" class="bande"><div class="wrap narrow">
 <section id="comment" class="bande teinte"><div class="wrap">
   <h2>Comment ça marche</h2>
   <ol class="trois">
-    <li><b>1</b><div><h3>Branchez l'école</h3><p>Un filtre Gmail ou Outlook transfère les courriels de l'école à l'adresse de votre famille. L'app vous guide pas à pas.</p></div></li>
+    <li><b>1</b><div><h3>Branchez vos courriels</h3><p>Transférez ceux de l'école, et les autres qui demandent quelque chose : un rendez-vous, une facture, une inscription. L'app vous guide pas à pas.</p></div></li>
     <li><b>2</b><div><h3>Charlotte fait le tri</h3><p>Elle retire les dates, les choses à apporter, les formulaires et les paiements, et repère les conflits avec votre agenda.</p></div></li>
     <li><b>3</b><div><h3>Chaque soir, une minute</h3><p>À l'heure où finit votre journée : déposer le travail, voir demain à la maison, penser à quelqu'un.</p></div></li>
   </ol>
@@ -172,7 +173,7 @@ ACCUEIL = f'''<section id="probleme" class="bande"><div class="wrap narrow">
   <div>
     <h2>Les courriels de l'école, enfin à leur place</h2>
     <div class="legendes">
-      <div class="bloc"><div class="num">L'école</div><h3>Rien à recopier</h3><p>Les courriels de l'école sont transférés à l'adresse de votre famille. Charlotte en retire les dates, les choses à apporter, les formulaires et les paiements.</p></div>
+      <div class="bloc"><div class="num">L'école</div><h3>Rien à recopier</h3><p>Les courriels de l'école sont transférés à l'adresse de votre famille. Charlotte en retire les dates, les choses à apporter, les formulaires et les paiements. Pour vos autres courriels, elle propose une action, et vous confirmez.</p></div>
       <div class="bloc"><div class="num">Les photos</div><h3>La feuille du sac à dos</h3><p>Une photo de l'avis papier, ou une capture de Mozaïk ou de Clic école, et c'est noté.</p></div>
       <div class="bloc"><div class="num">L'agenda</div><h3>Les conflits, d'avance</h3><p>Une sortie hâtive pendant une réunion? Charlotte vous le dit la veille. Les congés et journées pédagogiques arrivent aussi d'avance.</p></div>
       <div class="bloc"><div class="num">À deux</div><h3>Le coparent voit tout</h3><p>Chacun peut prendre un élément : « je m'occupe du formulaire ». La charge mentale se partage enfin.</p></div>
@@ -201,7 +202,7 @@ ACCUEIL = f'''<section id="probleme" class="bande"><div class="wrap narrow">
   <h2>Vos données restent à vous</h2>
   <ul class="checks">
     <li>Le texte des courriels, des messages et des photos n'est pas conservé : seulement les dates et les choses à faire.</li>
-    <li>L'app n'a aucun accès à votre boîte courriel. Elle reçoit seulement ce que votre filtre lui transfère.</li>
+    <li>L'app n'a aucun accès à votre boîte courriel. Elle reçoit seulement ce que vous lui transférez, et n'envoie jamais rien à votre place.</li>
     <li>Ce que vous déposez du travail reste privé, même pour le coparent.</li>
     <li>La base de données est hébergée au Canada. Aucun témoin publicitaire.</li>
   </ul>
@@ -232,7 +233,7 @@ ACHAT = f'''<section class="bande"><div class="wrap">
   <div class="achat">
     <div class="bloc">
       <h3>Ce qui est inclus</h3>
-      <ul><li>Jusqu'à 4 personnes dans le foyer</li><li>Lecture des courriels, photos et captures de l'école</li><li>Rappels du soir et du matin</li><li>Conflits avec votre agenda, calendrier de l'école dans le vôtre</li><li>Charlotte, en français</li></ul>
+      <ul><li>Jusqu'à 4 personnes dans le foyer</li><li>Lecture des courriels transférés, des photos et des captures de l'école</li><li>Rappels du soir et du matin</li><li>Conflits avec votre agenda, calendrier de l'école dans le vôtre</li><li>Charlotte, en français</li></ul>
       <h3>Comment ça marche</h3>
       <ol><li><b>Ouvrez cette page depuis l'app</b> : le bouton « Acheter » indique votre foyer.</li><li><b>Payez par carte</b> sur la page sécurisée de Stripe. Vous recevez un reçu par courriel.</li><li><b>Revenez dans l'app</b> : votre foyer est activé pour 12 mois, tout seul.</li></ol>
     </div>

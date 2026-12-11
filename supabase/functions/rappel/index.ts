@@ -72,8 +72,10 @@ async function envoyer() {
       const { data: el } = await db.from("elements").select("titre").eq("foyer_id", m.foyer_id).eq("jour", demain).eq("fait", false).neq("genre", "conge");
       const dans3 = aujourdhui(fuseau, 3);
       const { data: ach } = await db.from("achats").select("texte").eq("foyer_id", m.foyer_id).eq("fait", false).lte("pour", dans3);
-      const choses = (el || []).length + (ach || []).length;
-      const semaineOk = semaine >= 1 && semaine <= 5 || (semaine === 0 && (el || []).length > 0);
+      // Rappels personnels tirés de ses courriels : comptés, jamais nommés dans la notification
+      const { data: perso } = await db.from("propositions").select("id").eq("user_id", m.user_id).eq("statut", "gardee").eq("jour", demain);
+      const choses = (el || []).length + (ach || []).length + (perso || []).length;
+      const semaineOk = (perso || []).length > 0 || semaine >= 1 && semaine <= 5 || (semaine === 0 && (el || []).length > 0);
       if (semaineOk && !(await dejaEnvoye(m.user_id, auj, "soir"))) {
         n += await pousser(m.user_id, {
           title: "Le Vestibule",

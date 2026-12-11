@@ -29,6 +29,10 @@ with sync_playwright() as p:
     check('Charlotte vous suggère' in pg.inner_text('.moment'), 'Charlotte propose un moment')
     check('Demandez à Léa : « Qu' in pg.inner_text('.moment').replace(' ', ' '), "Charlotte vouvoie : la question est pour l'enfant")
     pg.screenshot(path=f'{OUT}/mobile-ce-soir.png', full_page=True)
+    # Vos courriels (inventés) : avertissement en premier, action d'un toucher
+    check('ressemble à une arnaque' in pg.locator('#courriels .prop').first.inner_text() and pg.locator('#courriels .douteux a').count() == 0, 'courriel douteux : en premier, sans lien')
+    pg.click('#courriels [data-a=pr-tous]'); pg.locator('#courriels [data-a=pr-achat]').click()
+    check('À acheter' in pg.inner_text('#toast') and 'Lunettes' not in pg.inner_text('#courriels'), 'courriel : action confirmée d\'un toucher')
     pg.fill('#depot', 'Rappeler le fournisseur'); pg.click('[data-a=deposer]')
     check('Rappeler le fournisseur' in pg.inner_text('main'), 'dépôt du travail')
     pg.locator('[data-a=el-qui]').first.click()

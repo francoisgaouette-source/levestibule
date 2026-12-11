@@ -1,6 +1,7 @@
 // Le Vestibule : reçoit les courriels de l'école (l'app et le site sont sur Cloudflare Pages).
 // Tout ce qui arrive à @levestibule.ai passe ici (Email Routing, règle « catch-all »).
 //   famille-<code>@levestibule.ai → fonction Supabase « courriel-ecole » (secret COURRIEL_SECRET), qui en retire les dates et les tâches.
+//   moi-<code>@levestibule.ai → même fonction : les courriels personnels d'un parent, visibles par lui seul.
 //   Toute autre adresse (bonjour@…) → copie vers la boîte personnelle (secret COPIE_COURRIEL), si elle est réglée.
 // Secrets du Worker : SUPABASE_URL (https://VOTRE-PROJET.supabase.co), COURRIEL_SECRET, COPIE_COURRIEL (facultatif).
 
@@ -23,7 +24,7 @@ async function lireBrut(flux, max) {
 
 async function recevoir(message, env) {
   const a = String(message.to || "").toLowerCase();
-  if (!/^famille-[a-z0-9]{8}@/.test(a)) {
+  if (!/^(famille-[a-z0-9]{8}|moi-[a-f0-9]{12})@/.test(a)) {
     if (env.COPIE_COURRIEL) return message.forward(env.COPIE_COURRIEL);
     return message.setReject("Adresse inconnue");
   }

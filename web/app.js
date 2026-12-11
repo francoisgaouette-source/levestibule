@@ -63,6 +63,16 @@
       gens: [{ id: uid(), nom: "Papa", note: "Lui raconter le voyage", dernier: null }, { id: uid(), nom: "Marie", note: "Déménage le mois prochain : offrir un coup de main", dernier: null },
         { id: uid(), nom: "Grand-maman Lise", note: "", dernier: null, gardien: true, telephone: "+15145550101" }, { id: uid(), nom: "Sophie (voisine)", note: "", dernier: null, gardien: true, telephone: "+15145550102" }],
       depots: [], moments: [], prives: { ical_url: "" },
+      // Courriels inventés : ce que Charlotte propose, à confirmer (visible par vous seul)
+      adresse: { code: "0123456789ab", confirmation_gmail: null, dernier: null },
+      propositions: [
+        { id: uid(), action: "rappel", categorie: "facture", titre: "Payer la facture d'électricité", jour: d(4), heure: null, enfant: "", lien: null, expediteur: "energie-exemple.ca", statut: "proposee" },
+        { id: uid(), action: "lien", categorie: "activite", titre: "Inscription au cours de natation", jour: d(3), heure: null, enfant: "Léa", lien: "https://www.example.com/inscription", lien_domaine: "www.example.com", expediteur: "piscine-exemple.ca", statut: "proposee" },
+        { id: uid(), action: "repondre", categorie: "garderie", titre: "Confirmer la fête de Noël à la garderie", jour: d(2), heure: null, enfant: "", lien: null, reponse: "Bonjour, nous serons présents à la fête. Merci et à bientôt!", repondre_a: "garderie@example.com", expediteur: "example.com", statut: "proposee" },
+        { id: uid(), action: "calendrier", categorie: "sante", titre: "Rendez-vous de santé", jour: d(7), heure: "09:15", enfant: "Hugo", lien: null, expediteur: "", statut: "proposee" },
+        { id: uid(), action: "achat", categorie: "activite", titre: "Lunettes de piscine", jour: d(6), heure: null, enfant: "Léa", lien: null, expediteur: "piscine-exemple.ca", statut: "proposee" },
+        { id: uid(), action: "attention", categorie: "autre", titre: "Courriel douteux", jour: null, heure: null, enfant: "", lien: null, expediteur: "colis-urgent.example", statut: "proposee" },
+      ],
     };
   }
   const CLE_DEMO = () => (ESSAI ? "vestibule.essai" : "vestibule.demo");
@@ -73,10 +83,11 @@
       try { S = JSON.parse(localStorage.getItem(CLE_DEMO()) || "null"); } catch (e) { S = null; }
       if (!S) { S = exemple(); demoSauver(); }
       S.moi = S.membres.find((m) => m.user_id === "moi") || S.membres[0];
+      S.propositions = S.propositions || []; S.adresse = S.adresse || null;
       return true;
     }
     await sb.rpc("lier_compte");
-    const [f, ms, en, el, ac, ge, de, mo, pr] = await Promise.all([
+    const [f, ms, en, el, ac, ge, de, mo, pr, po, ad] = await Promise.all([
       sb.from("foyers").select("*").limit(1).maybeSingle(),
       sb.from("membres").select("id, user_id, prenom, telephone, role, fin_travail, rappel_soir, rappel_matin").order("cree"),
       sb.from("enfants").select("*").order("ordre"),
@@ -86,12 +97,14 @@
       sb.from("depots").select("*").eq("fait", false).order("cree").limit(100),
       sb.from("moments").select("*").gte("jour", plus(AUJ, -14)),
       sb.from("prives").select("*").maybeSingle(),
+      sb.from("propositions").select("*").order("cree", { ascending: false }).limit(60),
+      sb.from("adresses_privees").select("code, confirmation_gmail, dernier").maybeSingle(),
     ]);
     if (!f.data) { S = null; return false; }
     const session = await HoldingAI.session();
     const membres = ms.data || [];
     S = { foyer: f.data, membres, moi: membres.find((m) => m.user_id === (session && session.uid)) || membres[0] || {},
-      enfants: en.data || [], elements: el.data || [], achats: ac.data || [], gens: ge.data || [], depots: de.data || [], moments: mo.data || [], prives: pr.data || { ical_url: "" } };
+      enfants: en.data || [], elements: el.data || [], achats: ac.data || [], gens: ge.data || [], depots: de.data || [], moments: mo.data || [], prives: pr.data || { ical_url: "" }, propositions: po.data || [], adresse: ad.data || null };
     return true;
   }
 
@@ -255,7 +268,7 @@
     const cf = conflits(), m = moment(), dep = S.depots.filter((d) => !d.fait);
     const vide = !dem.length && !bientot.length && !ach.length && !conges.length && !cf.length;
     const micro = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
-    return `<div class="card"><h2><span class="n">1</span>Déposer le travail</h2><p class="muted">Ce qui vous trotte dans la tête. Ça vous attendra demain matin.</p>
+    return vueCourriels() + `<div class="card"><h2><span class="n">1</span>Déposer le travail</h2><p class="muted">Ce qui vous trotte dans la tête. Ça vous attendra demain matin.</p>
       <textarea id="depot" placeholder="Rappeler le fournisseur, finir la présentation…">${esc(brouillon)}</textarea>
       <div class="row">${micro ? `<button class="ghost" data-a="micro" id="micro">Dicter</button>` : ""}<button data-a="deposer">Déposer</button></div>
       ${micro ? "" : `<p class="muted" style="margin-top:8px">Astuce : le micro du clavier permet de dicter.</p>`}
@@ -271,6 +284,79 @@
     <div class="card"><h2><span class="n">3</span>Un moment ce soir</h2>
       ${m ? `<div class="moment">${LUCIE}<div><div class="qui">Charlotte vous suggère</div>${esc(m.texte)}<div class="why">${esc(m.pourquoi)}</div></div></div><div class="row"><button data-a="m-fait" data-cle="${esc(m.cle)}">C'est fait</button><button class="ghost" data-a="m-pas" data-cle="${esc(m.cle)}">Pas ce soir</button></div>`
         : `<p class="muted">Ajoutez quelqu'un dans Gens, ou laissez l'école me donner des idées. — Charlotte</p>`}</div>`;
+  }
+
+  // ---------- Vos courriels : ce que Charlotte propose (adresse personnelle). Elle n'envoie, ne paie et ne supprime jamais rien :
+  // chaque action se confirme d'un toucher, et seule la personne la voit tant qu'elle ne la partage pas.
+  let tousCourriels = false;
+  const coparents = () => S.membres.filter((m) => m.id !== S.moi.id && m.user_id);
+  function carteProposition(p) {
+    const i = esc(p.id), quand = p.jour ? `<span class="tag">${esc(fmt(p.jour))}${p.heure ? " · " + esc(hm(p.heure)) : ""}</span>` : "";
+    const tags = quand + (p.enfant ? `<span class="tag">${esc(p.enfant)}</span>` : "");
+    const ignorer = `<button class="lien" data-a="pr-ecarter" data-id="${i}">Ignorer</button>`;
+    if (p.action === "attention") return `<li class="prop douteux"><div class="t">Attention : ce courriel ressemble à une arnaque</div>
+      <p>${p.expediteur ? `Il vient de <b>${esc(p.expediteur)}</b>. ` : ""}N'ouvrez aucun lien et ne répondez pas. En cas de doute, passez par le site ou le numéro que vous connaissez déjà.</p><div class="suite">${ignorer.replace("Ignorer", "Compris")}</div></li>`;
+    const lien = p.action === "lien" && /^https:\/\//.test(p.lien || "");
+    const mail = p.action === "repondre" && p.reponse ? `mailto:${encodeURIComponent(p.repondre_a || "").replace(/%40/g, "@")}?body=${encodeURIComponent(p.reponse)}` : "";
+    const principal = p.action === "achat" ? `<button data-a="pr-achat" data-id="${i}">Mettre dans À acheter</button>`
+      : lien ? `<a class="btn" href="${esc(p.lien)}" target="_blank" rel="noopener noreferrer">Ouvrir ${esc(p.lien_domaine || "")}</a>`
+      : mail ? `<a class="btn" href="${esc(mail)}">Répondre dans mon courriel</a>`
+      : p.action === "rappel" ? `<button data-a="pr-moi" data-id="${i}">Me le rappeler la veille</button>`
+      : `<button data-a="pr-agenda" data-id="${i}">Ajouter à mon calendrier</button>`;
+    const suite = [];
+    if (mail) suite.push(`<button class="lien" data-a="copier" data-t="${esc(p.reponse)}">Copier la réponse</button>`);
+    if (p.jour && (lien || mail)) suite.push(`<button class="lien" data-a="pr-moi" data-id="${i}">Me le rappeler la veille</button>`);
+    if (p.jour && p.action !== "achat") {
+      suite.push(...coparents().map((m) => `<button class="lien" data-a="pr-famille" data-id="${i}" data-qui="${esc(m.id)}">Confier à ${esc(m.prenom || "l'autre parent")}</button>`));
+      suite.push(`<button class="lien" data-a="pr-famille" data-id="${i}">Partager à la famille</button>`);
+    }
+    suite.push(ignorer);
+    return `<li class="prop"><div class="t">${esc(p.titre)}</div><div>${tags}</div>
+      ${p.expediteur ? `<p class="muted">Courriel de ${esc(p.expediteur)}${lien && p.lien_domaine && !p.expediteur.endsWith(p.lien_domaine.replace(/^www\./, "")) ? `. Le lien mène à <b>${esc(p.lien_domaine)}</b> : vérifiez que c'est bien le bon site` : ""}.</p>` : lien ? `<p class="muted">Vous avez transféré ce courriel. Le lien mène à <b>${esc(p.lien_domaine)}</b> : vérifiez que c'est bien le bon site.</p>` : ""}
+      ${mail ? `<p class="reponse">« ${esc(p.reponse)} »</p>` : ""}
+      <div class="row">${principal}</div><div class="suite">${suite.join("")}</div></li>`;
+  }
+  function vueCourriels() {
+    const l = (S.propositions || []).filter((p) => p.statut !== "gardee" && (!p.jour || dans(p.jour) >= 0)).sort((a, b) => (b.action === "attention") - (a.action === "attention")); // une arnaque possible passe en premier
+    const g = (S.propositions || []).filter((p) => p.statut === "gardee" && dans(p.jour) >= 0).sort((a, b) => a.jour.localeCompare(b.jour));
+    if (!l.length && !g.length) return "";
+    const vus = tousCourriels ? l : l.slice(0, 2);
+    return `<div class="card" id="courriels"><h2>Vos courriels</h2><p class="muted">Vous seul voyez ceci. Charlotte propose, vous confirmez.</p>
+      ${vus.length ? `<ul class="list">${vus.map(carteProposition).join("")}</ul>` : ""}
+      ${l.length > 2 ? `<div class="row"><button class="ghost small" data-a="pr-tous">${tousCourriels ? "Montrer moins" : `Voir les ${l.length - 2} autres`}</button></div>` : ""}
+      ${g.length ? `<div class="date">À NE PAS OUBLIER</div><ul class="list">${g.map((p) => `<li><button class="check" data-a="pr-ecarter" data-id="${esc(p.id)}" aria-label="Fait"></button><div class="grow"><div class="t">${esc(p.titre)}</div><span class="tag">${esc(fmt(p.jour))}${p.heure ? " · " + esc(hm(p.heure)) : ""}</span>${p.enfant ? `<span class="tag">${esc(p.enfant)}</span>` : ""}</div></li>`).join("")}</ul>` : ""}</div>`;
+  }
+  // Régler une proposition : l'écran tout de suite, puis la base (tout ou rien, fonction regler_proposition)
+  async function regler(id, choix, qui) {
+    if (choix !== "ecarter" && !peutEcrire()) return false;
+    const p = S.propositions.find((x) => x.id === id); if (!p) return false;
+    const avant = S.propositions.slice(), copie = Object.assign({}, p);
+    if (choix === "moi") Object.assign(p, { statut: "gardee", lien: null, reponse: null, expediteur: "" });
+    else S.propositions = S.propositions.filter((x) => x.id !== id);
+    if (DEMO) {
+      if (choix === "achat") S.achats.push({ id: uid(), texte: p.titre, pour: p.jour, fait: false });
+      if (choix === "famille") S.elements.push({ id: uid(), genre: p.categorie === "facture" ? "payer" : p.action === "lien" ? "formulaire" : "activite", titre: p.titre, jour: p.jour, heure: p.heure, enfant: p.enfant, question: "", source: "Courriel", responsable: qui || null, fait: false, planifie: false });
+      rendre(); demoSauver(); return true;
+    }
+    rendre();
+    const { error } = await sb.rpc("regler_proposition", { p_id: id, p_choix: choix, p_responsable: qui || null });
+    if (error) { Object.assign(p, copie); S.propositions = avant; rendre(); erreurBase(error); return false; }
+    if (choix === "famille" || choix === "achat") { await charger(); rendre(); }
+    return true;
+  }
+  // Un rendez-vous dans le calendrier du téléphone (fichier .ics fait sur l'appareil, rien n'est envoyé)
+  async function versCalendrier(p) {
+    const t = (x) => String(x).replace(/[\\;,]/g, (c) => "\\" + c).replace(/\r?\n/g, " "), j = p.jour.replace(/-/g, ""), h = hm(p.heure).replace(":", "");
+    const fin = h ? (Number(h.slice(0, 2)) < 23 ? String(Number(h.slice(0, 2)) + 1).padStart(2, "0") + h.slice(2) : "2359") : "";
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//L'Etabli//Le Vestibule//FR", "BEGIN:VEVENT", `UID:${p.id}@levestibule`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "")}`,
+      h ? `DTSTART:${j}T${h}00` : `DTSTART;VALUE=DATE:${j}`, h ? `DTEND:${j}T${fin}00` : `DTEND;VALUE=DATE:${plus(p.jour, 1).replace(/-/g, "")}`,
+      "SUMMARY:" + t(p.titre + (p.enfant ? ` (${p.enfant})` : "")), "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+    const f = new File([ics], "rendez-vous.ics", { type: "text/calendar" });
+    if (/iPhone|iPad|Android/.test(navigator.userAgent) && navigator.canShare && navigator.canShare({ files: [f] })) {
+      try { await navigator.share({ files: [f] }); return true; } catch (e) { if (e && e.name === "AbortError") return false; }
+    }
+    const u = URL.createObjectURL(f), a = document.createElement("a"); a.href = u; a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+    return true;
   }
 
   function vueEcole() {
@@ -338,6 +424,9 @@
     const f = S.foyer, moi = S.moi, adr = `famille-${f.code_courriel}@${cfg.domaineCourriel || "levestibule.ai"}`;
     const exp = f.expediteurs.split(",").map((s) => s.trim()).filter(Boolean);
     const filtre = exp.length ? `from:(${exp.join(" OR ")})` : "";
+    const moiAdr = S.adresse && S.adresse.code ? `moi-${S.adresse.code}@${cfg.domaineCourriel || "levestibule.ai"}` : "";
+    const confirmer = (u, nom) => (/^https:\/\//.test(u || "") ? `<a class="btn small" href="${esc(u)}" target="_blank" rel="noopener">Confirmer ${nom}</a> ` : "");
+    const confirmations = confirmer(f.confirmation_gmail, "l'adresse de la famille") + confirmer(S.adresse && S.adresse.confirmation_gmail, "votre adresse");
     const lienCal = DEMO ? "" : `${cfg.supabaseUrl}/functions/v1/calendrier?jeton=${f.jeton_calendrier}`;
     // Réglages (compétence etabli-reglages, 6 décembre 2026) : d'abord le bloc commun de L’Établi (reglages.js, monté dans brancher()),
     // puis « Réglages du Vestibule ». En démo et en essai (sans compte), seulement les réglages du Vestibule.
@@ -357,16 +446,26 @@
       ${S.membres.length < 4 ? `<div class="row"><input id="mem-p" placeholder="Prénom" style="flex:0 1 140px" maxlength="40"><input id="mem-t" type="tel" placeholder="Cellulaire" autocomplete="off"><button class="ghost" data-a="mem-ajout">Inviter</button></div>` : ""}
       <p class="muted" style="margin-top:8px">Vous voyez tous les deux les mêmes éléments, et chacun peut en prendre un. Ce que vous déposez du travail reste à vous.</p></div>
 
-    <div class="card"><h2>Les courriels de l'école</h2>
-      <p>Votre adresse de transfert :</p><div class="adresse">${esc(adr)}</div><div class="row"><button class="ghost small" data-a="copier" data-t="${esc(adr)}">Copier l'adresse</button></div>
-      <h3>Dans Gmail, une seule fois</h3>
-      <ol class="etapes"><li>Ouvrez Gmail sur un ordinateur : Paramètres, <b>Voir tous les paramètres</b>, onglet <b>Transfert et POP/IMAP</b>, puis <b>Ajouter une adresse de transfert</b>. Collez l'adresse ci-dessus.</li>
-        <li>Gmail envoie un code de confirmation à cette adresse. ${f.confirmation_gmail ? `Il est arrivé : <a class="btn small" href="${esc(/^https:\/\//.test(f.confirmation_gmail) ? f.confirmation_gmail : "#")}" target="_blank" rel="noopener">Confirmer le transfert</a>` : `Il apparaîtra ici dans une minute ou deux, avec un bouton pour confirmer.`}</li>
-        <li>Créez un filtre avec les adresses de l'école, puis choisissez <b>Transférer à</b> votre adresse du Vestibule. Ne transférez pas tout votre courriel : seulement l'école.</li></ol>
+    <div class="card" id="r-courriels"><h2>Vos courriels</h2>
+      <p>Transférez un courriel au Vestibule : Charlotte en retire ce qu'il y a à faire, puis oublie le texte. Elle n'a aucun accès à votre boîte, et elle n'envoie, ne paie et ne supprime jamais rien.</p>
+      <h3>Pour les enfants : l'adresse de la famille</h3>
+      <p class="muted">École, garderie, activités. <b>Les deux parents voient</b> ce qui y arrive.</p>
+      <div class="adresse">${esc(adr)}</div><div class="row"><button class="ghost small" data-a="copier" data-t="${esc(adr)}">Copier l'adresse</button></div>
+      <h3>Pour tout le reste : votre adresse à vous</h3>
+      <p class="muted">Rendez-vous, factures, livraisons. <b>Vous seul voyez</b> ce qui y arrive, tant que vous ne le partagez pas. Ne donnez cette adresse à personne.</p>
+      ${moiAdr ? `<div class="adresse">${esc(moiAdr)}</div><div class="row"><button class="ghost small" data-a="copier" data-t="${esc(moiAdr)}">Copier mon adresse</button></div>` : DEMO ? "" : `<div class="row"><button class="ghost small" data-a="mon-adresse">Créer mon adresse</button></div>`}
+      <h3>Un courriel à la fois</h3>
+      <p class="muted">Dans votre courriel, touchez Transférer, puis collez l'adresse. Enregistrez-la dans vos contacts sous « Charlotte » : ce sera plus vite la prochaine fois.</p>
+      <h3>Automatique, avec Gmail</h3>
+      <ol class="etapes"><li>Sur un ordinateur : Paramètres, <b>Voir tous les paramètres</b>, onglet <b>Transfert et POP/IMAP</b>, puis <b>Ajouter une adresse de transfert</b>. Collez l'une des deux adresses.</li>
+        <li>Gmail envoie une confirmation à cette adresse. ${confirmations || "Elle apparaîtra ici dans une minute ou deux, avec un bouton."}</li>
+        <li>Créez un filtre pour l'expéditeur, puis choisissez <b>Transférer à</b>. Ne transférez pas tout votre courriel.</li></ol>
+      <label for="r-filtre">L'expéditeur à filtrer</label><div class="row"><input id="r-filtre" placeholder="info@clinique.ca" autocapitalize="off" autocomplete="off"><button class="ghost" data-a="filtre">Copier la recherche</button></div>
+      <p class="muted">À coller dans le filtre Gmail. Cette adresse n'est pas enregistrée.</p>
       <label for="r-exp">Adresses de l'école (séparées par des virgules)</label><input id="r-exp" value="${esc(f.expediteurs)}" placeholder="ecole-du-quartier.qc.ca, enseignante@…">
       <div class="row"><button class="ghost small" data-a="r-exp">Enregistrer</button></div>
       ${filtre ? `<p style="margin-top:8px">Recherche à coller dans le filtre Gmail :</p><div class="adresse">${esc(filtre)}</div><div class="row"><button class="ghost small" data-a="copier" data-t="${esc(filtre)}">Copier la recherche</button></div>` : ""}
-      <p class="muted" style="margin-top:8px">Avec Outlook ou une autre boîte, créez une règle de transfert vers la même adresse. Les messages de Mozaïk ou de Clic école qui n'arrivent pas par courriel : faites une capture et ajoutez-la dans l'onglet École.</p></div>
+      <p class="muted" style="margin-top:8px">Avec Outlook ou une autre boîte, créez une règle de transfert vers la même adresse. Charlotte lit jusqu'à 20 courriels par jour pour votre foyer; les suivants ne sont pas lus. Ne transférez jamais de mots de passe ni de résultats médicaux.</p></div>
 
     <div class="card"><h2>Les calendriers</h2>
       <h3>Voir les conflits avec votre agenda</h3>
@@ -597,6 +696,15 @@
       case "garde-copier": copier(val("garde-msg")); break;
       case "garde-oui": { const e = S.elements.find((x) => x.id === garde); if (!e) break; const nom = nomGardien(id); garde = null;
         await modifier("elements", e.id, e.genre === "conge" ? { garde_par: id, planifie: true } : { garde_par: id }); toast(`Noté : ${nom} garde les enfants.`); break; }
+      case "pr-tous": tousCourriels = !tousCourriels; rendre(); break;
+      case "pr-ecarter": regler(id, "ecarter"); break;
+      case "pr-achat": if (await regler(id, "achat")) toast("Ajouté dans À acheter, visible par toute la famille."); break;
+      case "pr-moi": if (await regler(id, "moi")) toast("Noté, pour vous seul. Rappel la veille au soir, si vos notifications sont activées."); break;
+      case "pr-famille": { const m = S.membres.find((x) => x.id === b.dataset.qui);
+        if (await regler(id, "famille", b.dataset.qui)) toast(m ? `Confié à ${m.prenom || "l'autre parent"} : toute la famille le voit.` : "Partagé : toute la famille le voit."); break; }
+      case "pr-agenda": { const p = S.propositions.find((x) => x.id === id); if (p && await versCalendrier(p) && await regler(id, "moi")) toast("Noté aussi ici, pour vous seul."); break; }
+      case "mon-adresse": { b.disabled = true; const { error } = await sb.rpc("mon_adresse"); if (error) { b.disabled = false; erreurBase(error); break; } await charger(); rendre(); break; }
+      case "filtre": { const v = val("r-filtre").split(/[\s,;]+/).filter((x) => /^[^\s"(){}]+\.[a-z]{2,}$/i.test(x)); if (!v.length) { toast("Entrez une adresse, par exemple info@clinique.ca"); break; } copier(`from:(${v.join(" OR ")})`); break; }
       case "extraire": { const t = val("coller"); if (!t) return; lire({ texte: t.slice(0, 20000) }, "texte"); break; }
       case "r-moi": await modifier("membres", S.moi.id, { prenom: val("r-prenom"), fin_travail: val("r-fin") || "17:30", rappel_soir: document.getElementById("r-soir").checked, rappel_matin: document.getElementById("r-matin").checked });
         toast("Enregistré."); break;
@@ -625,7 +733,8 @@
     if (document.visibilityState !== "visible" || !S || S.accueil) return;
     const n = iso(new Date());
     if (n !== AUJ) { AUJ = n; DEMAIN = plus(AUJ, 1); if (!DEMO) await charger(); chargerCal(); }
-    rendre();
+    else if (!DEMO && !champActif()) { const { data } = await sb.from("propositions").select("*").order("cree", { ascending: false }).limit(60); if (data) S.propositions = data; }
+    if (!champActif()) rendre();
   });
 
   // =====================================================================
