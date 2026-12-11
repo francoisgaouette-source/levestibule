@@ -10,9 +10,6 @@
   const sb = !cfg.supabaseUrl ? null : window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { accessToken: async () => (await HoldingAI.jeton()) || null });
   const $app = document.getElementById("app");
   if (window.Aide) Aide.regler({ app: "Le Vestibule", slug: "le-vestibule", source: "app.levestibule.ai", marque: "#0E4C4B", tu: false, portrait: "https://compte.letabli.ai/personnages/charlotte.webp",
-    // « Continuer » (sans compte) : sur téléphone, d'abord l'écran d'accueil, comme « Créer mon foyer »
-    installer: { nom: "Le Vestibule", personnage: "Charlotte", portrait: "https://compte.letabli.ai/personnages/charlotte.webp", marque: "#0E4C4B", douce: "#DBDDD2", tu: false,
-      raison: "Pour nous écrire, mettez d'abord Le Vestibule sur votre écran d'accueil; vous vous connecterez en l'ouvrant." },
     // Exemples tirés de l'app, montrés dans la case (9 décembre 2026)
     exemples: { idee: "Les journées pédagogiques nous prennent toujours par surprise, et on cherche quelqu'un pour garder à la dernière minute.",
       question: "Le courriel de l'école que j'ai transféré n'apparaît pas dans l'onglet École." } });
@@ -572,7 +569,7 @@
     const ff = document.getElementById("f-foyer"); if (ff) ff.onsubmit = creerFoyer;
     if (onglet === "reglages") etatNotif();
     const rg = document.getElementById("rg-communs");
-    if (rg && window.Reglages) Reglages.monter(rg, { app: "le-vestibule", nom: "Le Vestibule", tu: false,
+    if (rg && window.Reglages) Reglages.monter(rg, { app: "le-vestibule", nom: "Le Vestibule", tu: false, notifications: true,
       base: { url: cfg.supabaseUrl, cle: cfg.supabaseAnonKey }, surDeconnexion: () => location.reload() });
   }
 
@@ -660,9 +657,7 @@
     switch (a) {
       case "ajouter-activite": // les activités arrivent par photo, capture ou message collé (Claude en retire les dates)
         location.hash = "#ecole"; setTimeout(() => { const c = document.getElementById("coller"); if (c) { c.scrollIntoView({ block: "center" }); c.focus({ preventScroll: true }); } }, 60); break;
-      case "commencer": // fin de l'essai : sur téléphone, d'abord l'écran d'accueil, puis le compte depuis l'icône (l'iPhone ne partage pas la connexion de Safari)
-        if (!Installer.demander({ nom: "Le Vestibule", personnage: "Charlotte", portrait: "https://compte.letabli.ai/personnages/charlotte.webp", marque: "#0E4C4B", douce: "#DBDDD2", tu: false,
-          raison: "Pour créer votre foyer, mettez d'abord Le Vestibule sur votre écran d'accueil; vous créerez votre compte en l'ouvrant." })) break;
+      case "commencer": // fin de l'essai : le compte, puis la création du foyer (dans le navigateur aussi)
         b.disabled = true; try { await HoldingAI.connecter(); } catch (e) { statut = "La connexion n'a pas pu démarrer. Réessayez."; b.disabled = false; rendre(); } break;
       case "connexion": b.disabled = true; try { await HoldingAI.connecter(); } catch (e) { statut = "La connexion n'a pas pu démarrer. Réessayez."; b.disabled = false; rendre(); } break;
       case "deconnexion": if (!DEMO) { HoldingAI.deconnexion(); location.reload(); } break;
@@ -749,7 +744,6 @@
     if (DEMO) { await charger(); chargerCal(); rendre(); return; }
     const dep = await (window.VESTIBULE_DEMARRAGE || Promise.resolve({}));
     if (dep && dep.redirection) return; // on part chez Philippe (compte HoldingAI) et on revient
-    if (dep && dep.installer) { $app.innerHTML = ""; return; } // téléphone dans le navigateur : écran « Mettez Le Vestibule sur votre écran d'accueil »
     const s = await HoldingAI.session();
     // Résultat d'abord : sans compte, l'essai (une soirée d'exemple sur l'appareil, aucun appel payant)
     if (!s) { ESSAI = true; DEMO = true; await charger(); chargerCal(); rendre(); if (dep && dep.erreur) toast("La connexion n'a pas fonctionné. Réessayez."); return; }

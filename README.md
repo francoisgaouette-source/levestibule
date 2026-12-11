@@ -29,7 +29,7 @@ Le texte des courriels, messages et photos n'est jamais conservé : seuls les é
 
 | Dossier | Rôle |
 |---|---|
-| `web/` | L'app : `index.html`, `app.js`, `style.css`, `config.js`, `compte.js` (compte HoldingAI obligatoire), `holdingai.js` (identique dans toutes les apps), `installer.js` (identique dans toutes les apps : sur téléphone, l'app s'utilise seulement depuis l'écran d'accueil), `aide.js` (identique dans toutes les apps : la petite fenêtre « Une idée? » et « Questions et problèmes » de la barre du haut), `sw.js` (cache, mises à jour, notifications), `manifest.webmanifest`, `icons/`, `_headers` |
+| `web/` | L'app : `index.html`, `app.js`, `style.css`, `config.js`, `compte.js` (compte HoldingAI obligatoire), `holdingai.js` (identique dans toutes les apps), `installer.js` (identique dans toutes les apps : l'écran d'accueil est facultatif; `reglages.js` en montre les étapes), `aide.js` (identique dans toutes les apps : la petite fenêtre « Une idée? » et « Questions et problèmes » de la barre du haut), `sw.js` (cache, mises à jour, notifications), `manifest.webmanifest`, `icons/`, `_headers` |
 | `web/site/` | Le site, généré par `tools/site.py` |
 | `functions/_middleware.js` | Cloudflare Pages : levestibule.ai → le site |
 | `worker/`, `wrangler.jsonc` | Worker « levestibule-courriel » : reçoit les courriels de l'école |
@@ -39,7 +39,7 @@ Le texte des courriels, messages et photos n'est jamais conservé : seuls les é
 
 Sans `supabaseUrl` dans `web/config.js`, l'app roule en mode démonstration (données d'exemple sur l'appareil, sans compte).
 
-« Résultat d'abord » : sans compte, l'app en ligne montre un essai, une soirée d'exemple gardée sur l'appareil (avec un agenda d'exemple, pour que Charlotte repère un conflit demain). Aucun appel à Claude ni à Supabase pendant l'essai. Le bouton « Créer mon foyer » demande le compte; sur téléphone, il demande d'abord de mettre l'app sur l'écran d'accueil (`Installer.demander`, avec « Revenir à l'essai »). Une fois connecté, sur téléphone, l'app s'utilise depuis l'écran d'accueil (`Installer.verifier`).
+« Résultat d'abord » : sans compte, l'app en ligne montre un essai, une soirée d'exemple gardée sur l'appareil (avec un agenda d'exemple, pour que Charlotte repère un conflit demain). Aucun appel à Claude ni à Supabase pendant l'essai. Le bouton « Créer mon foyer » demande le compte, dans le navigateur comme depuis l'écran d'accueil : aucune app n'oblige à s'installer (10 décembre 2026). Les étapes pour l'écran d'accueil sont dans les Réglages (`notifications: true` : sur iPhone, les rappels le demandent).
 
 ## En place
 
