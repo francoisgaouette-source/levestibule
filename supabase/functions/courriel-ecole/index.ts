@@ -7,7 +7,8 @@
 // Cas spécial : le courriel de confirmation de Gmail (transfert automatique) est noté pour que l'app affiche le lien.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import PostalMime from "npm:postal-mime@2.4.3";
-import { json, admin, extraire, ranger, actif, aujourdhui, lireCourriel, type Piece } from "../_commun/vestibule.ts";
+import { json, admin, extraire, ranger, actif, aujourdhui, type Piece } from "../_commun/vestibule.ts";
+import { lireCourriel } from "../_commun/lecture.ts";
 import { destinataire, estSecret, estInfolettre, estDouteux, estTransfere, liens, verifier, PLAFOND_JOUR, PLAFOND_MOIS, MAX_TEXTE } from "../_commun/courriel.js";
 
 async function memeSecret(a: string | null, b: string | undefined) {

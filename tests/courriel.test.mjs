@@ -39,10 +39,14 @@ test("liens : https seulement, sans désabonnement, pièges reconnus", () => {
 test("arnaque : imitation d'un organisme, pression et autre domaine", () => {
   assert.equal(C.estDouteux({ nom: "Postes Canada", de: "info@colis-express.example", sujet: "Colis", texte: "", liens: [] }), true);
   assert.equal(C.estDouteux({ nom: "Hydr0-Québec", de: "avis@paiement.example", sujet: "", texte: "", liens: [] }), true);
-  assert.equal(C.estDouteux({ nom: "Service", de: "a@b.example", sujet: "Dernier avis", texte: "Frais de livraison", liens: [{ url: "https://c.example/", hote: "c.example", texte: "Payer" }] }), true);
+  assert.equal(C.estDouteux({ nom: "Service", de: "a@b.example", sujet: "Dernier avis", texte: "Frais de douane", liens: [{ url: "https://c.example/", hote: "c.example", texte: "Payer" }] }), true);
   assert.equal(C.estDouteux({ nom: "Postes Canada", de: "x@notifications.canadapost-postescanada.ca", sujet: "Votre colis", texte: "Livré demain", liens: [] }), false);
   for (const [nom, de] of [["Marie Desjardins", "marie@famille.example"], ["École interactive", "info@interactif.example"], ["Voyages Amazonie", "a@amazonie.example"]])
     assert.equal(C.estDouteux({ nom, de, sujet: "Bonjour", texte: "", liens: [] }), false, nom); // un nom de famille n'est pas une arnaque
+  // Courriels honnêtes avec liens de suivi ou frais de livraison : pas d'alerte, mais le lien louche n'est pas offert
+  const suivi = { url: "https://clics.envois-exemple.net/x", hote: "clics.envois-exemple.net", texte: "www.boutique-exemple.ca" };
+  assert.equal(C.estDouteux({ nom: "Boutique", de: "info@boutique-exemple.ca", sujet: "Commande expédiée", texte: "Sous-total, frais de livraison 5 $", liens: [suivi] }), false);
+  assert.deepEqual(C.verifier(act({ action: "lien", lien: 1 }), ctx({ liens: [suivi] })), []);
   assert.equal(C.lienDouteux({ url: "https://desjardins-securite.example/", texte: "" }), true);
   assert.equal(C.estDouteux({ nom: "Club de patinage", de: "info@patinage-exemple.ca", sujet: "Horaire", texte: "Lundi 18 h 30", liens: [{ url: "https://forms.example/x", hote: "forms.example", texte: "Formulaire" }] }), false);
 });

@@ -89,20 +89,24 @@ export function liens(html, texte) {
   for (const m of String(texte || "").matchAll(/https:\/\/[^\s<>"')\]]+/g)) noter(m[0].replace(/[.,;:!?]+$/, ""), m[0]);
   return [...vus.values()];
 }
-// Ce lien a-t-il l'air d'une arnaque?
-export function lienDouteux(l) {
+// Signe grave : le courriel entier est traité comme une arnaque
+function lienGrave(l) {
   let u; try { u = new URL(l.url); } catch { return true; }
-  if (u.username || u.password || /^[\d.]+$/.test(u.hostname) || u.hostname.includes(":") || /(^|\.)xn--/.test(u.hostname)) return true;
-  if (RACCOURCIS.includes(base(u.hostname)) || imite("", u.hostname)) return true;
-  const affiche = (String(l.texte || "").toLowerCase().match(/(?:https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,})/) || [])[1];
-  return !!affiche && base(affiche) !== base(u.hostname); // le texte montre une adresse, le lien en ouvre une autre
+  return !!(u.username || u.password) || /^[\d.]+$/.test(u.hostname) || u.hostname.includes(":") || /(^|\.)xn--/.test(u.hostname) || imite("", u.hostname);
 }
-const PRESSION = /compte (?:sera |a ete )?(?:suspendu|bloque|desactive)|carte[- ]cadeau|gift card|bitcoin|frais de (?:douane|livraison|reexpedition)|dernier avis|sous 24 ?h|dans les 24 heures|account (?:suspended|locked)|numero d['’]assurance sociale/;
+// Lien louche : on ne l'offre pas. Pas plus, car bien des courriels honnêtes ont des liens de suivi ou raccourcis.
+export function lienDouteux(l) {
+  if (lienGrave(l)) return true;
+  const hote = new URL(l.url).hostname;
+  if (RACCOURCIS.includes(base(hote))) return true;
+  const affiche = (String(l.texte || "").toLowerCase().match(/(?:https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,})/) || [])[1];
+  return !!affiche && base(affiche) !== base(hote); // le texte montre une adresse, le lien en ouvre une autre
+}
+const PRESSION = /compte (?:sera |a ete )?(?:suspendu|bloque|desactive)|carte[- ]cadeau.{0,80}(?:numero|code)|bitcoin|frais de (?:douane|reexpedition)|dernier avis|(?:sous|dans les) 24 ?h|account (?:suspended|locked)|numero d['’]assurance sociale/;
 export function estDouteux({ nom, de, sujet, texte, liens: ls, transfere }) {
   if (!transfere && imite(nom, domaineDe(de))) return true;
-  if ((ls || []).some(lienDouteux)) return true;
-  const d = base(domaineDe(de));
-  return PRESSION.test(sansAccent(sujet + " " + texte)) && (ls || []).some((l) => base(l.hote) !== d);
+  if ((ls || []).some(lienGrave)) return true;
+  return PRESSION.test(sansAccent(sujet + " " + texte)) && (ls || []).some((l) => lienDouteux(l) || (!transfere && base(l.hote) !== base(domaineDe(de)))); // le reste : l'IA juge
 }
 
 // ---------- L'IA : consigne, forme de la réponse
