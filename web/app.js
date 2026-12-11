@@ -1,7 +1,7 @@
 // Le Vestibule (HoldingAI) : une minute entre le travail et la maison, avec Charlotte.
 // Sans Supabase configuré (config.js), l'app tourne en mode démo, avec des données d'exemple gardées sur l'appareil.
 // Compte HoldingAI (compte.js). « Résultat d'abord » : sans compte, un essai montre une soirée d'exemple, gardée sur l'appareil;
-// le compte se demande au moment de créer son foyer. Essai de 30 jours, puis 19,99 $ par année pour le foyer.
+// le compte se demande au moment de créer son foyer. Essai jusqu'au 30 septembre 2027 (30 jours au moins), puis 19,99 $ par année pour le foyer.
 (function () {
   "use strict";
   const cfg = window.VESTIBULE_CONFIG || {};
@@ -225,12 +225,12 @@
   // =====================================================================
   // Écrans
   // =====================================================================
-  // Forfait : essai de 30 jours, puis 19,99 $ par année pour le foyer (paiement sur le site, comme Le Commis)
+  // Forfait : essai jusqu'au 30 septembre 2027 (30 jours au moins), puis 19,99 $ par année pour le foyer (paiement sur le site, comme Le Commis)
   function etatForfait() {
     const f = S && S.foyer; if (!f || DEMO) return { actif: true, type: "demo" };
     const now = Date.now(), essai = f.essai_fin ? new Date(f.essai_fin).getTime() : 0, paye = f.paye_jusqua ? new Date(f.paye_jusqua).getTime() : 0;
     if (paye > now) return { actif: true, type: "paye", jusqua: f.paye_jusqua };
-    if (essai > now) return { actif: true, type: "essai", jours: Math.max(1, Math.ceil((essai - now) / 864e5)) };
+    if (essai > now) return { actif: true, type: "essai", jours: Math.max(1, Math.ceil((essai - now) / 864e5)), fin: new Date(essai).toLocaleDateString("fr-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Toronto" }) };
     return { actif: false, type: "termine" };
   }
   const estProprio = () => S && S.moi && S.moi.role === "proprio";
@@ -246,7 +246,7 @@
     const e = etatForfait(), proprio = estProprio();
     if (e.type === "demo") return "";
     const btn = proprio ? `<div class="row"><a class="btn" href="${esc(lienAchat())}" target="_blank" rel="noopener">${e.type === "paye" ? "Renouveler" : "Acheter"} · ${esc(cfg.prix || "19,99 $ par année")}</a></div>` : "";
-    return `<div class="card"><h2>Forfait du foyer</h2><p>${e.type === "paye" ? `Forfait actif jusqu'au ${esc(fmt(String(e.jusqua).slice(0, 10)))}.` : e.type === "essai" ? `Essai gratuit : <b>${e.jours} jour${e.jours > 1 ? "s" : ""}</b> restant${e.jours > 1 ? "s" : ""}. Tout est ouvert.` : "L'essai gratuit est terminé : lecture seule."}</p>
+    return `<div class="card"><h2>Forfait du foyer</h2><p>${e.type === "paye" ? `Forfait actif jusqu'au ${esc(fmt(String(e.jusqua).slice(0, 10)))}.` : e.type === "essai" ? (e.jours > 30 ? `Essai gratuit <b>jusqu'au ${esc(e.fin)}</b>. Tout est ouvert.` : `Essai gratuit : <b>${e.jours} jour${e.jours > 1 ? "s" : ""}</b> restant${e.jours > 1 ? "s" : ""}. Tout est ouvert.`) : "L'essai gratuit est terminé : lecture seule."}</p>
       <p class="muted">Un seul paiement pour 12 mois, fait par le propriétaire du foyer. Toute la famille en profite, jusqu'à 4 personnes. Sans renouvellement automatique.</p>${btn}</div>`;
   }
   // En lecture seule, on prévient au lieu d'écrire
@@ -508,7 +508,7 @@
       <div class="essai-texte"><h2 class="promesse">Laissez le travail à la porte.</h2>
         <p>Chaque soir, une minute : déposer le travail, voir ce qu'il faut pour l'école demain, et penser à quelqu'un qui compte.</p>
         <button class="bouton-essai" data-a="commencer">Créer mon foyer</button>
-        <p class="muted petit">30 jours gratuits. Un seul compte pour toutes les apps de L’Établi.</p></div>
+        <p class="muted petit">Gratuit jusqu’au 30 septembre 2027. Un seul compte pour toutes les apps de L’Établi.</p></div>
       <figure class="essai-portrait"><img src="${PORTRAIT}" alt="Charlotte" width="320" height="320"><figcaption><b>Charlotte</b> · Votre guide</figcaption></figure>
       <div class="carte-resultat"><h3>Demain en un coup d'œil <span class="tag">Exemple</span></h3>
         ${cf.map((c) => `<p class="alerte">Charlotte a repéré un conflit : ${esc(c.texte)}</p>`).join("")}
@@ -529,7 +529,7 @@
   }
 
   function vueAccueil(etat) {
-    if (etat === "creer") return `<section class="accueil">${LUCIE}<h1>Bienvenue au vestibule.</h1><p class="grand">Je suis Charlotte. Chaque soir, une minute entre le travail et la maison. Commençons par la famille : l'essai est gratuit pendant 30 jours.</p>
+    if (etat === "creer") return `<section class="accueil">${LUCIE}<h1>Bienvenue au vestibule.</h1><p class="grand">Je suis Charlotte. Chaque soir, une minute entre le travail et la maison. Commençons par la famille : l'essai est gratuit jusqu'au 30 septembre 2027.</p>
       <form id="f-foyer"><label for="c-prenom">Votre prénom</label><input id="c-prenom" required maxlength="40" autocomplete="given-name" value="${esc(prenomCompte)}">
       <label for="c-enf">Prénoms des enfants (séparés par des virgules)</label><input id="c-enf" placeholder="Léa, Hugo" maxlength="200">
       <div class="row"><button type="submit">C'est parti</button></div></form><p class="status">${esc(statut)}</p>

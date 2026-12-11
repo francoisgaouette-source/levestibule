@@ -106,8 +106,8 @@ LUCIE_PAGE = f'''<section class="bande"><div class="wrap">
 </div></section>'''
 
 QR = [
- ("Combien de temps dure l'essai?", "30 jours, à partir de la création de votre foyer, avec toutes les fonctions et pour tous les membres du foyer. Aucune carte de crédit n'est demandée pour l'essai."),
- ("Combien ça coûte?", f"L'essai est gratuit pendant 30 jours, avec tout ouvert. Ensuite, {PRIX} par année pour tout le foyer (jusqu'à 4 personnes), plus les taxes. Un seul paiement, fait par le propriétaire du foyer, sans renouvellement automatique. Après l'essai, sans paiement, vos données restent consultables, mais plus modifiables."),
+ ("Combien de temps dure l'essai?", "Jusqu'au 30 septembre 2027, avec toutes les fonctions et pour tous les membres du foyer. Aucune carte de crédit n'est demandée pour l'essai."),
+ ("Combien ça coûte?", f"L'essai est gratuit jusqu'au 30 septembre 2027, avec tout ouvert. Ensuite, {PRIX} par année pour tout le foyer (jusqu'à 4 personnes), plus les taxes. Un seul paiement, fait par le propriétaire du foyer, sans renouvellement automatique. Après l'essai, sans paiement, vos données restent consultables, mais plus modifiables."),
  ("Faut-il un compte?", "Oui : votre compte, le même pour toutes les apps de L’Établi (Le Commis, Le Pourquoi…). Votre coparent utilise le sien."),
  ("L'app lit-elle toute ma boîte courriel?", "Non. Elle n'a aucun accès à votre boîte. Elle reçoit seulement les messages que vous transférez, un à la fois ou avec un filtre."),
  ("Que fait Charlotte avec un courriel?", "Elle propose une action, et vous la confirmez d'un toucher : l'ajouter à votre calendrier, la mettre dans À acheter, vous la rappeler la veille, ouvrir le formulaire ou préparer une réponse. Elle n'envoie, ne paie, ne signe et ne supprime jamais rien elle-même."),
@@ -130,7 +130,7 @@ HAUT = f'''<section id="accueil" class="hero"><div class="wrap">
     <p class="lead">Chaque soir, Charlotte vous accueille au vestibule : une minute pour déposer le travail, voir ce qu'il faut pour demain à l'école, et penser à quelqu'un qui compte.</p>
     <div class="actions"><a class="cta" href="{APP}">{ESSAYER}</a><a class="btn clair" href="#comment">Comment ça marche</a></div>
     <p class="reass">Sur ordinateur, Le Vestibule s'ouvre dans votre navigateur. Sur téléphone, il s'installe sur votre écran d'accueil en dix secondes, sans magasin d'apps. <a href="/comment-ca-marche#installer">Comment l'installer</a></p>
-    <p class="reass">30 jours gratuits · Avec votre compte · iPhone, Android, ordinateur</p>
+    <p class="reass">Gratuit jusqu'au 30 septembre 2027 · Avec votre compte · iPhone, Android, ordinateur</p>
   </div>
   <div class="ecran" role="img" aria-label="Aperçu de l'app Le Vestibule : l'onglet Ce soir, avec ce qu'il faut pour demain, et Charlotte, votre guide.">
     <div class="app" aria-hidden="true">
@@ -210,7 +210,7 @@ ACCUEIL = f'''<section id="probleme" class="bande"><div class="wrap narrow">
 </div></section>
 
 <section id="prix" class="bande"><div class="wrap narrow" style="text-align:center">
-  <h2>30 jours gratuits, puis {PRIX} par année pour la famille</h2>
+  <h2>Gratuit jusqu'au 30 septembre 2027, puis {PRIX} par année pour la famille</h2>
   <p>Jusqu'à 4 personnes dans le foyer. Un seul paiement, sans renouvellement automatique. Avec votre compte, le même pour toutes les apps de L’Établi.</p>
   <p><a class="btn plein" href="{APP}">{ESSAYER}</a></p>
   <p class="petit"><a href="/achat">Voir ce qui est inclus et acheter</a></p>
@@ -241,7 +241,7 @@ ACHAT = f'''<section class="bande"><div class="wrap">
       <h3>Forfait Famille</h3>
       <p class="prix"><span id="prix">{PRIX}</span> <small>par année, + TPS et TVQ</small></p>
       <p id="pour" hidden></p>
-      <p id="bientot" hidden>Les ventes ouvrent bientôt. Votre essai de 30 jours continue d'ici là.</p>
+      <p id="bientot" hidden>Les ventes ouvrent bientôt. Votre essai gratuit continue d'ici là.</p>
       <label class="accord"><input type="checkbox" id="accord"> <span>J'ai lu et j'accepte les <a href="/conditions" target="_blank" rel="noopener">conditions d'utilisation</a>.</span></label>
       <a class="btn plein" id="payer" href="#" aria-disabled="true" rel="noopener">Payer par carte</a>
       <p class="petit">Paiement unique, sans renouvellement automatique. Paiement sécurisé par Stripe : nous ne voyons jamais votre numéro de carte.</p>
@@ -275,11 +275,11 @@ INTROUVABLE = f'''<section class="bande"><div class="wrap narrow" style="text-al
 </div></section>'''
 
 FICHIERS = {
-  'index.html': page('/', "Le Vestibule : une minute entre le travail et la maison", "Chaque soir, Charlotte vous aide à déposer le travail, voir ce qu'il faut pour l'école demain et penser à quelqu'un qui compte. 30 jours gratuits.", ACCUEIL, haut=HAUT),
+  'index.html': page('/', "Le Vestibule : une minute entre le travail et la maison", "Chaque soir, Charlotte vous aide à déposer le travail, voir ce qu'il faut pour l'école demain et penser à quelqu'un qui compte. Gratuit jusqu'au 30 septembre 2027.", ACCUEIL, haut=HAUT),
   'comment-ca-marche.html': page('/comment-ca-marche', "Comment ça marche · Le Vestibule", "Les courriels de l'école transférés, les photos du sac à dos, votre agenda et le coparent : la mise en place en quatre étapes.", COMMENT),
   'charlotte.html': page('/charlotte', "Charlotte · Le Vestibule", "Charlotte, celle qui vous attend chaque soir à la porte.", LUCIE_PAGE),
   'questions.html': page('/questions', "Questions · Le Vestibule", "Prix, compte, courriels de l'école, Mozaïk, coparent, rappels : les réponses aux questions fréquentes.", QUESTIONS),
-  'achat.html': page('/achat', "Acheter · Le Vestibule", f"{PRIX} par année pour toute la famille, après 30 jours gratuits.", ACHAT, ACHAT_JS),
+  'achat.html': page('/achat', "Acheter · Le Vestibule", f"{PRIX} par année pour toute la famille, après l'essai gratuit.", ACHAT, ACHAT_JS),
   '404.html': page('/404', "Page introuvable · Le Vestibule", "Cette page n'existe pas.", INTROUVABLE),
 }
 os.makedirs(SORTIE, exist_ok=True)

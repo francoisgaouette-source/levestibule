@@ -2,7 +2,7 @@
 
 Une minute entre le travail et la maison, avec **Charlotte**. Chaque soir : déposer le travail, voir ce qu'il faut pour demain à l'école, et penser à quelqu'un qui compte.
 
-App de HoldingAI, avec le compte HoldingAI (obligatoire, comme toutes les apps HoldingAI). **Essai de 30 jours, puis 19,99 $ par année** pour le foyer (jusqu'à 4 personnes), comme Le Commis. Après l'essai, sans paiement : lecture seule.
+App de HoldingAI, avec le compte HoldingAI (obligatoire, comme toutes les apps HoldingAI). **Essai gratuit jusqu'au 30 septembre 2027 (30 jours au moins), puis 19,99 $ par année** pour le foyer (jusqu'à 4 personnes), comme Le Commis. Après l'essai, sans paiement : lecture seule.
 
 - **levestibule.ai** : le site (accueil, comment ça marche, Charlotte, questions, prix et achat, confidentialité, conditions). www redirige vers levestibule.ai.
 - **app.levestibule.ai** : l'app installable.

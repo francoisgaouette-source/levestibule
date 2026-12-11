@@ -1,6 +1,6 @@
 // Réglages du Vestibule. Tant que supabaseUrl est vide, l'app roule en mode démonstration
 // (données d'exemple gardées sur l'appareil, sans compte).
-// Compte HoldingAI obligatoire, comme toutes les apps HoldingAI. Essai de 30 jours, puis 19,99 $ par année pour le foyer.
+// Compte HoldingAI obligatoire, comme toutes les apps HoldingAI. Essai jusqu'au 30 septembre 2027 (30 jours au moins), puis 19,99 $ par année pour le foyer.
 window.VESTIBULE_CONFIG = {
   nom: "Le Vestibule",
   personnage: "Charlotte",
