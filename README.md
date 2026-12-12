@@ -1,5 +1,7 @@
 # Le Vestibule
 
+
+> **App fermée depuis le 12 décembre 2026** (décision de Francois, jusqu'à la fin du bêta) : app.levestibule.ai montre « Le Vestibule arrive bientôt ». Le site, la base et les fonctions restent. Rouvrir : `FERMEE = false` dans `functions/_middleware.js` (ou `git revert 6733bd7`), puis pousser sur `main`.
 Une minute entre le travail et la maison, avec **Charlotte**. Chaque soir : déposer le travail, voir ce qu'il faut pour demain à l'école, et penser à quelqu'un qui compte.
 
 App de HoldingAI, avec le compte HoldingAI (obligatoire, comme toutes les apps HoldingAI). **Essai gratuit jusqu'au 30 septembre 2027 (30 jours au moins), puis 19,99 $ par année** pour le foyer (jusqu'à 4 personnes), comme Le Commis. Après l'essai, sans paiement : lecture seule.
